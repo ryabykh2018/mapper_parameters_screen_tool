@@ -3,10 +3,19 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'validation'))
-from validation_runner import supported_mrsfast, percent_identity, safe_max_hits, command_for
+from validation_runner import supported_mrsfast, percent_identity, safe_max_hits, command_for, valid_version_probe
 
 
 class TestValidationRunner(unittest.TestCase):
+    def test_mrsfast_version_exit_status(self):
+        version = 'Version: 3.4.2 Build Date: Sat Aug 22 09:26:12 UTC 2026'
+        self.assertTrue(valid_version_probe('mrsfast', 1, version))
+        self.assertTrue(valid_version_probe('mrsfast', 0, version))
+        self.assertFalse(valid_version_probe('mrsfast', 1, 'ERROR: missing input'))
+        self.assertFalse(valid_version_probe('mrsfast', 2, version))
+        self.assertFalse(valid_version_probe('mrsfast', None, version))
+        self.assertFalse(valid_version_probe('razers3', 1, 'razers3 version: 3.5.12'))
+
     def test_mrsfast_matrix(self):
         self.assertEqual(sum(supported_mrsfast(l, k, 8) for l in range(12, 28) for k in range(3)), 32)
         for length, k, expected in [(15,1,False), (16,1,True), (23,2,False), (24,2,True)]:

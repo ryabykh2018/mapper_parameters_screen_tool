@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import time
@@ -88,6 +89,16 @@ def read_version(out):
                     + (out / 'version.stderr.log').read_text(errors='replace').splitlines()).strip()
 
 
+def valid_version_probe(mapper, returncode, version):
+    # Upstream mrsFAST: --version prints the version and returns 0 from
+    # parseCommandLine(); main interprets that return value as exit status 1.
+    # Accept only a recognized version string with this specific exit code.
+    if mapper == 'mrsfast':
+        return returncode in (0, 1) and bool(
+            re.fullmatch(r'Version: \d+\.\d+\.\d+\s+Build Date: .+', version))
+    return returncode == 0 and bool(version)
+
+
 def validate_fixture(fixture, lengths, ks):
     reference = fixture / 'input/reference.fa'
     ref_records = unique_records(fasta_records(reference), 'reference')
@@ -134,7 +145,7 @@ def execute_matrix(mapper, a):
     })
     version_result = run_command([exe, '--version'], out, 'version', a.timeout)
     version = read_version(out)
-    if version_result['returncode'] != 0 or not version:
+    if not valid_version_probe(mapper, version_result['returncode'], version):
         raise RuntimeError('Could not obtain mapper version; see version logs')
     # Capture help but do not require a zero exit status: some programs exit nonzero.
     run_command([exe, '--help'], out, 'help', a.timeout)
