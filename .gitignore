@@ -1,16 +1,34 @@
-*
-!.gitignore
-!README.md
-!bowtie2_montecarlo.py
-!bwa_mapping.sh
-!hisat2_mapping.sh
-!indexing.sh
-!make_contacts_sample.sh
-!make_contacts_universal_notsample.sh
-!master_mapping.sh
-!master_until_cigar.sh
-!sam2bam_and_sort.sh
-!star_montecarlo.py
-!scatterplots.py
-!reports/
-!reports/**
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Bioinformatics data
+*.fastq
+*.fq
+*.fasta
+*.fa
+*.fastq.gz
+*.fq.gz
+*.fa.gz
+*.sam
+*.bam
+*.bai
+*.cram
+
+# Generated files
+results/
+output/
+tmp/
+logs/
+*.log
+
+# IDE
+.idea/
+.vscode/
+.ipynb_checkpoints/
+
+# Credentials
+.env
+.env.*
