@@ -73,7 +73,7 @@ def safe_max_hits(reference):
     return 2 * sum(map(len, reference.values())) + 1
 
 
-def command_for(mapper, exe, reference, reads, length, k, threads, ref_records, ws, filter_name):
+def command_for(mapper, exe, reference, reads, length, k, threads, ref_records, ws, filter_name, output_format='sam'):
     if mapper == 'mrsfast':
         return [exe, '--search', reference, '--seq', reads, '-e', str(k),
                 '--threads', str(threads), '-o', 'alignments.sam', '-u', 'unmapped.fastq']
@@ -81,7 +81,8 @@ def command_for(mapper, exe, reference, reads, length, k, threads, ref_records, 
             '--recognition-rate', '100', '--no-gaps', '--dont-shrink-alignments',
             '--max-hits', str(safe_max_hits(ref_records)), '--thread-count', str(threads),
             '--filter', filter_name, '--repeat-length', str(max(map(len, ref_records.values())) + 1),
-            '--overabundance-cut', '1', '-o', 'alignments.sam', reference, reads]
+            '--overabundance-cut', '1', '--position-format', '0', '--read-naming', '0', '--genome-naming', '0',
+            '-o', 'alignments.' + output_format, reference, reads]
 
 
 def read_version(out):
@@ -126,6 +127,8 @@ def execute_matrix(mapper, a):
     exe = a.exe.resolve()
     if not exe.is_file():
         raise ValueError(f'Executable not found: {exe}')
+    if mapper != 'razers3' and a.output_format != 'sam':
+        raise ValueError('Native .razers output is only supported by RazerS 3')
     lengths, ks = sorted(set(a.lengths)), sorted(set(a.mismatches))
     if any(not 12 <= l <= 27 for l in lengths) or any(k not in (0, 1, 2, 3) for k in ks):
         raise ValueError('Supported matrix: lengths 12..27, k=0,1,2,3')
@@ -143,6 +146,7 @@ def execute_matrix(mapper, a):
         'reference_n_policy': 'mismatch',
         'allow_read_n': a.allow_read_n,
         'read_n_policy': 'mismatch_including_N_N',
+        'output_format': a.output_format,
         'ws': a.ws if mapper == 'mrsfast' else None,
         'filter': a.filter if mapper == 'razers3' else None,
         'git_commit': commit.stdout.strip() if commit.returncode == 0 else None,
@@ -193,14 +197,14 @@ def execute_matrix(mapper, a):
                 else:
                     reads = fixture / 'input' / f'reads_{length}.fastq'
                     command = command_for(mapper, exe, mapping_ref, reads, length, k,
-                                          a.threads, refs, a.ws, a.filter)
+                                          a.threads, refs, a.ws, a.filter, a.output_format)
                     result = run_command(command, run_dir, 'mapping', a.timeout)
                     row.update(returncode=result['returncode'], mapping_seconds=result['seconds'])
-                    sam = run_dir / 'alignments.sam'
+                    sam = run_dir / ('alignments.' + a.output_format)
                     if result['returncode'] != 0:
                         row.update(status='ERROR', reason=result['error'] or 'Nonzero mapper exit status')
                     elif not sam.is_file():
-                        row.update(status='ERROR', reason='SAM output absent')
+                        row.update(status='ERROR', reason='Alignment output absent')
                     else:
                         try:
                             compare(reference, reads, fixture/'oracle'/f'L{length}', sam, k,
@@ -231,6 +235,7 @@ def main():
     p.add_argument('--timeout', type=float, default=300, help='Seconds per subprocess')
     p.add_argument('--allow-reference-n', action='store_true', help='Permit ACGTN reference; N counts as a mismatch')
     p.add_argument('--allow-read-n', action='store_true', help='Permit ACGTN reads; N counts as a mismatch including N-N')
+    p.add_argument('--output-format', choices=['sam', 'razers'], default='sam')
     p.add_argument('--ws', type=int, choices=range(8, 15), default=8)
     p.add_argument('--filter', choices=['pigeonhole', 'swift'], default='pigeonhole')
     a = p.parse_args()

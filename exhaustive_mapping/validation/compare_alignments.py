@@ -127,6 +127,45 @@ def normalize_sam(path, reads, reference, k, duplicate_counts=None):
     return hits, invalid, duplicates, unmapped_records, mapped_records
 
 
+def normalize_razers(path, reads, reference, k, duplicate_counts=None):
+    """Native single-end .razers output, position-format 0, named contigs/reads."""
+    hits, invalid = set(), []
+    duplicates, mapped_records = 0, 0
+    with open(path) as f:
+        for line_number, line in enumerate(f, 1):
+            fields = line.rstrip('\r\n').split('\t')
+            try:
+                if len(fields) != 8:
+                    raise ValueError('Expected eight native RazerS fields')
+                rid, read_start, read_end, direction, chrom, start_s, end_s, identity = fields
+                if rid not in reads or chrom not in reference or direction not in ('F', 'R'):
+                    raise ValueError('Unknown read/contig or invalid orientation')
+                seq = reads[rid]
+                start, end = int(start_s), int(end_s)
+                if int(read_start) != 0 or int(read_end) != len(seq) or start < 0 or end > len(reference[chrom]) or end-start != len(seq):
+                    raise ValueError('Not a full-length ungapped interval')
+                strand = '+' if direction == 'F' else '-'
+                query = seq if strand == '+' else reverse_complement(seq)
+                window = reference[chrom][start:end]
+                mm = sum(a != b or a == 'N' for a,b in zip(query, window))
+                if mm > k:
+                    raise ValueError('Recomputed mismatch count exceeds threshold')
+                # SeqAn outputFormat.h prints identity with %.5g (rounded).
+                if not abs(float(identity) - 100.0*(1-mm/len(seq))) <= 0.001:
+                    raise ValueError('Identity disagrees with recomputed mismatch count')
+                hit = (rid, chrom, start, end, strand, mm)
+            except ValueError as exc:
+                invalid.append((line_number, fields[0], str(exc), line.rstrip('\r\n').replace('\t', ' | ')))
+                continue
+            mapped_records += 1
+            if hit in hits:
+                duplicates += 1
+                if duplicate_counts is not None:
+                    duplicate_counts[hit] += 1
+            hits.add(hit)
+    return hits, invalid, duplicates, 0, mapped_records
+
+
 def compare(reference_path, reads_path, oracle_dir, sam_path, k, out_dir):
     reference = unique_records(fasta_records(reference_path), 'reference')
     reads = unique_records(fastq_records(reads_path), 'reads')
@@ -140,7 +179,8 @@ def compare(reference_path, reads_path, oracle_dir, sam_path, k, out_dir):
         raise ValueError('Invalid mismatch threshold')
     expected = oracle_hits(oracle_dir, reads, k)
     duplicate_counts = Counter()
-    actual, invalid, duplicates, unmapped, mapped = normalize_sam(sam_path, reads, reference, k, duplicate_counts)
+    normalizer = normalize_razers if sam_path.suffix == '.razers' else normalize_sam
+    actual, invalid, duplicates, unmapped, mapped = normalizer(sam_path, reads, reference, k, duplicate_counts)
     missing = expected - actual
     extra = actual - expected
     exp_n, obs_n = Counter(h[0] for h in expected), Counter(h[0] for h in actual)
@@ -192,11 +232,13 @@ def main():
     p.add_argument('--reference', required=True, type=Path)
     p.add_argument('--reads', required=True, type=Path)
     p.add_argument('--oracle-dir', required=True, type=Path)
-    p.add_argument('--sam', required=True, type=Path)
+    input_group = p.add_mutually_exclusive_group(required=True)
+    input_group.add_argument('--sam', type=Path)
+    input_group.add_argument('--razers', type=Path, help='Native .razers file (position-format 0)')
     p.add_argument('--max-mismatches', required=True, type=int)
     p.add_argument('--out-dir', required=True, type=Path)
     a = p.parse_args()
-    return 0 if compare(a.reference, a.reads, a.oracle_dir, a.sam, a.max_mismatches, a.out_dir) else 1
+    return 0 if compare(a.reference, a.reads, a.oracle_dir, a.sam or a.razers, a.max_mismatches, a.out_dir) else 1
 
 
 if __name__ == '__main__':

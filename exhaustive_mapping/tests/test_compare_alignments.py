@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'validation'))
-from compare_alignments import compare, normalize_record, oracle_hits, normalize_sam
+from compare_alignments import compare, normalize_record, oracle_hits, normalize_sam, normalize_razers
 
 
 class TestSAMNormalization(unittest.TestCase):
@@ -70,6 +70,20 @@ class TestSAMNormalization(unittest.TestCase):
             p.write_text('@HD\tVN:1.6\n' + r + '\n' + r + '\n' + 'bad\n')
             hits, invalid, dup, unmapped, mapped = normalize_sam(p, self.reads, self.ref, 0)
             self.assertEqual((len(hits), len(invalid), dup, unmapped, mapped), (1, 1, 1, 0, 2))
+
+
+class TestNativeRazers(unittest.TestCase):
+    def test_native_coordinates_identity_and_duplicates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / 'alignments.razers'
+            p.write_text('r\t0\t4\tF\ta\t0\t4\t75\n'
+                         'r\t0\t4\tF\ta\t0\t4\t75\n'
+                         'r\t0\t4\tR\tb\t0\t4\t75\n'
+                         'r\t0\t4\tF\ta\t0\t4\t100\n'
+                         'r\t0\t4\tF\ta\t0\t3\t75\n')
+            hits, invalid, dup, unmapped, mapped = normalize_razers(p, {'r':'AANG'}, {'a':'AANG', 'b':'CNTT'}, 1)
+            self.assertEqual(hits, {('r','a',0,4,'+',1), ('r','b',0,4,'-',1)})
+            self.assertEqual((len(invalid),dup,unmapped,mapped), (2,1,0,3))
 
 
 class TestComparison(unittest.TestCase):

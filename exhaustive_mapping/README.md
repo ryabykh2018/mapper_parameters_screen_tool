@@ -89,6 +89,24 @@ done
 
 This tests the k=3 hit set (including hits with 0–2 mismatches) without repeating the previous parameter matrix. Retain all comparisons, including FAIL. A four-error control must not hit its planted source locus; other valid hits are allowed.
 
+## Native RazerS output validation
+
+The SAM writer can realign ungapped hits with indels. Keep strict SAM comparisons unchanged. To test the native coordinate output, repeat the k=3 fixtures using `--output-format razers` and a fresh output directory. The comparator checks both coordinate spans and recomputes mismatch count, then verifies the rounded identity. Native files have no CIGAR or NM tags.
+
+```bash
+ROOT=/mnt/scratch/rnachrom/ryabykh2018/mapping_study/results/validation
+for SEED in 46 47; do
+    WORK="$ROOT/k3_seed${SEED}"
+    N_FLAGS=()
+    if [[ "$SEED" == 47 ]]; then
+        N_FLAGS=(--allow-reference-n --allow-read-n)
+    fi
+    python3 validation/validation_runner.py razers3 --fixture "$WORK" \
+        --out-dir "$WORK/razers3/native_run01" --mismatches 3 \
+        --output-format razers "${N_FLAGS[@]}"
+done
+```
+
 ## Outputs
 
 - Input: reference.fa, reads_<length>.fastq, read_cases.tsv, manifest.json.
