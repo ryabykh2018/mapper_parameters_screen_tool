@@ -1,0 +1,39 @@
+import sys
+import unittest
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'validation'))
+from brute_force_mapping import all_hits, status
+
+
+class TestOracle(unittest.TestCase):
+    def test_both_strands_and_boundaries(self):
+        self.assertEqual(set(all_hits('AACG', {'a': 'AACG', 'b': 'CGTT'}, 0)),
+                         {('a', 0, 4, '+', 0), ('b', 0, 4, '-', 0)})
+
+    def test_palindrome_counts_both_orientations(self):
+        self.assertEqual(set(all_hits('ACGT', {'a': 'ACGT'}, 0)),
+                         {('a', 0, 4, '+', 0), ('a', 0, 4, '-', 0)})
+
+    def test_overlap(self):
+        self.assertEqual(set(all_hits('AAA', {'a': 'AAAA'}, 0)),
+                         {('a', 0, 3, '+', 0), ('a', 1, 4, '+', 0)})
+
+    def test_no_cross_contig_or_ambiguous_window(self):
+        self.assertEqual(list(all_hits('AAAA', {'a': 'AA', 'b': 'AA', 'c': 'AANA'}, 2)), [])
+
+    def test_mismatch_counts(self):
+        ref = {'a': 'AACG', 'b': 'AACA', 'c': 'AGCA'}
+        hits = set(all_hits('AACG', ref, 2))
+        self.assertEqual(hits, {('a', 0, 4, '+', 0), ('b', 0, 4, '+', 1), ('c', 0, 4, '+', 2)})
+        self.assertEqual(set(all_hits('AACG', ref, 1)), {h for h in hits if h[-1] <= 1})
+
+    def test_status(self):
+        self.assertEqual([status(n) for n in range(3)], ['Unmapped', 'Unique', 'Multi'])
+
+    def test_reject_invalid_read(self):
+        with self.assertRaises(ValueError):
+            list(all_hits('AANC', {'a': 'AACG'}, 2))
+
+
+if __name__ == '__main__':
+    unittest.main()
