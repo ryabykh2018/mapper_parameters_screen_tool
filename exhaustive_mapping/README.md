@@ -1,21 +1,65 @@
-# Exhaustive mapping — validation oracle (initial prototype)
+# Synthetic all-mapper validation
 
-Independent small-reference Hamming-distance ground truth for validating all-mappers. Not intended for whole-genome production mapping. Python 3.8+, standard library only. Run commands from `exhaustive_mapping/`. Use a separate work directory outside the Git repository.
+Validate exhaustive ungapped mapping for short RNA/DNA fragments (12–27 nt, 0–2 mismatches). The independent oracle enumerates both strands; N on either side, including N–N, costs one mismatch. Only ACGTN is accepted. See the [scientific report](../docs/research/01_all_mapper_validation.md) and [validation summary](../docs/research/validation_summary.tsv).
+
+## Requirements
+
+Python 3.8+ (standard library), Bash, Conda; mrsFAST-Ultra 3.4.2 and RazerS 3.5.12. Install separately:
 
 ```bash
-WORK=/mnt/scratch/rnachrom/ryabykh2018/mapping_study/results/validation/oracle_smoke
-python -m unittest discover -s tests -v
-python validation/generate_test_data.py --out-dir "$WORK/input" --reads-per-length 12
-for L in $(seq 12 27); do
-  python validation/brute_force_mapping.py \
-    --reference "$WORK/input/reference.fa" \
-    --reads "$WORK/input/reads_${L}.fastq" \
-    --max-mismatches 2 --out-dir "$WORK/oracle/L${L}"
+mkdir -p "$HOME/tools"
+for spec in mrsfast=3.4.2 razers3=3.5.12; do
+    conda create -y -p "$HOME/tools/${spec%%=*}" --override-channels \
+        -c conda-forge -c bioconda --strict-channel-priority "$spec" || exit 1
 done
 ```
 
-For the main validation fixture, use `--reads-per-length 100` (default) and a fresh work directory. All output files are created exclusively (no silent overwrites). Input FASTQ files must have four lines per record. FASTA is multiline. Duplicate IDs, empty sequences and symbols outside ACGTN are rejected. The optional `--with-n-spacers` creates a separate technical fixture for ambiguous reference bases; the oracle accepts ACGTN references and reads. A position is a match only when both bases are identical A/C/G/T; N-N is a mismatch. Use --with-n-reads to append N-containing control reads. Generation labels are not ground truth: random background matches can change each read's status, especially for short reads. Inspect `status.tsv` to check coverage of Unmapped/Unique/Multi cases before formal validation.
+The runner defaults to ~/tools/<mapper>/bin/<mapper>; override with --exe. Preserve `conda list --explicit -p <prefix>` with the experiment.
 
-`hits.tsv`: read_id, chr, start, end, strand, mismatches. Coordinates are zero-based half-open; both strands count separately (including palindromes). All hits are returned, with no cap or clipping, indels or splicing. Contig boundaries are respected. `status.tsv` includes every input ID at each threshold, with all-hits/best-hit counts and statuses. A missing `min_mismatches` means no permissible hit at that threshold. The generator writes one FASTQ per read length, a manifest and generation-case labels.
+## Reproduce the four fixtures
 
-Next: implement independent SAM normalization/comparison, record all-mapper versions and commands, compare every oriented locus and mismatch count at each supported threshold. Reject missing and unexpected hits. Validate mrsFAST-Ultra and RazerS 3 against the same oracle. The upstream mrsFAST-Ultra source restricts window size to 8–14 and reduces the requested mismatch threshold when read_length/window_size - 1 is smaller; therefore do not assume full sensitivity at k=2 for lengths below 24. This is a necessary seed-size condition, not empirical validation.
+From the repository's exhaustive_mapping directory. Use a **new** results directory outside Git. Each command creates new files; do not overwrite previous experiments.
+
+```bash
+python3 -m unittest discover -s tests -v
+ROOT=/mnt/scratch/rnachrom/ryabykh2018/mapping_study/results/validation_reproduction
+mkdir -p "$ROOT"
+
+python3 validation/generate_test_data.py --out-dir "$ROOT/fixture_seed42/input" --seed 42
+for SEED in 43 44; do
+    python3 validation/generate_test_data.py --out-dir "$ROOT/positions_seed${SEED}/input" \
+        --seed "$SEED" --background-length 256 --reads-per-length 12 --all-positions || exit 1
+done
+python3 validation/generate_test_data.py --out-dir "$ROOT/fixture_N_seed45_both/input" \
+    --seed 45 --with-n-spacers --with-n-reads
+
+for FIXTURE in fixture_seed42 positions_seed43 positions_seed44 fixture_N_seed45_both; do
+    WORK="$ROOT/$FIXTURE"
+    for L in $(seq 12 27); do
+        python3 validation/brute_force_mapping.py \
+            --reference "$WORK/input/reference.fa" --reads "$WORK/input/reads_${L}.fastq" \
+            --max-mismatches 2 --out-dir "$WORK/oracle/L${L}" || exit 1
+    done
+    N_FLAGS=()
+    if [[ "$FIXTURE" == fixture_N_seed45_both ]]; then
+        N_FLAGS=(--allow-reference-n --allow-read-n)
+    fi
+    for MAPPER in mrsfast razers3; do
+        python3 validation/validation_runner.py "$MAPPER" \
+            --fixture "$WORK" --out-dir "$WORK/$MAPPER/run01" "${N_FLAGS[@]}"
+        # Exit 1 denotes FAIL or ERROR; inspect the summary (mrsFAST N FAIL is expected).
+    done
+done
+```
+
+Defaults: 4 threads, lengths 12–27, k=0,1,2, timeout 300 s per subprocess. Use --lengths 24 --mismatches 0 1 2 for a smoke test with a new output directory. The runner supports --ws (mrsFAST, default 8), --filter (RazerS, default pigeonhole). Parameters are for small synthetic references, not whole-genome runs.
+
+## Outputs
+
+- Input: reference.fa, reads_<length>.fastq, read_cases.tsv, manifest.json.
+- Oracle: hits.tsv and status.tsv, zero-based half-open coordinates; every input read represented at every threshold.
+- Mapper: manifest.json with SHA256, Git revision, version and parameters; command, execution logs, SAM, validation_summary.tsv and comparison tables per length/k.
+- Comparator: exact oriented hit sets, missing/extra/invalid/duplicate records, per-read and aggregate statistics. A missing NM is accepted, an inconsistent NM is rejected. Duplicates are counted separately; unmapped IDs remain in the denominator.
+- PASS: no missing/extra/invalid records; FAIL: disagreement; ERROR: execution/comparison failure; UNSUPPORTED: not run. Expected mrsFAST N–N disagreement is retained as FAIL, not silently normalized.
+
+Standalone comparison: `python3 validation/compare_alignments.py --reference REF --reads FASTQ --oracle-dir ORACLE --sam SAM --max-mismatches K --out-dir NEW_DIR`. Keep raw outputs outside Git. The committed summary contains selected scientific columns from the four completed experiments; timing and paths are omitted. Historical exclusion-of-N experiment is not part of the final model.

@@ -219,11 +219,12 @@ def execute_matrix(mapper, a):
     return 1 if statuses['ERROR'] or statuses['FAIL'] else 0
 
 
-def main(mapper):
+def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('mapper', choices=['mrsfast', 'razers3'])
     p.add_argument('--fixture', required=True, type=Path)
     p.add_argument('--out-dir', required=True, type=Path, help='New directory; never overwrite an experiment')
-    p.add_argument('--exe', type=Path, default=Path(f'/home/ryabykh2018/tools/{mapper}/bin/{mapper}'))
+    p.add_argument('--exe', type=Path, help='Mapper binary; default: ~/tools/<mapper>/bin/<mapper>')
     p.add_argument('--lengths', type=int, nargs='+', default=list(range(12, 28)))
     p.add_argument('--mismatches', type=int, nargs='+', default=[0, 1, 2])
     p.add_argument('--threads', type=int, default=4)
@@ -232,4 +233,11 @@ def main(mapper):
     p.add_argument('--allow-read-n', action='store_true', help='Permit ACGTN reads; N counts as a mismatch including N-N')
     p.add_argument('--ws', type=int, choices=range(8, 15), default=8)
     p.add_argument('--filter', choices=['pigeonhole', 'swift'], default='pigeonhole')
-    return execute_matrix(mapper, p.parse_args())
+    a = p.parse_args()
+    if a.exe is None:
+        a.exe = Path.home() / 'tools' / a.mapper / 'bin' / a.mapper
+    return execute_matrix(a.mapper, a)
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
