@@ -22,3 +22,44 @@ Each experiment has manifest.json (input and executable SHA256, git revision, se
 PASS means exact agreement of hit sets and no invalid records; duplicate SAM hits are counted separately. FAIL means discrepancies. ERROR means index/mapping/comparator failure. UNSUPPORTED is a skipped configuration, not a mapper result. Empty SAM with successful exit is still compared to the oracle; nonzero exit or absent SAM is ERROR. Runtime here is wall-clock for mapping, not production benchmarking. No RAM measurement yet.
 
 Please send the two validation_summary.tsv files. Keep full results on the server, not in Git. If ERROR or FAIL occurs, retain corresponding logs and comparison files for diagnosis.
+
+## Extended validation (separate fixtures)
+
+From exhaustive_mapping/ (Bash):
+
+```bash
+ROOT=/mnt/scratch/rnachrom/ryabykh2018/mapping_study/results/validation
+for SEED in 43 44; do
+    WORK="$ROOT/positions_seed${SEED}"
+    python3 validation/generate_test_data.py --out-dir "$WORK/input" \
+        --seed "$SEED" --background-length 256 --reads-per-length 12 --all-positions || break
+    for L in $(seq 12 27); do
+        python3 validation/brute_force_mapping.py --reference "$WORK/input/reference.fa" \
+            --reads "$WORK/input/reads_${L}.fastq" --max-mismatches 2 \
+            --out-dir "$WORK/oracle/L${L}" || break 2
+    done
+    python3 validation/run_mrsfast_validation.py --fixture "$WORK" --out-dir "$WORK/mrsfast/ws8_run01"
+    python3 validation/run_razers3_validation.py --fixture "$WORK" --out-dir "$WORK/razers3/pigeonhole_run01"
+done
+```
+
+Each length has all 0/1/2-position patterns on one planted template, one deterministic alternative nucleotide per position, plus reverse complements and a 3-mismatch control, in addition to the 12 standard cases. This covers positional combinations but not all substitution alleles or all possible sequences. The oracle still searches the whole reference. Two seeds test sensitivity to sequence context. Preserve results even if a runner exits 1.
+
+Separate N-policy experiment:
+
+```bash
+WORK="$ROOT/fixture_N_seed45"
+python3 validation/generate_test_data.py --out-dir "$WORK/input" \
+    --seed 45 --reads-per-length 100 --with-n-spacers
+for L in $(seq 12 27); do
+    python3 validation/brute_force_mapping.py --reference "$WORK/input/reference.fa" \
+        --reads "$WORK/input/reads_${L}.fastq" --max-mismatches 2 \
+        --out-dir "$WORK/oracle/L${L}" || break
+done
+python3 validation/run_mrsfast_validation.py --fixture "$WORK" --out-dir "$WORK/mrsfast/ws8_run01" --allow-reference-n
+python3 validation/run_razers3_validation.py --fixture "$WORK" --out-dir "$WORK/razers3/pigeonhole_run01" --allow-reference-n
+```
+
+The N fixture adds N spacers and near-exact copies with one/two Ns. Reads remain ACGT. Oracle excludes all windows containing N; reported alignments touching N are classified as invalid, independently of mapper-specific N handling. A FAIL in this test can reflect a different ambiguity policy, not necessarily a search-sensitivity defect. Investigate before changing the production policy.
+
+All new comparisons also save duplicate_hits.tsv (oriented locus and additional copies). To inspect earlier RazerS duplicates, rerun compare_alignments.py on the existing SAM using a new --out-dir, e.g. L24_k0/comparison_duplicate_audit; no remapping necessary. The original comparison and summary remain unchanged.

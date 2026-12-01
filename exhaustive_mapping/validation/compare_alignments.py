@@ -102,7 +102,7 @@ def normalize_record(fields, reads, reference, k):
     return rid, chrom, start, end, strand, mm
 
 
-def normalize_sam(path, reads, reference, k):
+def normalize_sam(path, reads, reference, k, duplicate_counts=None):
     hits, invalid = set(), []
     duplicates, unmapped_records, mapped_records = 0, 0, 0
     with open(path) as f:
@@ -121,6 +121,8 @@ def normalize_sam(path, reads, reference, k):
             mapped_records += 1
             if hit in hits:
                 duplicates += 1
+                if duplicate_counts is not None:
+                    duplicate_counts[hit] += 1
             hits.add(hit)
     return hits, invalid, duplicates, unmapped_records, mapped_records
 
@@ -135,7 +137,8 @@ def compare(reference_path, reads_path, oracle_dir, sam_path, k, out_dir):
     if not 0 <= k <= length:
         raise ValueError('Invalid mismatch threshold')
     expected = oracle_hits(oracle_dir, reads, k)
-    actual, invalid, duplicates, unmapped, mapped = normalize_sam(sam_path, reads, reference, k)
+    duplicate_counts = Counter()
+    actual, invalid, duplicates, unmapped, mapped = normalize_sam(sam_path, reads, reference, k, duplicate_counts)
     missing = expected - actual
     extra = actual - expected
     exp_n, obs_n = Counter(h[0] for h in expected), Counter(h[0] for h in actual)
@@ -156,6 +159,8 @@ def compare(reference_path, reads_path, oracle_dir, sam_path, k, out_dir):
     passed = not (missing or extra or invalid)
     out_dir.mkdir(parents=True, exist_ok=False)
     write_tsv(out_dir / 'normalized_hits.tsv', HIT_FIELDS, sorted(actual))
+    write_tsv(out_dir / 'duplicate_hits.tsv', (*HIT_FIELDS, 'extra_copies'),
+              ((*h, n) for h, n in sorted(duplicate_counts.items())))
     write_tsv(out_dir / 'missing_hits.tsv', HIT_FIELDS, sorted(missing))
     write_tsv(out_dir / 'extra_hits.tsv', HIT_FIELDS, sorted(extra))
     write_tsv(out_dir / 'invalid_records.tsv', ('sam_line', 'read_id', 'reason', 'record'), invalid)

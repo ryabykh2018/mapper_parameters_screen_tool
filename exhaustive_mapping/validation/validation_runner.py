@@ -99,11 +99,12 @@ def valid_version_probe(mapper, returncode, version):
     return returncode == 0 and bool(version)
 
 
-def validate_fixture(fixture, lengths, ks):
+def validate_fixture(fixture, lengths, ks, allow_reference_n=False):
     reference = fixture / 'input/reference.fa'
     ref_records = unique_records(fasta_records(reference), 'reference')
-    if any(not set(s) <= BASES for s in ref_records.values()):
-        raise ValueError('Primary matrix requires an ACGT-only reference')
+    allowed = BASES | {'N'} if allow_reference_n else BASES
+    if any(not set(s) <= allowed for s in ref_records.values()):
+        raise ValueError('Reference requires ACGT; use --allow-reference-n for a separate N-policy test')
     hashes = {str(reference): sha256(reference)}
     counts = {}
     for length in lengths:
@@ -130,7 +131,7 @@ def execute_matrix(mapper, a):
         raise ValueError('Supported matrix: lengths 12..27, k=0,1,2')
     if a.threads < 1 or a.timeout <= 0:
         raise ValueError('Threads and timeout must be positive')
-    reference, refs, hashes, counts = validate_fixture(fixture, lengths, ks)
+    reference, refs, hashes, counts = validate_fixture(fixture, lengths, ks, a.allow_reference_n)
     out.mkdir(parents=True, exist_ok=False)
     commit = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=Path(__file__).resolve().parent,
                             capture_output=True, text=True, check=False)
@@ -138,6 +139,7 @@ def execute_matrix(mapper, a):
         'mapper': mapper, 'executable': str(exe), 'executable_sha256': sha256(exe),
         'fixture': str(fixture), 'input_sha256': hashes, 'lengths': lengths, 'ks': ks,
         'threads': a.threads, 'timeout_seconds': a.timeout,
+        'allow_reference_n': a.allow_reference_n,
         'ws': a.ws if mapper == 'mrsfast' else None,
         'filter': a.filter if mapper == 'razers3' else None,
         'git_commit': commit.stdout.strip() if commit.returncode == 0 else None,
@@ -223,6 +225,7 @@ def main(mapper):
     p.add_argument('--mismatches', type=int, nargs='+', default=[0, 1, 2])
     p.add_argument('--threads', type=int, default=4)
     p.add_argument('--timeout', type=float, default=300, help='Seconds per subprocess')
+    p.add_argument('--allow-reference-n', action='store_true', help='Separate technical test; oracle excludes all N-containing windows')
     p.add_argument('--ws', type=int, choices=range(8, 15), default=8)
     p.add_argument('--filter', choices=['pigeonhole', 'swift'], default='pigeonhole')
     return execute_matrix(mapper, p.parse_args())
