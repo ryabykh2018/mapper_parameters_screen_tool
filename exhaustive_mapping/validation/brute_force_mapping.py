@@ -64,9 +64,11 @@ def unique_records(records, label):
 
 
 def all_hits(read, reference, k):
-    """Yield (contig, start, end, strand, distance); zero-based half-open; reference N counts as a mismatch."""
-    if not read or not set(read) <= BASES or not 0 <= k <= len(read):
-        raise ValueError('Expected an ACGT read and 0 <= k <= read length')
+    """Yield (contig, start, end, strand, distance); zero-based half-open; N on either side counts as a mismatch, including N-N."""
+    if not read or not set(read) <= REFERENCE_BASES or not 0 <= k <= len(read):
+        raise ValueError('Expected an ACGTN read and 0 <= k <= read length')
+    if read.count('N') > k:
+        return
     size = len(read)
     orientations = (('+', read), ('-', reverse_complement(read)))
     for chrom, seq in reference.items():
@@ -75,7 +77,7 @@ def all_hits(read, reference, k):
             if not set(window) <= REFERENCE_BASES:
                 continue
             for strand, query in orientations:
-                distance = sum(a != b for a, b in zip(query, window))
+                distance = sum(a != b or a == 'N' for a, b in zip(query, window))
                 if distance <= k:
                     yield chrom, start, start + size, strand, distance
 
@@ -95,8 +97,8 @@ def main():
     reads = unique_records(fastq_records(args.reads), 'reads')
     if any(not set(s) <= REFERENCE_BASES for s in ref.values()):
         parser.error('Reference must contain only ACGTN')
-    if any(not set(s) <= BASES or not 0 <= args.max_mismatches <= len(s) for s in reads.values()):
-        parser.error('Reads must contain only ACGT; mismatch threshold must be between 0 and read length')
+    if any(not set(s) <= REFERENCE_BASES or not 0 <= args.max_mismatches <= len(s) for s in reads.values()):
+        parser.error('Reads must contain only ACGTN; mismatch threshold must be between 0 and read length')
     args.out_dir.mkdir(parents=True, exist_ok=True)
     with (args.out_dir / 'hits.tsv').open('x', newline='') as hf, (args.out_dir / 'status.tsv').open('x', newline='') as sf:
         hits = csv.writer(hf, delimiter='\t', lineterminator='\n')

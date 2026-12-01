@@ -60,6 +60,27 @@ python3 validation/run_mrsfast_validation.py --fixture "$WORK" --out-dir "$WORK/
 python3 validation/run_razers3_validation.py --fixture "$WORK" --out-dir "$WORK/razers3/pigeonhole_run01" --allow-reference-n
 ```
 
-The N fixture adds N spacers and near-exact copies with one/two Ns. Reads remain ACGT. Oracle counts each reference N as one mismatch against ACGT reads. Results generated before the policy change used an exclusion rule and must not be compared with the new oracle. To repeat the existing fixture without overwriting history, create a new work directory with a symlink to the previous input directory, regenerate the oracle, and run both mappers.
+The N fixture adds N spacers and near-exact copies with one/two Ns. For the original fixture reads remain ACGT. The current oracle counts N on either side as one mismatch per position, including N-N. Results generated before the policy change used an exclusion rule and must not be compared with the new oracle. To repeat the existing fixture without overwriting history, create a new work directory with a symlink to the previous input directory, regenerate the oracle, and run both mappers.
 
 All new comparisons also save duplicate_hits.tsv (oriented locus and additional copies). To inspect earlier RazerS duplicates, rerun compare_alignments.py on the existing SAM using a new --out-dir, e.g. L24_k0/comparison_duplicate_audit; no remapping necessary. The original comparison and summary remain unchanged.
+
+## Final N-policy validation (reference and reads)
+
+Use a fresh fixture, retaining the same seed and reference settings as fixture_N_seed45. The generator appends N reads without consuming random numbers; the original ACGT reads remain unchanged. Includes all one/two N position patterns and reverse complements, one N plus one defined substitution at distinct positions, and a three-N negative control. Do not use --match-N with RazerS. N-N costs one, not two.
+
+```bash
+ROOT=/mnt/scratch/rnachrom/ryabykh2018/mapping_study/results/validation
+WORK="$ROOT/fixture_N_seed45_both"
+python3 validation/generate_test_data.py --out-dir "$WORK/input" \
+    --seed 45 --with-n-spacers --with-n-reads
+cmp "$ROOT/fixture_N_seed45/input/reference.fa" "$WORK/input/reference.fa"
+for L in $(seq 12 27); do
+    python3 validation/brute_force_mapping.py --reference "$WORK/input/reference.fa" \
+        --reads "$WORK/input/reads_${L}.fastq" --max-mismatches 2 \
+        --out-dir "$WORK/oracle/L${L}" || break
+done
+python3 validation/run_mrsfast_validation.py --fixture "$WORK" --out-dir "$WORK/mrsfast/ws8_run01" --allow-reference-n --allow-read-n
+python3 validation/run_razers3_validation.py --fixture "$WORK" --out-dir "$WORK/razers3/pigeonhole_run01" --allow-reference-n --allow-read-n
+```
+
+No prior ACGT-only experiment needs repeating. If FAIL occurs inspect missing_hits.tsv, invalid_records.tsv and read_cases.tsv. Strict NM/CIGAR checks stay unchanged; distinguish mapper-specific reporting from missing loci.

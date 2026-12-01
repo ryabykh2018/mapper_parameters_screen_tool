@@ -37,6 +37,15 @@ class TestSAMNormalization(unittest.TestCase):
         with self.assertRaises(ValueError):
             normalize_record(self.record(chrom='n', tags=['NM:i:0']), self.reads, self.ref, 1)
 
+    def test_read_n_and_n_n(self):
+        reads = {'r': 'AANG'}
+        self.assertEqual(normalize_record(self.record(chrom='n', seq='AANG', tags=['NM:i:1']), reads, self.ref, 1)[-1], 1)
+        self.assertEqual(normalize_record(self.record(chrom='a', seq='AANG', tags=['NM:i:1']), reads, self.ref, 1)[-1], 1)
+        self.assertEqual(normalize_record(self.record(flag=16, chrom='b', seq='CNTT', tags=['NM:i:2']), reads, {'b':'CGNT'}, 2)[-1], 2)
+        for k, tags in [(0, ['NM:i:1']), (1, ['NM:i:0'])]:
+            with self.assertRaises(ValueError):
+                normalize_record(self.record(chrom='n', seq='AANG', tags=tags), reads, self.ref, k)
+
     def test_unmapped(self):
         self.assertIsNone(normalize_record(self.record(flag=4, chrom='*', pos=0, cigar='*'), self.reads, self.ref, 0))
 

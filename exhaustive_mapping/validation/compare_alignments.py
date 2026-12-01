@@ -85,7 +85,7 @@ def normalize_record(fields, reads, reference, k):
         raise ValueError('Reference window contains unsupported bases')
     if fields[9] != '*' and fields[9].upper() != query:
         raise ValueError('SAM SEQ differs from oriented input read')
-    mismatch = [a != b for a, b in zip(query, window)]
+    mismatch = [a != b or a == 'N' for a, b in zip(query, window)]
     offset = 0
     for n, op in ops:
         n = int(n)
@@ -133,8 +133,8 @@ def compare(reference_path, reads_path, oracle_dir, sam_path, k, out_dir):
     if any(not set(s) <= REFERENCE_BASES for s in reference.values()):
         raise ValueError('Reference must contain only ACGTN')
     lengths = {len(s) for s in reads.values()}
-    if len(lengths) != 1 or any(not set(s) <= BASES for s in reads.values()):
-        raise ValueError('Expected ACGT reads of one length per validation run')
+    if len(lengths) != 1 or any(not set(s) <= REFERENCE_BASES for s in reads.values()):
+        raise ValueError('Expected ACGTN reads of one length per validation run')
     length = next(iter(lengths))
     if not 0 <= k <= length:
         raise ValueError('Invalid mismatch threshold')

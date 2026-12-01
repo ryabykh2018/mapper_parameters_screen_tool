@@ -36,9 +36,16 @@ class TestOracle(unittest.TestCase):
     def test_status(self):
         self.assertEqual([status(n) for n in range(3)], ['Unmapped', 'Unique', 'Multi'])
 
+    def test_read_n_and_n_n(self):
+        ref = {'a': 'AACG', 'b': 'AANG', 'c': 'CGNT'}
+        self.assertEqual(list(all_hits('AANG', ref, 0)), [])
+        self.assertEqual(set(all_hits('AANG', ref, 1)), {('a', 0, 4, '+', 1), ('b', 0, 4, '+', 1)})
+        self.assertEqual(list(all_hits('NNNA', {'a': 'NNNA'}, 2)), [])
+        self.assertIn(('c', 0, 4, '-', 2), set(all_hits('AANG', ref, 2)))
+
     def test_reject_invalid_read(self):
         with self.assertRaises(ValueError):
-            list(all_hits('AANC', {'a': 'AACG'}, 2))
+            list(all_hits('AARC', {'a': 'AACG'}, 2))
 
 
 if __name__ == '__main__':

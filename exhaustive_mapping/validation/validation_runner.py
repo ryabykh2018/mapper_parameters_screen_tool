@@ -99,7 +99,7 @@ def valid_version_probe(mapper, returncode, version):
     return returncode == 0 and bool(version)
 
 
-def validate_fixture(fixture, lengths, ks, allow_reference_n=False):
+def validate_fixture(fixture, lengths, ks, allow_reference_n=False, allow_read_n=False):
     reference = fixture / 'input/reference.fa'
     ref_records = unique_records(fasta_records(reference), 'reference')
     allowed = BASES | {'N'} if allow_reference_n else BASES
@@ -110,7 +110,7 @@ def validate_fixture(fixture, lengths, ks, allow_reference_n=False):
     for length in lengths:
         reads_path = fixture / 'input' / f'reads_{length}.fastq'
         reads = unique_records(fastq_records(reads_path), 'reads')
-        if any(len(s) != length or not set(s) <= BASES for s in reads.values()):
+        if any(len(s) != length or not set(s) <= (BASES | {'N'} if allow_read_n else BASES) for s in reads.values()):
             raise ValueError(f'Invalid length or base in {reads_path}')
         oracle_dir = fixture / 'oracle' / f'L{length}'
         for path in (reads_path, oracle_dir/'hits.tsv', oracle_dir/'status.tsv'):
@@ -131,7 +131,7 @@ def execute_matrix(mapper, a):
         raise ValueError('Supported matrix: lengths 12..27, k=0,1,2')
     if a.threads < 1 or a.timeout <= 0:
         raise ValueError('Threads and timeout must be positive')
-    reference, refs, hashes, counts = validate_fixture(fixture, lengths, ks, a.allow_reference_n)
+    reference, refs, hashes, counts = validate_fixture(fixture, lengths, ks, a.allow_reference_n, a.allow_read_n)
     out.mkdir(parents=True, exist_ok=False)
     commit = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=Path(__file__).resolve().parent,
                             capture_output=True, text=True, check=False)
@@ -141,6 +141,8 @@ def execute_matrix(mapper, a):
         'threads': a.threads, 'timeout_seconds': a.timeout,
         'allow_reference_n': a.allow_reference_n,
         'reference_n_policy': 'mismatch',
+        'allow_read_n': a.allow_read_n,
+        'read_n_policy': 'mismatch_including_N_N',
         'ws': a.ws if mapper == 'mrsfast' else None,
         'filter': a.filter if mapper == 'razers3' else None,
         'git_commit': commit.stdout.strip() if commit.returncode == 0 else None,
@@ -227,6 +229,7 @@ def main(mapper):
     p.add_argument('--threads', type=int, default=4)
     p.add_argument('--timeout', type=float, default=300, help='Seconds per subprocess')
     p.add_argument('--allow-reference-n', action='store_true', help='Permit ACGTN reference; N counts as a mismatch')
+    p.add_argument('--allow-read-n', action='store_true', help='Permit ACGTN reads; N counts as a mismatch including N-N')
     p.add_argument('--ws', type=int, choices=range(8, 15), default=8)
     p.add_argument('--filter', choices=['pigeonhole', 'swift'], default='pigeonhole')
     return execute_matrix(mapper, p.parse_args())

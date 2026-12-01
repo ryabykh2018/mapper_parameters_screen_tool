@@ -41,6 +41,30 @@ def positional_cases(template):
     yield 'positions_3mm_reverse', reverse_complement(seq)
 
 
+def n_cases(template):
+    """All one/two N positions, three-N controls, mixed substitution + N, both strands."""
+    size = len(template)
+    def pair(label, seq):
+        return [(label + '_forward', seq), (label + '_reverse', reverse_complement(seq))]
+    for k in (1, 2):
+        for positions in combinations(range(size), k):
+            seq = list(template)
+            for pos in positions:
+                seq[pos] = 'N'
+            label = f'read_{k}N_' + ','.join(str(p+1) for p in positions)
+            yield from pair(label, ''.join(seq))
+    seq = list(template)
+    for pos in (0, size//2, size-1):
+        seq[pos] = 'N'
+    yield from pair('read_3N', ''.join(seq))
+    for pos in range(size):
+        seq = list(template)
+        seq[pos] = 'N'
+        other = (pos + size//2) % size
+        seq[other] = 'CGTA'['ACGT'.index(seq[other])]
+        yield from pair(f'read_1N_1mm_{pos+1}_{other+1}', ''.join(seq))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--out-dir', type=Path, required=True)
@@ -51,6 +75,7 @@ def main():
     p.add_argument('--with-n-spacers', action='store_true', help='Separate technical test of ambiguous reference bases')
     p.add_argument('--all-positions', action='store_true', help='Add every 0/1/2 mismatch position pattern and reverse complements')
     p.add_argument('--background-length', type=int, default=5000, help='Random bases per contig before planted motifs')
+    p.add_argument('--with-n-reads', action='store_true', help='Append N-containing reads at all one/two N positions, plus mixed and negative controls')
     args = p.parse_args()
     if not 4 <= args.min_length <= args.max_length <= 100 or args.reads_per_length < 12:
         p.error('Require lengths 4..100 and at least 12 reads per length')
@@ -105,6 +130,8 @@ def main():
                 pool.append((f'background_{n}mm' if n < 3 else 'random', mutate(rng, seq, n) if n < 3 else random_seq(rng, size)))
             if args.all_positions:
                 pool.extend(positional_cases(unique))
+            if args.with_n_reads:
+                pool.extend(n_cases(unique))
             n_reads += len(pool)
             with (out / f'reads_{size}.fastq').open('x') as fq:
                 for i, (case, seq) in enumerate(pool, 1):
