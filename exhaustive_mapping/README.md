@@ -91,7 +91,7 @@ This tests the k=3 hit set (including hits with 0–2 mismatches) without repeat
 
 ## Native RazerS output validation
 
-The SAM writer can realign ungapped hits with indels. Keep strict SAM comparisons unchanged. The native format passed all 32 k=3 checks (seeds 46 and 47). To reproduce this result, repeat the k=3 fixtures using `--output-format razers` and a fresh output directory. The comparator checks both coordinate spans and recomputes mismatch count, then verifies the rounded identity. Native files have no CIGAR or NM tags. Native output is preferred for further benchmarking; native output at k=0–2 has not yet been tested separately.
+The SAM writer can realign ungapped hits with indels. Keep strict SAM comparisons unchanged. The native format passed all 32 k=3 checks (seeds 46 and 47). To reproduce this result, repeat the k=3 fixtures using `--output-format razers` and a fresh output directory. The comparator checks both coordinate spans and recomputes mismatch count, then verifies the rounded identity. Native files have no CIGAR or NM tags. Native output passed all 224 checks (k=0–3) and is preferred for further benchmarking. Deduplication remains necessary.
 
 ```bash
 ROOT=/mnt/scratch/rnachrom/ryabykh2018/mapping_study/results/validation
@@ -107,6 +107,22 @@ for SEED in 46 47; do
 done
 ```
 
+To reproduce native output for k=0–2 on the four original fixtures:
+
+```bash
+ROOT=/mnt/scratch/rnachrom/ryabykh2018/mapping_study/results/validation
+for FIXTURE in fixture_seed42 positions_seed43 positions_seed44 fixture_N_seed45_both; do
+    WORK="$ROOT/$FIXTURE"
+    N_FLAGS=()
+    if [[ "$FIXTURE" == fixture_N_seed45_both ]]; then
+        N_FLAGS=(--allow-reference-n --allow-read-n)
+    fi
+    python3 validation/validation_runner.py razers3 --fixture "$WORK" \
+        --out-dir "$WORK/razers3/native_run01" --mismatches 0 1 2 \
+        --output-format razers "${N_FLAGS[@]}"
+done
+```
+
 ## Outputs
 
 - Input: reference.fa, reads_<length>.fastq, read_cases.tsv, manifest.json.
@@ -115,4 +131,4 @@ done
 - Comparator: exact oriented hit sets, missing/extra/invalid/duplicate records, per-read and aggregate statistics. A missing NM is accepted, an inconsistent NM is rejected. Duplicates are counted separately; unmapped IDs remain in the denominator.
 - PASS: no missing/extra/invalid records; FAIL: disagreement; ERROR: execution/comparison failure; UNSUPPORTED: not run. Expected mrsFAST N–N disagreement is retained as FAIL, not silently normalized.
 
-Standalone comparison: `python3 validation/compare_alignments.py --reference REF --reads FASTQ --oracle-dir ORACLE --sam SAM --max-mismatches K --out-dir NEW_DIR`. Keep raw outputs outside Git. The committed summary contains selected scientific columns from the six fixtures, including both SAM and native output for k=3; the output_format column distinguishes them. Timing and paths are omitted. Historical exclusion-of-N experiment is not part of the final model.
+Standalone comparison: `python3 validation/compare_alignments.py --reference REF --reads FASTQ --oracle-dir ORACLE --sam SAM --max-mismatches K --out-dir NEW_DIR`. Keep raw outputs outside Git. The committed summary contains selected scientific columns from the six fixtures, including both SAM and native output for k=0–3; the output_format column distinguishes them. Timing and paths are omitted. Historical exclusion-of-N experiment is not part of the final model.
