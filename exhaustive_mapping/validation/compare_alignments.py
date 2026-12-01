@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 from brute_force_mapping import (
-    BASES, HIT_FIELDS, fasta_records, fastq_records, reverse_complement,
+    BASES, REFERENCE_BASES, HIT_FIELDS, fasta_records, fastq_records, reverse_complement,
     status, unique_records,
 )
 
@@ -81,8 +81,8 @@ def normalize_record(fields, reads, reference, k):
     if not ops or ''.join(n + op for n, op in ops) != cigar or sum(int(n) for n, _ in ops) != len(query):
         raise ValueError('CIGAR is not a full-length ungapped alignment')
     window = reference[chrom][start:end]
-    if not set(window) <= BASES:
-        raise ValueError('Reference window contains ambiguous bases')
+    if not set(window) <= REFERENCE_BASES:
+        raise ValueError('Reference window contains unsupported bases')
     if fields[9] != '*' and fields[9].upper() != query:
         raise ValueError('SAM SEQ differs from oriented input read')
     mismatch = [a != b for a, b in zip(query, window)]
@@ -130,6 +130,8 @@ def normalize_sam(path, reads, reference, k, duplicate_counts=None):
 def compare(reference_path, reads_path, oracle_dir, sam_path, k, out_dir):
     reference = unique_records(fasta_records(reference_path), 'reference')
     reads = unique_records(fastq_records(reads_path), 'reads')
+    if any(not set(s) <= REFERENCE_BASES for s in reference.values()):
+        raise ValueError('Reference must contain only ACGTN')
     lengths = {len(s) for s in reads.values()}
     if len(lengths) != 1 or any(not set(s) <= BASES for s in reads.values()):
         raise ValueError('Expected ACGT reads of one length per validation run')

@@ -5,6 +5,7 @@ import csv
 from pathlib import Path
 
 BASES = frozenset('ACGT')
+REFERENCE_BASES = BASES | {'N'}
 COMPLEMENT = str.maketrans('ACGT', 'TGCA')
 HIT_FIELDS = ('read_id', 'chr', 'start', 'end', 'strand', 'mismatches')
 
@@ -63,7 +64,7 @@ def unique_records(records, label):
 
 
 def all_hits(read, reference, k):
-    """Yield (contig, start, end, strand, distance); zero-based half-open."""
+    """Yield (contig, start, end, strand, distance); zero-based half-open; reference N counts as a mismatch."""
     if not read or not set(read) <= BASES or not 0 <= k <= len(read):
         raise ValueError('Expected an ACGT read and 0 <= k <= read length')
     size = len(read)
@@ -71,7 +72,7 @@ def all_hits(read, reference, k):
     for chrom, seq in reference.items():
         for start in range(len(seq) - size + 1):
             window = seq[start:start + size]
-            if not set(window) <= BASES:
+            if not set(window) <= REFERENCE_BASES:
                 continue
             for strand, query in orientations:
                 distance = sum(a != b for a, b in zip(query, window))
@@ -92,6 +93,8 @@ def main():
     args = parser.parse_args()
     ref = unique_records(fasta_records(args.reference), 'reference')
     reads = unique_records(fastq_records(args.reads), 'reads')
+    if any(not set(s) <= REFERENCE_BASES for s in ref.values()):
+        parser.error('Reference must contain only ACGTN')
     if any(not set(s) <= BASES or not 0 <= args.max_mismatches <= len(s) for s in reads.values()):
         parser.error('Reads must contain only ACGT; mismatch threshold must be between 0 and read length')
     args.out_dir.mkdir(parents=True, exist_ok=True)

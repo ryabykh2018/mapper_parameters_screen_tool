@@ -60,6 +60,6 @@ python3 validation/run_mrsfast_validation.py --fixture "$WORK" --out-dir "$WORK/
 python3 validation/run_razers3_validation.py --fixture "$WORK" --out-dir "$WORK/razers3/pigeonhole_run01" --allow-reference-n
 ```
 
-The N fixture adds N spacers and near-exact copies with one/two Ns. Reads remain ACGT. Oracle excludes all windows containing N; reported alignments touching N are classified as invalid, independently of mapper-specific N handling. A FAIL in this test can reflect a different ambiguity policy, not necessarily a search-sensitivity defect. Investigate before changing the production policy.
+The N fixture adds N spacers and near-exact copies with one/two Ns. Reads remain ACGT. Oracle counts each reference N as one mismatch against ACGT reads. Results generated before the policy change used an exclusion rule and must not be compared with the new oracle. To repeat the existing fixture without overwriting history, create a new work directory with a symlink to the previous input directory, regenerate the oracle, and run both mappers.
 
 All new comparisons also save duplicate_hits.tsv (oriented locus and additional copies). To inspect earlier RazerS duplicates, rerun compare_alignments.py on the existing SAM using a new --out-dir, e.g. L24_k0/comparison_duplicate_audit; no remapping necessary. The original comparison and summary remain unchanged.

@@ -18,8 +18,14 @@ class TestOracle(unittest.TestCase):
         self.assertEqual(set(all_hits('AAA', {'a': 'AAAA'}, 0)),
                          {('a', 0, 3, '+', 0), ('a', 1, 4, '+', 0)})
 
-    def test_no_cross_contig_or_ambiguous_window(self):
-        self.assertEqual(list(all_hits('AAAA', {'a': 'AA', 'b': 'AA', 'c': 'AANA'}, 2)), [])
+    def test_no_cross_contig(self):
+        self.assertEqual(list(all_hits('AAAA', {'a': 'AA', 'b': 'AA'}, 2)), [])
+
+    def test_reference_n_counts_as_mismatch(self):
+        ref = {'a': 'AANA', 'b': 'ANNA', 'c': 'TTNT'}
+        self.assertEqual(list(all_hits('AAAA', ref, 0)), [])
+        self.assertEqual(set(all_hits('AAAA', ref, 1)), {('a', 0, 4, '+', 1), ('c', 0, 4, '-', 1)})
+        self.assertEqual(set(all_hits('AAAA', ref, 2)), {('a', 0, 4, '+', 1), ('b', 0, 4, '+', 2), ('c', 0, 4, '-', 1)})
 
     def test_mismatch_counts(self):
         ref = {'a': 'AACG', 'b': 'AACA', 'c': 'AGCA'}

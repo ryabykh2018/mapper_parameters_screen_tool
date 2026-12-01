@@ -28,6 +28,15 @@ class TestSAMNormalization(unittest.TestCase):
     def test_recompute_nm(self):
         self.assertEqual(normalize_record(self.record(chrom='c', cigar='3=1X', seq='*'), self.reads, self.ref, 1)[-1], 1)
 
+    def test_reference_n_counts_as_mismatch(self):
+        self.assertEqual(normalize_record(self.record(chrom='n', tags=['NM:i:1']), self.reads, self.ref, 1),
+                         ('r', 'n', 0, 4, '+', 1))
+        self.assertEqual(normalize_record(self.record(flag=16, chrom='b', seq='CGTT', tags=['NM:i:1']), self.reads, {'b': 'CNTT'}, 1),
+                         ('r', 'b', 0, 4, '-', 1))
+        self.assertEqual(normalize_record(self.record(chrom='n', tags=['NM:i:2']), self.reads, {'n': 'ANNG'}, 2)[-1], 2)
+        with self.assertRaises(ValueError):
+            normalize_record(self.record(chrom='n', tags=['NM:i:0']), self.reads, self.ref, 1)
+
     def test_unmapped(self):
         self.assertIsNone(normalize_record(self.record(flag=4, chrom='*', pos=0, cigar='*'), self.reads, self.ref, 0))
 

@@ -140,6 +140,7 @@ def execute_matrix(mapper, a):
         'fixture': str(fixture), 'input_sha256': hashes, 'lengths': lengths, 'ks': ks,
         'threads': a.threads, 'timeout_seconds': a.timeout,
         'allow_reference_n': a.allow_reference_n,
+        'reference_n_policy': 'mismatch',
         'ws': a.ws if mapper == 'mrsfast' else None,
         'filter': a.filter if mapper == 'razers3' else None,
         'git_commit': commit.stdout.strip() if commit.returncode == 0 else None,
@@ -225,7 +226,7 @@ def main(mapper):
     p.add_argument('--mismatches', type=int, nargs='+', default=[0, 1, 2])
     p.add_argument('--threads', type=int, default=4)
     p.add_argument('--timeout', type=float, default=300, help='Seconds per subprocess')
-    p.add_argument('--allow-reference-n', action='store_true', help='Separate technical test; oracle excludes all N-containing windows')
+    p.add_argument('--allow-reference-n', action='store_true', help='Permit ACGTN reference; N counts as a mismatch')
     p.add_argument('--ws', type=int, choices=range(8, 15), default=8)
     p.add_argument('--filter', choices=['pigeonhole', 'swift'], default='pigeonhole')
     return execute_matrix(mapper, p.parse_args())
