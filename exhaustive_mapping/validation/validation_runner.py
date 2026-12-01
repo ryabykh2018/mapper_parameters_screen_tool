@@ -63,8 +63,8 @@ def supported_mrsfast(length, k, ws):
 
 def percent_identity(length, k):
     """For k>0, avoid the floating-point boundary at exactly k mismatches."""
-    if not 0 <= k <= 2 or length < 12:
-        raise ValueError('Expected length >=12 and k in 0..2')
+    if not 0 <= k <= 3 or length < 12:
+        raise ValueError('Expected length >=12 and k in 0..3')
     return '100' if k == 0 else format(100 * (1 - (k + 0.5) / length), '.12f')
 
 
@@ -127,8 +127,8 @@ def execute_matrix(mapper, a):
     if not exe.is_file():
         raise ValueError(f'Executable not found: {exe}')
     lengths, ks = sorted(set(a.lengths)), sorted(set(a.mismatches))
-    if any(not 12 <= l <= 27 for l in lengths) or any(k not in (0, 1, 2) for k in ks):
-        raise ValueError('Supported matrix: lengths 12..27, k=0,1,2')
+    if any(not 12 <= l <= 27 for l in lengths) or any(k not in (0, 1, 2, 3) for k in ks):
+        raise ValueError('Supported matrix: lengths 12..27, k=0,1,2,3')
     if a.threads < 1 or a.timeout <= 0:
         raise ValueError('Threads and timeout must be positive')
     reference, refs, hashes, counts = validate_fixture(fixture, lengths, ks, a.allow_reference_n, a.allow_read_n)

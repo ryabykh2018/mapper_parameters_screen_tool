@@ -23,6 +23,44 @@ class TestPositionalCases(unittest.TestCase):
                 patterns.add(positions)
         self.assertEqual(len(patterns), l+comb(l,2))
 
+    def test_three_substitution_positions_and_four_error_control(self):
+        template = 'AACGTACGTACG'
+        cases = list(positional_cases(template, 3))
+        patterns = set()
+        for i in range(0, len(cases), 2):
+            label, seq = cases[i]
+            self.assertEqual(cases[i+1][1], reverse_complement(seq))
+            positions = tuple(j for j, (a,b) in enumerate(zip(seq,template)) if a!=b)
+            if len(positions) <= 3:
+                patterns.add(positions)
+            else:
+                self.assertEqual(len(positions), 4)
+                self.assertEqual(label, 'positions_4mm_forward')
+        self.assertEqual(len(patterns), sum(comb(len(template), k) for k in range(4)))
+        self.assertEqual(len(cases), 2*(len(patterns)+1))
+
+    def test_three_n_positions_mixed_and_four_n_control(self):
+        template = 'AACGTACGTACG'
+        cases = list(n_cases(template, 3))
+        patterns = set()
+        mixed = {'read_1N_2mm': 0, 'read_2N_1mm': 0}
+        for i in range(0, len(cases), 2):
+            label, seq = cases[i]
+            self.assertEqual(cases[i+1][1], reverse_complement(seq))
+            positions = tuple(j for j,b in enumerate(seq) if b == 'N')
+            substitutions = sum(a != b and a != 'N' for a,b in zip(seq,template))
+            if substitutions == 0 and len(positions) <= 3:
+                patterns.add(positions)
+            if label == 'read_4N_forward':
+                self.assertEqual(len(positions), 4)
+            for prefix in mixed:
+                if label.startswith(prefix):
+                    mixed[prefix] += 1
+                    self.assertEqual(len(positions) + substitutions, 3)
+        self.assertEqual(len(patterns), sum(comb(len(template), k) for k in range(1,4)))
+        self.assertEqual(mixed, {prefix: len(template) for prefix in mixed})
+        self.assertEqual(len(cases), 2*(len(patterns)+1+3*len(template)))
+
     def test_all_positions_and_reverse_complements(self):
         template = 'AACGTACGTACG'
         cases = list(positional_cases(template))

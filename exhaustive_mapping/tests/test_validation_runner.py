@@ -17,6 +17,8 @@ class TestValidationRunner(unittest.TestCase):
         self.assertFalse(valid_version_probe('razers3', 1, 'razers3 version: 3.5.12'))
 
     def test_mrsfast_matrix(self):
+        self.assertFalse(any(supported_mrsfast(l, 3, 8) for l in range(12, 28)))
+        self.assertTrue(supported_mrsfast(32, 3, 8))
         self.assertEqual(sum(supported_mrsfast(l, k, 8) for l in range(12, 28) for k in range(3)), 32)
         for length, k, expected in [(15,1,False), (16,1,True), (23,2,False), (24,2,True)]:
             self.assertEqual(supported_mrsfast(length,k,8), expected)
@@ -24,7 +26,7 @@ class TestValidationRunner(unittest.TestCase):
     def test_identity_midpoint(self):
         for length in range(12, 28):
             self.assertEqual(percent_identity(length,0), '100')
-            for k in (1,2):
+            for k in (1,2,3):
                 threshold = float(percent_identity(length,k))
                 self.assertGreater(threshold, 100*(1-(k+1)/length))
                 self.assertLess(threshold, 100*(1-k/length))

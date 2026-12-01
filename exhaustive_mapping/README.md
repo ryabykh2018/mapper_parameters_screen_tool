@@ -52,7 +52,42 @@ for FIXTURE in fixture_seed42 positions_seed43 positions_seed44 fixture_N_seed45
 done
 ```
 
-Defaults: 4 threads, lengths 12–27, k=0,1,2, timeout 300 s per subprocess. Use --lengths 24 --mismatches 0 1 2 for a smoke test with a new output directory. The runner supports --ws (mrsFAST, default 8), --filter (RazerS, default pigeonhole). Parameters are for small synthetic references, not whole-genome runs.
+Defaults: 4 threads, lengths 12–27, k=0,1,2, timeout 300 s per subprocess. The runner also accepts k=3; mrsFAST with ws=8 cannot support it below 32 nt. Use --lengths 24 --mismatches 0 1 2 for a smoke test with a new output directory. The runner supports --ws (mrsFAST, default 8), --filter (RazerS, default pigeonhole). Parameters are for small synthetic references, not whole-genome runs.
+
+## Additional k=3 validation (RazerS only)
+
+Generate two new fixtures with seeds 46 (ACGT) and 47 (ACGTN). For each length, include all 0–3 substitution position patterns with one deterministic alternative per site, both strands, and a four-substitution negative control. The ACGTN fixture additionally includes all 1–3 N position patterns, selected mixed patterns, a four-N control, and reference copies with 1–4 Ns. The default generator behavior and earlier fixtures are unchanged.
+
+```bash
+ROOT=/mnt/scratch/rnachrom/ryabykh2018/mapping_study/results/validation
+(
+set -e
+for SEED in 46 47; do
+    WORK="$ROOT/k3_seed${SEED}"
+    N_GEN=()
+    N_RUN=()
+    if [[ "$SEED" == 47 ]]; then
+        N_GEN=(--with-n-spacers --with-n-reads)
+        N_RUN=(--allow-reference-n --allow-read-n)
+    fi
+    python3 validation/generate_test_data.py --out-dir "$WORK/input" \
+        --seed "$SEED" --background-length 256 --reads-per-length 12 \
+        --all-positions --max-case-mismatches 3 "${N_GEN[@]}"
+    for L in $(seq 12 27); do
+        python3 validation/brute_force_mapping.py \
+            --reference "$WORK/input/reference.fa" --reads "$WORK/input/reads_${L}.fastq" \
+            --max-mismatches 3 --out-dir "$WORK/oracle/L${L}"
+    done
+    python3 validation/validation_runner.py razers3 --fixture "$WORK" \
+        --out-dir "$WORK/razers3/run01" --mismatches 3 "${N_RUN[@]}" || {
+        echo "Inspect $WORK/razers3/run01/validation_summary.tsv"
+        test -s "$WORK/razers3/run01/validation_summary.tsv" || exit 1
+    }
+done
+)
+```
+
+This tests the k=3 hit set (including hits with 0–2 mismatches) without repeating the previous parameter matrix. Retain all comparisons, including FAIL. A four-error control must not hit its planted source locus; other valid hits are allowed.
 
 ## Outputs
 
