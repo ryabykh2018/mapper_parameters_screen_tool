@@ -1,417 +1,449 @@
-fixture	mapper	version	length	k	n_reads	status	returncode	expected_hits	observed_hits	matched_hits	missing_hits	extra_hits	invalid_records	duplicate_hits	discordant_reads	all_hits_status_disagreements	best_hit_status_disagreements
-fixture_seed42	mrsfast	3.4.2	12	0	100	PASS	0	231	231	231	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	12	1	100	UNSUPPORTED		305									
-fixture_seed42	mrsfast	3.4.2	12	2	100	UNSUPPORTED		462									
-fixture_seed42	mrsfast	3.4.2	13	0	100	PASS	0	213	213	213	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	13	1	100	UNSUPPORTED		286									
-fixture_seed42	mrsfast	3.4.2	13	2	100	UNSUPPORTED		377									
-fixture_seed42	mrsfast	3.4.2	14	0	100	PASS	0	199	199	199	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	14	1	100	UNSUPPORTED		270									
-fixture_seed42	mrsfast	3.4.2	14	2	100	UNSUPPORTED		356									
-fixture_seed42	mrsfast	3.4.2	15	0	100	PASS	0	181	181	181	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	15	1	100	UNSUPPORTED		251									
-fixture_seed42	mrsfast	3.4.2	15	2	100	UNSUPPORTED		325									
-fixture_seed42	mrsfast	3.4.2	16	0	100	PASS	0	167	167	167	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	16	1	100	PASS	0	237	237	237	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	16	2	100	UNSUPPORTED		308									
-fixture_seed42	mrsfast	3.4.2	17	0	100	PASS	0	149	149	149	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	17	1	100	PASS	0	219	219	219	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	17	2	100	UNSUPPORTED		290									
-fixture_seed42	mrsfast	3.4.2	18	0	100	PASS	0	136	136	136	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	18	1	100	PASS	0	204	204	204	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	18	2	100	UNSUPPORTED		278									
-fixture_seed42	mrsfast	3.4.2	19	0	100	PASS	0	120	120	120	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	19	1	100	PASS	0	185	185	185	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	19	2	100	UNSUPPORTED		257									
-fixture_seed42	mrsfast	3.4.2	20	0	100	PASS	0	109	109	109	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	20	1	100	PASS	0	171	171	171	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	20	2	100	UNSUPPORTED		241									
-fixture_seed42	mrsfast	3.4.2	21	0	100	PASS	0	95	95	95	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	21	1	100	PASS	0	155	155	155	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	21	2	100	UNSUPPORTED		220									
-fixture_seed42	mrsfast	3.4.2	22	0	100	PASS	0	87	87	87	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	22	1	100	PASS	0	142	142	142	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	22	2	100	UNSUPPORTED		207									
-fixture_seed42	mrsfast	3.4.2	23	0	100	PASS	0	75	75	75	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	23	1	100	PASS	0	129	129	129	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	23	2	100	UNSUPPORTED		187									
-fixture_seed42	mrsfast	3.4.2	24	0	100	PASS	0	68	68	68	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	24	1	100	PASS	0	120	120	120	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	24	2	100	PASS	0	177	177	177	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	25	0	100	PASS	0	58	58	58	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	25	1	100	PASS	0	107	107	107	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	25	2	100	PASS	0	164	164	164	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	26	0	100	PASS	0	54	54	54	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	26	1	100	PASS	0	97	97	97	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	26	2	100	PASS	0	155	155	155	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	27	0	100	PASS	0	46	46	46	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	27	1	100	PASS	0	86	86	86	0	0	0	0	0	0	0
-fixture_seed42	mrsfast	3.4.2	27	2	100	PASS	0	140	140	140	0	0	0	0	0	0	0
-fixture_seed42	razers3	3.5.12	12	0	100	PASS	0	231	231	231	0	0	0	12	0	0	0
-fixture_seed42	razers3	3.5.12	12	1	100	PASS	0	305	305	305	0	0	0	0	0	0	0
-fixture_seed42	razers3	3.5.12	12	2	100	PASS	0	462	462	462	0	0	0	0	0	0	0
-fixture_seed42	razers3	3.5.12	13	0	100	PASS	0	213	213	213	0	0	0	12	0	0	0
-fixture_seed42	razers3	3.5.12	13	1	100	PASS	0	286	286	286	0	0	0	0	0	0	0
-fixture_seed42	razers3	3.5.12	13	2	100	PASS	0	377	377	377	0	0	0	0	0	0	0
-fixture_seed42	razers3	3.5.12	14	0	100	PASS	0	199	199	199	0	0	0	12	0	0	0
-fixture_seed42	razers3	3.5.12	14	1	100	PASS	0	270	270	270	0	0	0	0	0	0	0
-fixture_seed42	razers3	3.5.12	14	2	100	PASS	0	356	356	356	0	0	0	0	0	0	0
-fixture_seed42	razers3	3.5.12	15	0	100	PASS	0	181	181	181	0	0	0	12	0	0	0
-fixture_seed42	razers3	3.5.12	15	1	100	PASS	0	251	251	251	0	0	0	0	0	0	0
-fixture_seed42	razers3	3.5.12	15	2	100	PASS	0	325	325	325	0	0	0	0	0	0	0
-fixture_seed42	razers3	3.5.12	16	0	100	PASS	0	167	167	167	0	0	0	12	0	0	0
-fixture_seed42	razers3	3.5.12	16	1	100	PASS	0	237	237	237	0	0	0	0	0	0	0
-fixture_seed42	razers3	3.5.12	16	2	100	PASS	0	308	308	308	0	0	0	0	0	0	0
-fixture_seed42	razers3	3.5.12	17	0	100	PASS	0	149	149	149	0	0	0	12	0	0	0
-fixture_seed42	razers3	3.5.12	17	1	100	PASS	0	219	219	219	0	0	0	0	0	0	0
-fixture_seed42	razers3	3.5.12	17	2	100	PASS	0	290	290	290	0	0	0	0	0	0	0
-fixture_seed42	razers3	3.5.12	18	0	100	PASS	0	136	136	136	0	0	0	12	0	0	0
-fixture_seed42	razers3	3.5.12	18	1	100	PASS	0	204	204	204	0	0	0	4	0	0	0
-fixture_seed42	razers3	3.5.12	18	2	100	PASS	0	278	278	278	0	0	0	0	0	0	0
-fixture_seed42	razers3	3.5.12	19	0	100	PASS	0	120	120	120	0	0	0	12	0	0	0
-fixture_seed42	razers3	3.5.12	19	1	100	PASS	0	185	185	185	0	0	0	4	0	0	0
-fixture_seed42	razers3	3.5.12	19	2	100	PASS	0	257	257	257	0	0	0	0	0	0	0
-fixture_seed42	razers3	3.5.12	20	0	100	PASS	0	109	109	109	0	0	0	12	0	0	0
-fixture_seed42	razers3	3.5.12	20	1	100	PASS	0	171	171	171	0	0	0	14	0	0	0
-fixture_seed42	razers3	3.5.12	20	2	100	PASS	0	241	241	241	0	0	0	0	0	0	0
-fixture_seed42	razers3	3.5.12	21	0	100	PASS	0	95	95	95	0	0	0	12	0	0	0
-fixture_seed42	razers3	3.5.12	21	1	100	PASS	0	155	155	155	0	0	0	6	0	0	0
-fixture_seed42	razers3	3.5.12	21	2	100	PASS	0	220	220	220	0	0	0	0	0	0	0
-fixture_seed42	razers3	3.5.12	22	0	100	PASS	0	87	87	87	0	0	0	12	0	0	0
-fixture_seed42	razers3	3.5.12	22	1	100	PASS	0	142	142	142	0	0	0	31	0	0	0
-fixture_seed42	razers3	3.5.12	22	2	100	PASS	0	207	207	207	0	0	0	0	0	0	0
-fixture_seed42	razers3	3.5.12	23	0	100	PASS	0	75	75	75	0	0	0	12	0	0	0
-fixture_seed42	razers3	3.5.12	23	1	100	PASS	0	129	129	129	0	0	0	31	0	0	0
-fixture_seed42	razers3	3.5.12	23	2	100	PASS	0	187	187	187	0	0	0	0	0	0	0
-fixture_seed42	razers3	3.5.12	24	0	100	PASS	0	68	68	68	0	0	0	12	0	0	0
-fixture_seed42	razers3	3.5.12	24	1	100	PASS	0	120	120	120	0	0	0	31	0	0	0
-fixture_seed42	razers3	3.5.12	24	2	100	PASS	0	177	177	177	0	0	0	0	0	0	0
-fixture_seed42	razers3	3.5.12	25	0	100	PASS	0	58	58	58	0	0	0	12	0	0	0
-fixture_seed42	razers3	3.5.12	25	1	100	PASS	0	107	107	107	0	0	0	31	0	0	0
-fixture_seed42	razers3	3.5.12	25	2	100	PASS	0	164	164	164	0	0	0	0	0	0	0
-fixture_seed42	razers3	3.5.12	26	0	100	PASS	0	54	54	54	0	0	0	12	0	0	0
-fixture_seed42	razers3	3.5.12	26	1	100	PASS	0	97	97	97	0	0	0	31	0	0	0
-fixture_seed42	razers3	3.5.12	26	2	100	PASS	0	155	155	155	0	0	0	0	0	0	0
-fixture_seed42	razers3	3.5.12	27	0	100	PASS	0	46	46	46	0	0	0	12	0	0	0
-fixture_seed42	razers3	3.5.12	27	1	100	PASS	0	86	86	86	0	0	0	31	0	0	0
-fixture_seed42	razers3	3.5.12	27	2	100	PASS	0	140	140	140	0	0	0	34	0	0	0
-positions_seed43	mrsfast	3.4.2	12	0	172	PASS	0	202	202	202	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	12	1	172	UNSUPPORTED		279									
-positions_seed43	mrsfast	3.4.2	12	2	172	UNSUPPORTED		508									
-positions_seed43	mrsfast	3.4.2	13	0	198	PASS	0	184	184	184	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	13	1	198	UNSUPPORTED		257									
-positions_seed43	mrsfast	3.4.2	13	2	198	UNSUPPORTED		458									
-positions_seed43	mrsfast	3.4.2	14	0	226	PASS	0	170	170	170	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	14	1	226	UNSUPPORTED		247									
-positions_seed43	mrsfast	3.4.2	14	2	226	UNSUPPORTED		484									
-positions_seed43	mrsfast	3.4.2	15	0	256	PASS	0	152	152	152	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	15	1	256	UNSUPPORTED		229									
-positions_seed43	mrsfast	3.4.2	15	2	256	UNSUPPORTED		485									
-positions_seed43	mrsfast	3.4.2	16	0	288	PASS	0	138	138	138	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	16	1	288	PASS	0	217	217	217	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	16	2	288	UNSUPPORTED		501									
-positions_seed43	mrsfast	3.4.2	17	0	322	PASS	0	121	121	121	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	17	1	322	PASS	0	200	200	200	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	17	2	322	UNSUPPORTED		517									
-positions_seed43	mrsfast	3.4.2	18	0	358	PASS	0	109	109	109	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	18	1	358	PASS	0	187	187	187	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	18	2	358	UNSUPPORTED		538									
-positions_seed43	mrsfast	3.4.2	19	0	396	PASS	0	94	94	94	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	19	1	396	PASS	0	172	172	172	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	19	2	396	UNSUPPORTED		555									
-positions_seed43	mrsfast	3.4.2	20	0	436	PASS	0	84	84	84	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	20	1	436	PASS	0	162	162	162	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	20	2	436	UNSUPPORTED		580									
-positions_seed43	mrsfast	3.4.2	21	0	478	PASS	0	71	71	71	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	21	1	478	PASS	0	145	145	145	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	21	2	478	UNSUPPORTED		604									
-positions_seed43	mrsfast	3.4.2	22	0	522	PASS	0	62	62	62	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	22	1	522	PASS	0	138	138	138	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	22	2	522	UNSUPPORTED		636									
-positions_seed43	mrsfast	3.4.2	23	0	568	PASS	0	51	51	51	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	23	1	568	PASS	0	125	125	125	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	23	2	568	UNSUPPORTED		669									
-positions_seed43	mrsfast	3.4.2	24	0	616	PASS	0	45	45	45	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	24	1	616	PASS	0	119	119	119	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	24	2	616	PASS	0	704	704	704	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	25	0	666	PASS	0	35	35	35	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	25	1	666	PASS	0	111	111	111	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	25	2	666	PASS	0	740	740	740	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	26	0	718	PASS	0	30	30	30	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	26	1	718	PASS	0	106	106	106	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	26	2	718	PASS	0	785	785	785	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	27	0	772	PASS	0	22	22	22	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	27	1	772	PASS	0	98	98	98	0	0	0	0	0	0	0
-positions_seed43	mrsfast	3.4.2	27	2	772	PASS	0	827	827	827	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	12	0	172	PASS	0	202	202	202	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	12	1	172	PASS	0	279	279	279	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	12	2	172	PASS	0	508	508	508	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	13	0	198	PASS	0	184	184	184	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	13	1	198	PASS	0	257	257	257	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	13	2	198	PASS	0	458	458	458	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	14	0	226	PASS	0	170	170	170	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	14	1	226	PASS	0	247	247	247	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	14	2	226	PASS	0	484	484	484	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	15	0	256	PASS	0	152	152	152	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	15	1	256	PASS	0	229	229	229	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	15	2	256	PASS	0	485	485	485	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	16	0	288	PASS	0	138	138	138	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	16	1	288	PASS	0	217	217	217	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	16	2	288	PASS	0	501	501	501	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	17	0	322	PASS	0	121	121	121	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	17	1	322	PASS	0	200	200	200	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	17	2	322	PASS	0	517	517	517	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	18	0	358	PASS	0	109	109	109	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	18	1	358	PASS	0	187	187	187	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	18	2	358	PASS	0	538	538	538	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	19	0	396	PASS	0	94	94	94	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	19	1	396	PASS	0	172	172	172	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	19	2	396	PASS	0	555	555	555	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	20	0	436	PASS	0	84	84	84	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	20	1	436	PASS	0	162	162	162	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	20	2	436	PASS	0	580	580	580	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	21	0	478	PASS	0	71	71	71	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	21	1	478	PASS	0	145	145	145	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	21	2	478	PASS	0	604	604	604	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	22	0	522	PASS	0	62	62	62	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	22	1	522	PASS	0	138	138	138	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	22	2	522	PASS	0	636	636	636	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	23	0	568	PASS	0	51	51	51	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	23	1	568	PASS	0	125	125	125	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	23	2	568	PASS	0	669	669	669	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	24	0	616	PASS	0	45	45	45	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	24	1	616	PASS	0	119	119	119	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	24	2	616	PASS	0	704	704	704	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	25	0	666	PASS	0	35	35	35	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	25	1	666	PASS	0	111	111	111	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	25	2	666	PASS	0	740	740	740	0	0	0	83	0	0	0
-positions_seed43	razers3	3.5.12	26	0	718	PASS	0	30	30	30	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	26	1	718	PASS	0	106	106	106	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	26	2	718	PASS	0	785	785	785	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	27	0	772	PASS	0	22	22	22	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	27	1	772	PASS	0	98	98	98	0	0	0	0	0	0	0
-positions_seed43	razers3	3.5.12	27	2	772	PASS	0	827	827	827	0	0	0	576	0	0	0
-positions_seed44	mrsfast	3.4.2	12	0	172	PASS	0	205	205	205	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	12	1	172	UNSUPPORTED		276									
-positions_seed44	mrsfast	3.4.2	12	2	172	UNSUPPORTED		467									
-positions_seed44	mrsfast	3.4.2	13	0	198	PASS	0	187	187	187	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	13	1	198	UNSUPPORTED		260									
-positions_seed44	mrsfast	3.4.2	13	2	198	UNSUPPORTED		465									
-positions_seed44	mrsfast	3.4.2	14	0	226	PASS	0	173	173	173	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	14	1	226	UNSUPPORTED		248									
-positions_seed44	mrsfast	3.4.2	14	2	226	UNSUPPORTED		475									
-positions_seed44	mrsfast	3.4.2	15	0	256	PASS	0	155	155	155	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	15	1	256	UNSUPPORTED		232									
-positions_seed44	mrsfast	3.4.2	15	2	256	UNSUPPORTED		511									
-positions_seed44	mrsfast	3.4.2	16	0	288	PASS	0	141	141	141	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	16	1	288	PASS	0	220	220	220	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	16	2	288	UNSUPPORTED		507									
-positions_seed44	mrsfast	3.4.2	17	0	322	PASS	0	123	123	123	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	17	1	322	PASS	0	204	204	204	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	17	2	322	UNSUPPORTED		521									
-positions_seed44	mrsfast	3.4.2	18	0	358	PASS	0	111	111	111	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	18	1	358	PASS	0	190	190	190	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	18	2	358	UNSUPPORTED		543									
-positions_seed44	mrsfast	3.4.2	19	0	396	PASS	0	95	95	95	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	19	1	396	PASS	0	175	175	175	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	19	2	396	UNSUPPORTED		560									
-positions_seed44	mrsfast	3.4.2	20	0	436	PASS	0	84	84	84	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	20	1	436	PASS	0	164	164	164	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	20	2	436	UNSUPPORTED		584									
-positions_seed44	mrsfast	3.4.2	21	0	478	PASS	0	71	71	71	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	21	1	478	PASS	0	148	148	148	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	21	2	478	UNSUPPORTED		608									
-positions_seed44	mrsfast	3.4.2	22	0	522	PASS	0	63	63	63	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	22	1	522	PASS	0	137	137	137	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	22	2	522	UNSUPPORTED		634									
-positions_seed44	mrsfast	3.4.2	23	0	568	PASS	0	52	52	52	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	23	1	568	PASS	0	126	126	126	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	23	2	568	UNSUPPORTED		663									
-positions_seed44	mrsfast	3.4.2	24	0	616	PASS	0	45	45	45	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	24	1	616	PASS	0	121	121	121	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	24	2	616	PASS	0	701	701	701	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	25	0	666	PASS	0	35	35	35	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	25	1	666	PASS	0	113	113	113	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	25	2	666	PASS	0	742	742	742	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	26	0	718	PASS	0	31	31	31	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	26	1	718	PASS	0	105	105	105	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	26	2	718	PASS	0	783	783	783	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	27	0	772	PASS	0	24	24	24	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	27	1	772	PASS	0	97	97	97	0	0	0	0	0	0	0
-positions_seed44	mrsfast	3.4.2	27	2	772	PASS	0	824	824	824	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	12	0	172	PASS	0	205	205	205	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	12	1	172	PASS	0	276	276	276	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	12	2	172	PASS	0	467	467	467	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	13	0	198	PASS	0	187	187	187	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	13	1	198	PASS	0	260	260	260	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	13	2	198	PASS	0	465	465	465	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	14	0	226	PASS	0	173	173	173	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	14	1	226	PASS	0	248	248	248	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	14	2	226	PASS	0	475	475	475	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	15	0	256	PASS	0	155	155	155	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	15	1	256	PASS	0	232	232	232	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	15	2	256	PASS	0	511	511	511	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	16	0	288	PASS	0	141	141	141	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	16	1	288	PASS	0	220	220	220	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	16	2	288	PASS	0	507	507	507	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	17	0	322	PASS	0	123	123	123	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	17	1	322	PASS	0	204	204	204	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	17	2	322	PASS	0	521	521	521	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	18	0	358	PASS	0	111	111	111	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	18	1	358	PASS	0	190	190	190	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	18	2	358	PASS	0	543	543	543	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	19	0	396	PASS	0	95	95	95	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	19	1	396	PASS	0	175	175	175	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	19	2	396	PASS	0	560	560	560	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	20	0	436	PASS	0	84	84	84	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	20	1	436	PASS	0	164	164	164	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	20	2	436	PASS	0	584	584	584	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	21	0	478	PASS	0	71	71	71	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	21	1	478	PASS	0	148	148	148	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	21	2	478	PASS	0	608	608	608	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	22	0	522	PASS	0	63	63	63	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	22	1	522	PASS	0	137	137	137	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	22	2	522	PASS	0	634	634	634	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	23	0	568	PASS	0	52	52	52	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	23	1	568	PASS	0	126	126	126	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	23	2	568	PASS	0	663	663	663	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	24	0	616	PASS	0	45	45	45	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	24	1	616	PASS	0	121	121	121	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	24	2	616	PASS	0	701	701	701	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	25	0	666	PASS	0	35	35	35	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	25	1	666	PASS	0	113	113	113	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	25	2	666	PASS	0	742	742	742	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	26	0	718	PASS	0	31	31	31	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	26	1	718	PASS	0	105	105	105	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	26	2	718	PASS	0	783	783	783	0	0	0	89	0	0	0
-positions_seed44	razers3	3.5.12	27	0	772	PASS	0	24	24	24	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	27	1	772	PASS	0	97	97	97	0	0	0	0	0	0	0
-positions_seed44	razers3	3.5.12	27	2	772	PASS	0	824	824	824	0	0	0	384	0	0	0
-fixture_N_seed45_both	mrsfast	3.4.2	12	0	282	PASS	0	218	218	218	0	0	0	0	0	0	0
-fixture_N_seed45_both	mrsfast	3.4.2	12	1	282	UNSUPPORTED		314									
-fixture_N_seed45_both	mrsfast	3.4.2	12	2	282	UNSUPPORTED		672									
-fixture_N_seed45_both	mrsfast	3.4.2	13	0	310	PASS	0	200	200	200	0	0	0	0	0	0	0
-fixture_N_seed45_both	mrsfast	3.4.2	13	1	310	UNSUPPORTED		293									
-fixture_N_seed45_both	mrsfast	3.4.2	13	2	310	UNSUPPORTED		614									
-fixture_N_seed45_both	mrsfast	3.4.2	14	0	340	PASS	0	186	186	186	0	0	0	0	0	0	0
-fixture_N_seed45_both	mrsfast	3.4.2	14	1	340	UNSUPPORTED		281									
-fixture_N_seed45_both	mrsfast	3.4.2	14	2	340	UNSUPPORTED		624									
-fixture_N_seed45_both	mrsfast	3.4.2	15	0	372	PASS	0	168	168	168	0	0	0	0	0	0	0
-fixture_N_seed45_both	mrsfast	3.4.2	15	1	372	UNSUPPORTED		264									
-fixture_N_seed45_both	mrsfast	3.4.2	15	2	372	UNSUPPORTED		634									
-fixture_N_seed45_both	mrsfast	3.4.2	16	0	406	PASS	0	154	154	154	0	0	0	0	0	0	0
-fixture_N_seed45_both	mrsfast	3.4.2	16	1	406	FAIL	0	252	250	250	2	0	2	0	2	2	2
-fixture_N_seed45_both	mrsfast	3.4.2	16	2	406	UNSUPPORTED		669									
-fixture_N_seed45_both	mrsfast	3.4.2	17	0	442	PASS	0	137	137	137	0	0	0	0	0	0	0
-fixture_N_seed45_both	mrsfast	3.4.2	17	1	442	FAIL	0	235	233	233	2	0	2	0	2	2	2
-fixture_N_seed45_both	mrsfast	3.4.2	17	2	442	UNSUPPORTED		678									
-fixture_N_seed45_both	mrsfast	3.4.2	18	0	480	PASS	0	124	124	124	0	0	0	0	0	0	0
-fixture_N_seed45_both	mrsfast	3.4.2	18	1	480	FAIL	0	220	218	218	2	0	2	0	2	2	2
-fixture_N_seed45_both	mrsfast	3.4.2	18	2	480	UNSUPPORTED		704									
-fixture_N_seed45_both	mrsfast	3.4.2	19	0	520	PASS	0	109	109	109	0	0	0	0	0	0	0
-fixture_N_seed45_both	mrsfast	3.4.2	19	1	520	FAIL	0	205	203	203	2	0	2	0	2	2	2
-fixture_N_seed45_both	mrsfast	3.4.2	19	2	520	UNSUPPORTED		729									
-fixture_N_seed45_both	mrsfast	3.4.2	20	0	562	PASS	0	99	99	99	0	0	0	0	0	0	0
-fixture_N_seed45_both	mrsfast	3.4.2	20	1	562	FAIL	0	197	195	195	2	0	2	0	2	2	2
-fixture_N_seed45_both	mrsfast	3.4.2	20	2	562	UNSUPPORTED		763									
-fixture_N_seed45_both	mrsfast	3.4.2	21	0	606	PASS	0	86	86	86	0	0	0	0	0	0	0
-fixture_N_seed45_both	mrsfast	3.4.2	21	1	606	FAIL	0	182	180	180	2	0	2	0	2	2	2
-fixture_N_seed45_both	mrsfast	3.4.2	21	2	606	UNSUPPORTED		792									
-fixture_N_seed45_both	mrsfast	3.4.2	22	0	652	PASS	0	78	78	78	0	0	0	0	0	0	0
-fixture_N_seed45_both	mrsfast	3.4.2	22	1	652	FAIL	0	174	172	172	2	0	2	0	2	2	2
-fixture_N_seed45_both	mrsfast	3.4.2	22	2	652	UNSUPPORTED		830									
-fixture_N_seed45_both	mrsfast	3.4.2	23	0	700	PASS	0	67	67	67	0	0	0	0	0	0	0
-fixture_N_seed45_both	mrsfast	3.4.2	23	1	700	FAIL	0	165	163	163	2	0	2	0	2	2	2
-fixture_N_seed45_both	mrsfast	3.4.2	23	2	700	UNSUPPORTED		870									
-fixture_N_seed45_both	mrsfast	3.4.2	24	0	750	PASS	0	61	61	61	0	0	0	0	0	0	0
-fixture_N_seed45_both	mrsfast	3.4.2	24	1	750	FAIL	0	157	155	155	2	0	2	0	2	2	2
-fixture_N_seed45_both	mrsfast	3.4.2	24	2	750	FAIL	0	912	856	856	56	0	72	0	72	52	52
-fixture_N_seed45_both	mrsfast	3.4.2	25	0	802	PASS	0	52	52	52	0	0	0	0	0	0	0
-fixture_N_seed45_both	mrsfast	3.4.2	25	1	802	FAIL	0	148	146	146	2	0	2	0	2	2	2
-fixture_N_seed45_both	mrsfast	3.4.2	25	2	802	FAIL	0	954	896	896	58	0	74	0	74	54	54
-fixture_N_seed45_both	mrsfast	3.4.2	26	0	856	PASS	0	48	48	48	0	0	0	0	0	0	0
-fixture_N_seed45_both	mrsfast	3.4.2	26	1	856	FAIL	0	144	142	142	2	0	2	0	2	2	2
-fixture_N_seed45_both	mrsfast	3.4.2	26	2	856	FAIL	0	1006	946	946	60	0	72	0	72	56	56
-fixture_N_seed45_both	mrsfast	3.4.2	27	0	912	PASS	0	41	41	41	0	0	0	0	0	0	0
-fixture_N_seed45_both	mrsfast	3.4.2	27	1	912	FAIL	0	139	137	137	2	0	2	0	2	2	2
-fixture_N_seed45_both	mrsfast	3.4.2	27	2	912	FAIL	0	1055	993	993	62	0	78	0	78	58	58
-fixture_N_seed45_both	razers3	3.5.12	12	0	282	PASS	0	218	218	218	0	0	0	12	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	12	1	282	PASS	0	314	314	314	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	12	2	282	PASS	0	672	672	672	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	13	0	310	PASS	0	200	200	200	0	0	0	12	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	13	1	310	PASS	0	293	293	293	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	13	2	310	PASS	0	614	614	614	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	14	0	340	PASS	0	186	186	186	0	0	0	12	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	14	1	340	PASS	0	281	281	281	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	14	2	340	PASS	0	624	624	624	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	15	0	372	PASS	0	168	168	168	0	0	0	12	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	15	1	372	PASS	0	264	264	264	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	15	2	372	PASS	0	634	634	634	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	16	0	406	PASS	0	154	154	154	0	0	0	25	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	16	1	406	PASS	0	252	252	252	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	16	2	406	PASS	0	669	669	669	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	17	0	442	PASS	0	137	137	137	0	0	0	12	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	17	1	442	PASS	0	235	235	235	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	17	2	442	PASS	0	678	678	678	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	18	0	480	PASS	0	124	124	124	0	0	0	12	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	18	1	480	PASS	0	220	220	220	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	18	2	480	PASS	0	704	704	704	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	19	0	520	PASS	0	109	109	109	0	0	0	12	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	19	1	520	PASS	0	205	205	205	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	19	2	520	PASS	0	729	729	729	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	20	0	562	PASS	0	99	99	99	0	0	0	12	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	20	1	562	PASS	0	197	197	197	0	0	0	12	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	20	2	562	PASS	0	763	763	763	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	21	0	606	PASS	0	86	86	86	0	0	0	12	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	21	1	606	PASS	0	182	182	182	0	0	0	20	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	21	2	606	PASS	0	792	792	792	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	22	0	652	PASS	0	78	78	78	0	0	0	12	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	22	1	652	PASS	0	174	174	174	0	0	0	22	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	22	2	652	PASS	0	830	830	830	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	23	0	700	PASS	0	67	67	67	0	0	0	12	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	23	1	700	PASS	0	165	165	165	0	0	0	22	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	23	2	700	PASS	0	870	870	870	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	24	0	750	PASS	0	61	61	61	0	0	0	12	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	24	1	750	PASS	0	157	157	157	0	0	0	12	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	24	2	750	PASS	0	912	912	912	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	25	0	802	PASS	0	52	52	52	0	0	0	12	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	25	1	802	PASS	0	148	148	148	0	0	0	22	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	25	2	802	PASS	0	954	954	954	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	26	0	856	PASS	0	48	48	48	0	0	0	12	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	26	1	856	PASS	0	144	144	144	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	26	2	856	PASS	0	1006	1006	1006	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	27	0	912	PASS	0	41	41	41	0	0	0	12	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	27	1	912	PASS	0	139	139	139	0	0	0	0	0	0	0
-fixture_N_seed45_both	razers3	3.5.12	27	2	912	PASS	0	1055	1055	1055	0	0	0	0	0	0	0
-k3_seed46	razers3	3.5.12	12	3	612	FAIL	0	2286	2280	2280	6	0	6	0	6	0	0
-k3_seed46	razers3	3.5.12	13	3	770	FAIL	0	1478	1476	1476	2	0	2	0	2	2	2
-k3_seed46	razers3	3.5.12	14	3	954	FAIL	0	1451	1447	1447	4	0	4	0	4	4	4
-k3_seed46	razers3	3.5.12	15	3	1166	FAIL	0	1510	1497	1497	13	0	13	0	13	13	13
-k3_seed46	razers3	3.5.12	16	3	1408	FAIL	0	1714	1702	1702	12	0	12	0	12	12	12
-k3_seed46	razers3	3.5.12	17	3	1682	FAIL	0	1932	1916	1916	16	0	16	0	16	16	16
-k3_seed46	razers3	3.5.12	18	3	1990	PASS	0	2226	2226	2226	0	0	0	0	0	0	0
-k3_seed46	razers3	3.5.12	19	3	2334	FAIL	0	2552	2542	2542	10	0	10	0	10	10	10
-k3_seed46	razers3	3.5.12	20	3	2716	FAIL	0	2917	2907	2907	10	0	10	0	10	10	10
-k3_seed46	razers3	3.5.12	21	3	3138	FAIL	0	3315	3313	3313	2	0	2	0	2	2	2
-k3_seed46	razers3	3.5.12	22	3	3602	FAIL	0	3765	3759	3759	6	0	6	0	6	6	6
-k3_seed46	razers3	3.5.12	23	3	4110	FAIL	0	4256	4238	4238	18	0	18	0	18	18	18
-k3_seed46	razers3	3.5.12	24	3	4664	FAIL	0	4796	4786	4786	10	0	10	0	10	10	10
-k3_seed46	razers3	3.5.12	25	3	5266	FAIL	0	5377	5367	5367	10	0	10	0	10	10	10
-k3_seed46	razers3	3.5.12	26	3	5918	FAIL	0	6020	6012	6012	8	0	8	0	8	8	8
-k3_seed46	razers3	3.5.12	27	3	6622	FAIL	0	6711	6709	6709	2	0	2	0	2	2	2
-k3_seed47	razers3	3.5.12	12	3	1282	FAIL	0	3445	3427	3427	18	0	18	0	14	6	6
-k3_seed47	razers3	3.5.12	13	3	1604	FAIL	0	3132	3122	3122	10	0	10	0	10	10	4
-k3_seed47	razers3	3.5.12	14	3	1978	FAIL	0	3386	3374	3374	12	0	12	0	12	12	12
-k3_seed47	razers3	3.5.12	15	3	2408	FAIL	0	3878	3868	3868	10	0	10	0	10	10	6
-k3_seed47	razers3	3.5.12	16	3	2898	FAIL	0	4442	4434	4434	8	0	8	0	8	8	8
-k3_seed47	razers3	3.5.12	17	3	3452	FAIL	0	5116	5094	5094	22	0	22	0	16	16	14
-k3_seed47	razers3	3.5.12	18	3	4074	FAIL	0	5878	5868	5868	10	0	10	0	8	8	8
-k3_seed47	razers3	3.5.12	19	3	4768	FAIL	0	6713	6705	6705	8	0	8	0	8	8	8
-k3_seed47	razers3	3.5.12	20	3	5538	FAIL	0	7636	7628	7628	8	0	8	0	8	8	8
-k3_seed47	razers3	3.5.12	21	3	6388	FAIL	0	8646	8642	8642	4	0	4	0	4	4	4
-k3_seed47	razers3	3.5.12	22	3	7322	FAIL	0	9748	9744	9744	4	0	4	0	4	4	0
-k3_seed47	razers3	3.5.12	23	3	8344	FAIL	0	10945	10935	10935	10	0	10	0	10	10	6
-k3_seed47	razers3	3.5.12	24	3	9458	FAIL	0	12249	12229	12229	20	0	20	0	18	18	18
-k3_seed47	razers3	3.5.12	25	3	10668	FAIL	0	13654	13646	13646	8	0	8	0	8	8	4
-k3_seed47	razers3	3.5.12	26	3	11978	FAIL	0	15172	15162	15162	10	0	10	0	8	8	4
-k3_seed47	razers3	3.5.12	27	3	13392	FAIL	0	16799	16795	16795	4	0	4	0	4	4	4
+fixture	mapper	version	length	k	n_reads	status	returncode	expected_hits	observed_hits	matched_hits	missing_hits	extra_hits	invalid_records	duplicate_hits	discordant_reads	all_hits_status_disagreements	best_hit_status_disagreements	output_format
+fixture_seed42	mrsfast	3.4.2	12	0	100	PASS	0	231	231	231	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	12	1	100	UNSUPPORTED		305										sam
+fixture_seed42	mrsfast	3.4.2	12	2	100	UNSUPPORTED		462										sam
+fixture_seed42	mrsfast	3.4.2	13	0	100	PASS	0	213	213	213	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	13	1	100	UNSUPPORTED		286										sam
+fixture_seed42	mrsfast	3.4.2	13	2	100	UNSUPPORTED		377										sam
+fixture_seed42	mrsfast	3.4.2	14	0	100	PASS	0	199	199	199	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	14	1	100	UNSUPPORTED		270										sam
+fixture_seed42	mrsfast	3.4.2	14	2	100	UNSUPPORTED		356										sam
+fixture_seed42	mrsfast	3.4.2	15	0	100	PASS	0	181	181	181	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	15	1	100	UNSUPPORTED		251										sam
+fixture_seed42	mrsfast	3.4.2	15	2	100	UNSUPPORTED		325										sam
+fixture_seed42	mrsfast	3.4.2	16	0	100	PASS	0	167	167	167	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	16	1	100	PASS	0	237	237	237	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	16	2	100	UNSUPPORTED		308										sam
+fixture_seed42	mrsfast	3.4.2	17	0	100	PASS	0	149	149	149	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	17	1	100	PASS	0	219	219	219	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	17	2	100	UNSUPPORTED		290										sam
+fixture_seed42	mrsfast	3.4.2	18	0	100	PASS	0	136	136	136	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	18	1	100	PASS	0	204	204	204	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	18	2	100	UNSUPPORTED		278										sam
+fixture_seed42	mrsfast	3.4.2	19	0	100	PASS	0	120	120	120	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	19	1	100	PASS	0	185	185	185	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	19	2	100	UNSUPPORTED		257										sam
+fixture_seed42	mrsfast	3.4.2	20	0	100	PASS	0	109	109	109	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	20	1	100	PASS	0	171	171	171	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	20	2	100	UNSUPPORTED		241										sam
+fixture_seed42	mrsfast	3.4.2	21	0	100	PASS	0	95	95	95	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	21	1	100	PASS	0	155	155	155	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	21	2	100	UNSUPPORTED		220										sam
+fixture_seed42	mrsfast	3.4.2	22	0	100	PASS	0	87	87	87	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	22	1	100	PASS	0	142	142	142	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	22	2	100	UNSUPPORTED		207										sam
+fixture_seed42	mrsfast	3.4.2	23	0	100	PASS	0	75	75	75	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	23	1	100	PASS	0	129	129	129	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	23	2	100	UNSUPPORTED		187										sam
+fixture_seed42	mrsfast	3.4.2	24	0	100	PASS	0	68	68	68	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	24	1	100	PASS	0	120	120	120	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	24	2	100	PASS	0	177	177	177	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	25	0	100	PASS	0	58	58	58	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	25	1	100	PASS	0	107	107	107	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	25	2	100	PASS	0	164	164	164	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	26	0	100	PASS	0	54	54	54	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	26	1	100	PASS	0	97	97	97	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	26	2	100	PASS	0	155	155	155	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	27	0	100	PASS	0	46	46	46	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	27	1	100	PASS	0	86	86	86	0	0	0	0	0	0	0	sam
+fixture_seed42	mrsfast	3.4.2	27	2	100	PASS	0	140	140	140	0	0	0	0	0	0	0	sam
+fixture_seed42	razers3	3.5.12	12	0	100	PASS	0	231	231	231	0	0	0	12	0	0	0	sam
+fixture_seed42	razers3	3.5.12	12	1	100	PASS	0	305	305	305	0	0	0	0	0	0	0	sam
+fixture_seed42	razers3	3.5.12	12	2	100	PASS	0	462	462	462	0	0	0	0	0	0	0	sam
+fixture_seed42	razers3	3.5.12	13	0	100	PASS	0	213	213	213	0	0	0	12	0	0	0	sam
+fixture_seed42	razers3	3.5.12	13	1	100	PASS	0	286	286	286	0	0	0	0	0	0	0	sam
+fixture_seed42	razers3	3.5.12	13	2	100	PASS	0	377	377	377	0	0	0	0	0	0	0	sam
+fixture_seed42	razers3	3.5.12	14	0	100	PASS	0	199	199	199	0	0	0	12	0	0	0	sam
+fixture_seed42	razers3	3.5.12	14	1	100	PASS	0	270	270	270	0	0	0	0	0	0	0	sam
+fixture_seed42	razers3	3.5.12	14	2	100	PASS	0	356	356	356	0	0	0	0	0	0	0	sam
+fixture_seed42	razers3	3.5.12	15	0	100	PASS	0	181	181	181	0	0	0	12	0	0	0	sam
+fixture_seed42	razers3	3.5.12	15	1	100	PASS	0	251	251	251	0	0	0	0	0	0	0	sam
+fixture_seed42	razers3	3.5.12	15	2	100	PASS	0	325	325	325	0	0	0	0	0	0	0	sam
+fixture_seed42	razers3	3.5.12	16	0	100	PASS	0	167	167	167	0	0	0	12	0	0	0	sam
+fixture_seed42	razers3	3.5.12	16	1	100	PASS	0	237	237	237	0	0	0	0	0	0	0	sam
+fixture_seed42	razers3	3.5.12	16	2	100	PASS	0	308	308	308	0	0	0	0	0	0	0	sam
+fixture_seed42	razers3	3.5.12	17	0	100	PASS	0	149	149	149	0	0	0	12	0	0	0	sam
+fixture_seed42	razers3	3.5.12	17	1	100	PASS	0	219	219	219	0	0	0	0	0	0	0	sam
+fixture_seed42	razers3	3.5.12	17	2	100	PASS	0	290	290	290	0	0	0	0	0	0	0	sam
+fixture_seed42	razers3	3.5.12	18	0	100	PASS	0	136	136	136	0	0	0	12	0	0	0	sam
+fixture_seed42	razers3	3.5.12	18	1	100	PASS	0	204	204	204	0	0	0	4	0	0	0	sam
+fixture_seed42	razers3	3.5.12	18	2	100	PASS	0	278	278	278	0	0	0	0	0	0	0	sam
+fixture_seed42	razers3	3.5.12	19	0	100	PASS	0	120	120	120	0	0	0	12	0	0	0	sam
+fixture_seed42	razers3	3.5.12	19	1	100	PASS	0	185	185	185	0	0	0	4	0	0	0	sam
+fixture_seed42	razers3	3.5.12	19	2	100	PASS	0	257	257	257	0	0	0	0	0	0	0	sam
+fixture_seed42	razers3	3.5.12	20	0	100	PASS	0	109	109	109	0	0	0	12	0	0	0	sam
+fixture_seed42	razers3	3.5.12	20	1	100	PASS	0	171	171	171	0	0	0	14	0	0	0	sam
+fixture_seed42	razers3	3.5.12	20	2	100	PASS	0	241	241	241	0	0	0	0	0	0	0	sam
+fixture_seed42	razers3	3.5.12	21	0	100	PASS	0	95	95	95	0	0	0	12	0	0	0	sam
+fixture_seed42	razers3	3.5.12	21	1	100	PASS	0	155	155	155	0	0	0	6	0	0	0	sam
+fixture_seed42	razers3	3.5.12	21	2	100	PASS	0	220	220	220	0	0	0	0	0	0	0	sam
+fixture_seed42	razers3	3.5.12	22	0	100	PASS	0	87	87	87	0	0	0	12	0	0	0	sam
+fixture_seed42	razers3	3.5.12	22	1	100	PASS	0	142	142	142	0	0	0	31	0	0	0	sam
+fixture_seed42	razers3	3.5.12	22	2	100	PASS	0	207	207	207	0	0	0	0	0	0	0	sam
+fixture_seed42	razers3	3.5.12	23	0	100	PASS	0	75	75	75	0	0	0	12	0	0	0	sam
+fixture_seed42	razers3	3.5.12	23	1	100	PASS	0	129	129	129	0	0	0	31	0	0	0	sam
+fixture_seed42	razers3	3.5.12	23	2	100	PASS	0	187	187	187	0	0	0	0	0	0	0	sam
+fixture_seed42	razers3	3.5.12	24	0	100	PASS	0	68	68	68	0	0	0	12	0	0	0	sam
+fixture_seed42	razers3	3.5.12	24	1	100	PASS	0	120	120	120	0	0	0	31	0	0	0	sam
+fixture_seed42	razers3	3.5.12	24	2	100	PASS	0	177	177	177	0	0	0	0	0	0	0	sam
+fixture_seed42	razers3	3.5.12	25	0	100	PASS	0	58	58	58	0	0	0	12	0	0	0	sam
+fixture_seed42	razers3	3.5.12	25	1	100	PASS	0	107	107	107	0	0	0	31	0	0	0	sam
+fixture_seed42	razers3	3.5.12	25	2	100	PASS	0	164	164	164	0	0	0	0	0	0	0	sam
+fixture_seed42	razers3	3.5.12	26	0	100	PASS	0	54	54	54	0	0	0	12	0	0	0	sam
+fixture_seed42	razers3	3.5.12	26	1	100	PASS	0	97	97	97	0	0	0	31	0	0	0	sam
+fixture_seed42	razers3	3.5.12	26	2	100	PASS	0	155	155	155	0	0	0	0	0	0	0	sam
+fixture_seed42	razers3	3.5.12	27	0	100	PASS	0	46	46	46	0	0	0	12	0	0	0	sam
+fixture_seed42	razers3	3.5.12	27	1	100	PASS	0	86	86	86	0	0	0	31	0	0	0	sam
+fixture_seed42	razers3	3.5.12	27	2	100	PASS	0	140	140	140	0	0	0	34	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	12	0	172	PASS	0	202	202	202	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	12	1	172	UNSUPPORTED		279										sam
+positions_seed43	mrsfast	3.4.2	12	2	172	UNSUPPORTED		508										sam
+positions_seed43	mrsfast	3.4.2	13	0	198	PASS	0	184	184	184	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	13	1	198	UNSUPPORTED		257										sam
+positions_seed43	mrsfast	3.4.2	13	2	198	UNSUPPORTED		458										sam
+positions_seed43	mrsfast	3.4.2	14	0	226	PASS	0	170	170	170	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	14	1	226	UNSUPPORTED		247										sam
+positions_seed43	mrsfast	3.4.2	14	2	226	UNSUPPORTED		484										sam
+positions_seed43	mrsfast	3.4.2	15	0	256	PASS	0	152	152	152	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	15	1	256	UNSUPPORTED		229										sam
+positions_seed43	mrsfast	3.4.2	15	2	256	UNSUPPORTED		485										sam
+positions_seed43	mrsfast	3.4.2	16	0	288	PASS	0	138	138	138	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	16	1	288	PASS	0	217	217	217	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	16	2	288	UNSUPPORTED		501										sam
+positions_seed43	mrsfast	3.4.2	17	0	322	PASS	0	121	121	121	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	17	1	322	PASS	0	200	200	200	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	17	2	322	UNSUPPORTED		517										sam
+positions_seed43	mrsfast	3.4.2	18	0	358	PASS	0	109	109	109	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	18	1	358	PASS	0	187	187	187	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	18	2	358	UNSUPPORTED		538										sam
+positions_seed43	mrsfast	3.4.2	19	0	396	PASS	0	94	94	94	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	19	1	396	PASS	0	172	172	172	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	19	2	396	UNSUPPORTED		555										sam
+positions_seed43	mrsfast	3.4.2	20	0	436	PASS	0	84	84	84	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	20	1	436	PASS	0	162	162	162	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	20	2	436	UNSUPPORTED		580										sam
+positions_seed43	mrsfast	3.4.2	21	0	478	PASS	0	71	71	71	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	21	1	478	PASS	0	145	145	145	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	21	2	478	UNSUPPORTED		604										sam
+positions_seed43	mrsfast	3.4.2	22	0	522	PASS	0	62	62	62	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	22	1	522	PASS	0	138	138	138	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	22	2	522	UNSUPPORTED		636										sam
+positions_seed43	mrsfast	3.4.2	23	0	568	PASS	0	51	51	51	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	23	1	568	PASS	0	125	125	125	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	23	2	568	UNSUPPORTED		669										sam
+positions_seed43	mrsfast	3.4.2	24	0	616	PASS	0	45	45	45	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	24	1	616	PASS	0	119	119	119	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	24	2	616	PASS	0	704	704	704	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	25	0	666	PASS	0	35	35	35	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	25	1	666	PASS	0	111	111	111	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	25	2	666	PASS	0	740	740	740	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	26	0	718	PASS	0	30	30	30	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	26	1	718	PASS	0	106	106	106	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	26	2	718	PASS	0	785	785	785	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	27	0	772	PASS	0	22	22	22	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	27	1	772	PASS	0	98	98	98	0	0	0	0	0	0	0	sam
+positions_seed43	mrsfast	3.4.2	27	2	772	PASS	0	827	827	827	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	12	0	172	PASS	0	202	202	202	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	12	1	172	PASS	0	279	279	279	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	12	2	172	PASS	0	508	508	508	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	13	0	198	PASS	0	184	184	184	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	13	1	198	PASS	0	257	257	257	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	13	2	198	PASS	0	458	458	458	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	14	0	226	PASS	0	170	170	170	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	14	1	226	PASS	0	247	247	247	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	14	2	226	PASS	0	484	484	484	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	15	0	256	PASS	0	152	152	152	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	15	1	256	PASS	0	229	229	229	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	15	2	256	PASS	0	485	485	485	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	16	0	288	PASS	0	138	138	138	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	16	1	288	PASS	0	217	217	217	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	16	2	288	PASS	0	501	501	501	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	17	0	322	PASS	0	121	121	121	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	17	1	322	PASS	0	200	200	200	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	17	2	322	PASS	0	517	517	517	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	18	0	358	PASS	0	109	109	109	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	18	1	358	PASS	0	187	187	187	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	18	2	358	PASS	0	538	538	538	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	19	0	396	PASS	0	94	94	94	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	19	1	396	PASS	0	172	172	172	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	19	2	396	PASS	0	555	555	555	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	20	0	436	PASS	0	84	84	84	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	20	1	436	PASS	0	162	162	162	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	20	2	436	PASS	0	580	580	580	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	21	0	478	PASS	0	71	71	71	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	21	1	478	PASS	0	145	145	145	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	21	2	478	PASS	0	604	604	604	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	22	0	522	PASS	0	62	62	62	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	22	1	522	PASS	0	138	138	138	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	22	2	522	PASS	0	636	636	636	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	23	0	568	PASS	0	51	51	51	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	23	1	568	PASS	0	125	125	125	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	23	2	568	PASS	0	669	669	669	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	24	0	616	PASS	0	45	45	45	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	24	1	616	PASS	0	119	119	119	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	24	2	616	PASS	0	704	704	704	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	25	0	666	PASS	0	35	35	35	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	25	1	666	PASS	0	111	111	111	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	25	2	666	PASS	0	740	740	740	0	0	0	83	0	0	0	sam
+positions_seed43	razers3	3.5.12	26	0	718	PASS	0	30	30	30	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	26	1	718	PASS	0	106	106	106	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	26	2	718	PASS	0	785	785	785	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	27	0	772	PASS	0	22	22	22	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	27	1	772	PASS	0	98	98	98	0	0	0	0	0	0	0	sam
+positions_seed43	razers3	3.5.12	27	2	772	PASS	0	827	827	827	0	0	0	576	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	12	0	172	PASS	0	205	205	205	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	12	1	172	UNSUPPORTED		276										sam
+positions_seed44	mrsfast	3.4.2	12	2	172	UNSUPPORTED		467										sam
+positions_seed44	mrsfast	3.4.2	13	0	198	PASS	0	187	187	187	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	13	1	198	UNSUPPORTED		260										sam
+positions_seed44	mrsfast	3.4.2	13	2	198	UNSUPPORTED		465										sam
+positions_seed44	mrsfast	3.4.2	14	0	226	PASS	0	173	173	173	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	14	1	226	UNSUPPORTED		248										sam
+positions_seed44	mrsfast	3.4.2	14	2	226	UNSUPPORTED		475										sam
+positions_seed44	mrsfast	3.4.2	15	0	256	PASS	0	155	155	155	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	15	1	256	UNSUPPORTED		232										sam
+positions_seed44	mrsfast	3.4.2	15	2	256	UNSUPPORTED		511										sam
+positions_seed44	mrsfast	3.4.2	16	0	288	PASS	0	141	141	141	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	16	1	288	PASS	0	220	220	220	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	16	2	288	UNSUPPORTED		507										sam
+positions_seed44	mrsfast	3.4.2	17	0	322	PASS	0	123	123	123	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	17	1	322	PASS	0	204	204	204	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	17	2	322	UNSUPPORTED		521										sam
+positions_seed44	mrsfast	3.4.2	18	0	358	PASS	0	111	111	111	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	18	1	358	PASS	0	190	190	190	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	18	2	358	UNSUPPORTED		543										sam
+positions_seed44	mrsfast	3.4.2	19	0	396	PASS	0	95	95	95	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	19	1	396	PASS	0	175	175	175	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	19	2	396	UNSUPPORTED		560										sam
+positions_seed44	mrsfast	3.4.2	20	0	436	PASS	0	84	84	84	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	20	1	436	PASS	0	164	164	164	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	20	2	436	UNSUPPORTED		584										sam
+positions_seed44	mrsfast	3.4.2	21	0	478	PASS	0	71	71	71	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	21	1	478	PASS	0	148	148	148	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	21	2	478	UNSUPPORTED		608										sam
+positions_seed44	mrsfast	3.4.2	22	0	522	PASS	0	63	63	63	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	22	1	522	PASS	0	137	137	137	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	22	2	522	UNSUPPORTED		634										sam
+positions_seed44	mrsfast	3.4.2	23	0	568	PASS	0	52	52	52	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	23	1	568	PASS	0	126	126	126	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	23	2	568	UNSUPPORTED		663										sam
+positions_seed44	mrsfast	3.4.2	24	0	616	PASS	0	45	45	45	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	24	1	616	PASS	0	121	121	121	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	24	2	616	PASS	0	701	701	701	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	25	0	666	PASS	0	35	35	35	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	25	1	666	PASS	0	113	113	113	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	25	2	666	PASS	0	742	742	742	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	26	0	718	PASS	0	31	31	31	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	26	1	718	PASS	0	105	105	105	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	26	2	718	PASS	0	783	783	783	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	27	0	772	PASS	0	24	24	24	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	27	1	772	PASS	0	97	97	97	0	0	0	0	0	0	0	sam
+positions_seed44	mrsfast	3.4.2	27	2	772	PASS	0	824	824	824	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	12	0	172	PASS	0	205	205	205	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	12	1	172	PASS	0	276	276	276	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	12	2	172	PASS	0	467	467	467	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	13	0	198	PASS	0	187	187	187	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	13	1	198	PASS	0	260	260	260	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	13	2	198	PASS	0	465	465	465	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	14	0	226	PASS	0	173	173	173	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	14	1	226	PASS	0	248	248	248	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	14	2	226	PASS	0	475	475	475	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	15	0	256	PASS	0	155	155	155	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	15	1	256	PASS	0	232	232	232	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	15	2	256	PASS	0	511	511	511	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	16	0	288	PASS	0	141	141	141	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	16	1	288	PASS	0	220	220	220	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	16	2	288	PASS	0	507	507	507	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	17	0	322	PASS	0	123	123	123	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	17	1	322	PASS	0	204	204	204	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	17	2	322	PASS	0	521	521	521	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	18	0	358	PASS	0	111	111	111	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	18	1	358	PASS	0	190	190	190	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	18	2	358	PASS	0	543	543	543	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	19	0	396	PASS	0	95	95	95	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	19	1	396	PASS	0	175	175	175	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	19	2	396	PASS	0	560	560	560	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	20	0	436	PASS	0	84	84	84	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	20	1	436	PASS	0	164	164	164	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	20	2	436	PASS	0	584	584	584	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	21	0	478	PASS	0	71	71	71	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	21	1	478	PASS	0	148	148	148	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	21	2	478	PASS	0	608	608	608	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	22	0	522	PASS	0	63	63	63	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	22	1	522	PASS	0	137	137	137	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	22	2	522	PASS	0	634	634	634	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	23	0	568	PASS	0	52	52	52	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	23	1	568	PASS	0	126	126	126	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	23	2	568	PASS	0	663	663	663	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	24	0	616	PASS	0	45	45	45	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	24	1	616	PASS	0	121	121	121	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	24	2	616	PASS	0	701	701	701	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	25	0	666	PASS	0	35	35	35	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	25	1	666	PASS	0	113	113	113	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	25	2	666	PASS	0	742	742	742	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	26	0	718	PASS	0	31	31	31	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	26	1	718	PASS	0	105	105	105	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	26	2	718	PASS	0	783	783	783	0	0	0	89	0	0	0	sam
+positions_seed44	razers3	3.5.12	27	0	772	PASS	0	24	24	24	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	27	1	772	PASS	0	97	97	97	0	0	0	0	0	0	0	sam
+positions_seed44	razers3	3.5.12	27	2	772	PASS	0	824	824	824	0	0	0	384	0	0	0	sam
+fixture_N_seed45_both	mrsfast	3.4.2	12	0	282	PASS	0	218	218	218	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	mrsfast	3.4.2	12	1	282	UNSUPPORTED		314										sam
+fixture_N_seed45_both	mrsfast	3.4.2	12	2	282	UNSUPPORTED		672										sam
+fixture_N_seed45_both	mrsfast	3.4.2	13	0	310	PASS	0	200	200	200	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	mrsfast	3.4.2	13	1	310	UNSUPPORTED		293										sam
+fixture_N_seed45_both	mrsfast	3.4.2	13	2	310	UNSUPPORTED		614										sam
+fixture_N_seed45_both	mrsfast	3.4.2	14	0	340	PASS	0	186	186	186	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	mrsfast	3.4.2	14	1	340	UNSUPPORTED		281										sam
+fixture_N_seed45_both	mrsfast	3.4.2	14	2	340	UNSUPPORTED		624										sam
+fixture_N_seed45_both	mrsfast	3.4.2	15	0	372	PASS	0	168	168	168	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	mrsfast	3.4.2	15	1	372	UNSUPPORTED		264										sam
+fixture_N_seed45_both	mrsfast	3.4.2	15	2	372	UNSUPPORTED		634										sam
+fixture_N_seed45_both	mrsfast	3.4.2	16	0	406	PASS	0	154	154	154	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	mrsfast	3.4.2	16	1	406	FAIL	0	252	250	250	2	0	2	0	2	2	2	sam
+fixture_N_seed45_both	mrsfast	3.4.2	16	2	406	UNSUPPORTED		669										sam
+fixture_N_seed45_both	mrsfast	3.4.2	17	0	442	PASS	0	137	137	137	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	mrsfast	3.4.2	17	1	442	FAIL	0	235	233	233	2	0	2	0	2	2	2	sam
+fixture_N_seed45_both	mrsfast	3.4.2	17	2	442	UNSUPPORTED		678										sam
+fixture_N_seed45_both	mrsfast	3.4.2	18	0	480	PASS	0	124	124	124	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	mrsfast	3.4.2	18	1	480	FAIL	0	220	218	218	2	0	2	0	2	2	2	sam
+fixture_N_seed45_both	mrsfast	3.4.2	18	2	480	UNSUPPORTED		704										sam
+fixture_N_seed45_both	mrsfast	3.4.2	19	0	520	PASS	0	109	109	109	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	mrsfast	3.4.2	19	1	520	FAIL	0	205	203	203	2	0	2	0	2	2	2	sam
+fixture_N_seed45_both	mrsfast	3.4.2	19	2	520	UNSUPPORTED		729										sam
+fixture_N_seed45_both	mrsfast	3.4.2	20	0	562	PASS	0	99	99	99	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	mrsfast	3.4.2	20	1	562	FAIL	0	197	195	195	2	0	2	0	2	2	2	sam
+fixture_N_seed45_both	mrsfast	3.4.2	20	2	562	UNSUPPORTED		763										sam
+fixture_N_seed45_both	mrsfast	3.4.2	21	0	606	PASS	0	86	86	86	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	mrsfast	3.4.2	21	1	606	FAIL	0	182	180	180	2	0	2	0	2	2	2	sam
+fixture_N_seed45_both	mrsfast	3.4.2	21	2	606	UNSUPPORTED		792										sam
+fixture_N_seed45_both	mrsfast	3.4.2	22	0	652	PASS	0	78	78	78	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	mrsfast	3.4.2	22	1	652	FAIL	0	174	172	172	2	0	2	0	2	2	2	sam
+fixture_N_seed45_both	mrsfast	3.4.2	22	2	652	UNSUPPORTED		830										sam
+fixture_N_seed45_both	mrsfast	3.4.2	23	0	700	PASS	0	67	67	67	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	mrsfast	3.4.2	23	1	700	FAIL	0	165	163	163	2	0	2	0	2	2	2	sam
+fixture_N_seed45_both	mrsfast	3.4.2	23	2	700	UNSUPPORTED		870										sam
+fixture_N_seed45_both	mrsfast	3.4.2	24	0	750	PASS	0	61	61	61	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	mrsfast	3.4.2	24	1	750	FAIL	0	157	155	155	2	0	2	0	2	2	2	sam
+fixture_N_seed45_both	mrsfast	3.4.2	24	2	750	FAIL	0	912	856	856	56	0	72	0	72	52	52	sam
+fixture_N_seed45_both	mrsfast	3.4.2	25	0	802	PASS	0	52	52	52	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	mrsfast	3.4.2	25	1	802	FAIL	0	148	146	146	2	0	2	0	2	2	2	sam
+fixture_N_seed45_both	mrsfast	3.4.2	25	2	802	FAIL	0	954	896	896	58	0	74	0	74	54	54	sam
+fixture_N_seed45_both	mrsfast	3.4.2	26	0	856	PASS	0	48	48	48	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	mrsfast	3.4.2	26	1	856	FAIL	0	144	142	142	2	0	2	0	2	2	2	sam
+fixture_N_seed45_both	mrsfast	3.4.2	26	2	856	FAIL	0	1006	946	946	60	0	72	0	72	56	56	sam
+fixture_N_seed45_both	mrsfast	3.4.2	27	0	912	PASS	0	41	41	41	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	mrsfast	3.4.2	27	1	912	FAIL	0	139	137	137	2	0	2	0	2	2	2	sam
+fixture_N_seed45_both	mrsfast	3.4.2	27	2	912	FAIL	0	1055	993	993	62	0	78	0	78	58	58	sam
+fixture_N_seed45_both	razers3	3.5.12	12	0	282	PASS	0	218	218	218	0	0	0	12	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	12	1	282	PASS	0	314	314	314	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	12	2	282	PASS	0	672	672	672	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	13	0	310	PASS	0	200	200	200	0	0	0	12	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	13	1	310	PASS	0	293	293	293	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	13	2	310	PASS	0	614	614	614	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	14	0	340	PASS	0	186	186	186	0	0	0	12	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	14	1	340	PASS	0	281	281	281	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	14	2	340	PASS	0	624	624	624	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	15	0	372	PASS	0	168	168	168	0	0	0	12	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	15	1	372	PASS	0	264	264	264	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	15	2	372	PASS	0	634	634	634	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	16	0	406	PASS	0	154	154	154	0	0	0	25	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	16	1	406	PASS	0	252	252	252	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	16	2	406	PASS	0	669	669	669	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	17	0	442	PASS	0	137	137	137	0	0	0	12	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	17	1	442	PASS	0	235	235	235	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	17	2	442	PASS	0	678	678	678	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	18	0	480	PASS	0	124	124	124	0	0	0	12	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	18	1	480	PASS	0	220	220	220	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	18	2	480	PASS	0	704	704	704	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	19	0	520	PASS	0	109	109	109	0	0	0	12	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	19	1	520	PASS	0	205	205	205	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	19	2	520	PASS	0	729	729	729	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	20	0	562	PASS	0	99	99	99	0	0	0	12	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	20	1	562	PASS	0	197	197	197	0	0	0	12	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	20	2	562	PASS	0	763	763	763	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	21	0	606	PASS	0	86	86	86	0	0	0	12	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	21	1	606	PASS	0	182	182	182	0	0	0	20	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	21	2	606	PASS	0	792	792	792	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	22	0	652	PASS	0	78	78	78	0	0	0	12	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	22	1	652	PASS	0	174	174	174	0	0	0	22	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	22	2	652	PASS	0	830	830	830	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	23	0	700	PASS	0	67	67	67	0	0	0	12	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	23	1	700	PASS	0	165	165	165	0	0	0	22	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	23	2	700	PASS	0	870	870	870	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	24	0	750	PASS	0	61	61	61	0	0	0	12	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	24	1	750	PASS	0	157	157	157	0	0	0	12	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	24	2	750	PASS	0	912	912	912	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	25	0	802	PASS	0	52	52	52	0	0	0	12	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	25	1	802	PASS	0	148	148	148	0	0	0	22	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	25	2	802	PASS	0	954	954	954	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	26	0	856	PASS	0	48	48	48	0	0	0	12	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	26	1	856	PASS	0	144	144	144	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	26	2	856	PASS	0	1006	1006	1006	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	27	0	912	PASS	0	41	41	41	0	0	0	12	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	27	1	912	PASS	0	139	139	139	0	0	0	0	0	0	0	sam
+fixture_N_seed45_both	razers3	3.5.12	27	2	912	PASS	0	1055	1055	1055	0	0	0	0	0	0	0	sam
+k3_seed46	razers3	3.5.12	12	3	612	FAIL	0	2286	2280	2280	6	0	6	0	6	0	0	sam
+k3_seed46	razers3	3.5.12	13	3	770	FAIL	0	1478	1476	1476	2	0	2	0	2	2	2	sam
+k3_seed46	razers3	3.5.12	14	3	954	FAIL	0	1451	1447	1447	4	0	4	0	4	4	4	sam
+k3_seed46	razers3	3.5.12	15	3	1166	FAIL	0	1510	1497	1497	13	0	13	0	13	13	13	sam
+k3_seed46	razers3	3.5.12	16	3	1408	FAIL	0	1714	1702	1702	12	0	12	0	12	12	12	sam
+k3_seed46	razers3	3.5.12	17	3	1682	FAIL	0	1932	1916	1916	16	0	16	0	16	16	16	sam
+k3_seed46	razers3	3.5.12	18	3	1990	PASS	0	2226	2226	2226	0	0	0	0	0	0	0	sam
+k3_seed46	razers3	3.5.12	19	3	2334	FAIL	0	2552	2542	2542	10	0	10	0	10	10	10	sam
+k3_seed46	razers3	3.5.12	20	3	2716	FAIL	0	2917	2907	2907	10	0	10	0	10	10	10	sam
+k3_seed46	razers3	3.5.12	21	3	3138	FAIL	0	3315	3313	3313	2	0	2	0	2	2	2	sam
+k3_seed46	razers3	3.5.12	22	3	3602	FAIL	0	3765	3759	3759	6	0	6	0	6	6	6	sam
+k3_seed46	razers3	3.5.12	23	3	4110	FAIL	0	4256	4238	4238	18	0	18	0	18	18	18	sam
+k3_seed46	razers3	3.5.12	24	3	4664	FAIL	0	4796	4786	4786	10	0	10	0	10	10	10	sam
+k3_seed46	razers3	3.5.12	25	3	5266	FAIL	0	5377	5367	5367	10	0	10	0	10	10	10	sam
+k3_seed46	razers3	3.5.12	26	3	5918	FAIL	0	6020	6012	6012	8	0	8	0	8	8	8	sam
+k3_seed46	razers3	3.5.12	27	3	6622	FAIL	0	6711	6709	6709	2	0	2	0	2	2	2	sam
+k3_seed47	razers3	3.5.12	12	3	1282	FAIL	0	3445	3427	3427	18	0	18	0	14	6	6	sam
+k3_seed47	razers3	3.5.12	13	3	1604	FAIL	0	3132	3122	3122	10	0	10	0	10	10	4	sam
+k3_seed47	razers3	3.5.12	14	3	1978	FAIL	0	3386	3374	3374	12	0	12	0	12	12	12	sam
+k3_seed47	razers3	3.5.12	15	3	2408	FAIL	0	3878	3868	3868	10	0	10	0	10	10	6	sam
+k3_seed47	razers3	3.5.12	16	3	2898	FAIL	0	4442	4434	4434	8	0	8	0	8	8	8	sam
+k3_seed47	razers3	3.5.12	17	3	3452	FAIL	0	5116	5094	5094	22	0	22	0	16	16	14	sam
+k3_seed47	razers3	3.5.12	18	3	4074	FAIL	0	5878	5868	5868	10	0	10	0	8	8	8	sam
+k3_seed47	razers3	3.5.12	19	3	4768	FAIL	0	6713	6705	6705	8	0	8	0	8	8	8	sam
+k3_seed47	razers3	3.5.12	20	3	5538	FAIL	0	7636	7628	7628	8	0	8	0	8	8	8	sam
+k3_seed47	razers3	3.5.12	21	3	6388	FAIL	0	8646	8642	8642	4	0	4	0	4	4	4	sam
+k3_seed47	razers3	3.5.12	22	3	7322	FAIL	0	9748	9744	9744	4	0	4	0	4	4	0	sam
+k3_seed47	razers3	3.5.12	23	3	8344	FAIL	0	10945	10935	10935	10	0	10	0	10	10	6	sam
+k3_seed47	razers3	3.5.12	24	3	9458	FAIL	0	12249	12229	12229	20	0	20	0	18	18	18	sam
+k3_seed47	razers3	3.5.12	25	3	10668	FAIL	0	13654	13646	13646	8	0	8	0	8	8	4	sam
+k3_seed47	razers3	3.5.12	26	3	11978	FAIL	0	15172	15162	15162	10	0	10	0	8	8	4	sam
+k3_seed47	razers3	3.5.12	27	3	13392	FAIL	0	16799	16795	16795	4	0	4	0	4	4	4	sam
+k3_seed46	razers3	3.5.12	12	3	612	PASS	0	2286	2286	2286	0	0	0	0	0	0	0	razers
+k3_seed46	razers3	3.5.12	13	3	770	PASS	0	1478	1478	1478	0	0	0	0	0	0	0	razers
+k3_seed46	razers3	3.5.12	14	3	954	PASS	0	1451	1451	1451	0	0	0	0	0	0	0	razers
+k3_seed46	razers3	3.5.12	15	3	1166	PASS	0	1510	1510	1510	0	0	0	0	0	0	0	razers
+k3_seed46	razers3	3.5.12	16	3	1408	PASS	0	1714	1714	1714	0	0	0	0	0	0	0	razers
+k3_seed46	razers3	3.5.12	17	3	1682	PASS	0	1932	1932	1932	0	0	0	0	0	0	0	razers
+k3_seed46	razers3	3.5.12	18	3	1990	PASS	0	2226	2226	2226	0	0	0	0	0	0	0	razers
+k3_seed46	razers3	3.5.12	19	3	2334	PASS	0	2552	2552	2552	0	0	0	0	0	0	0	razers
+k3_seed46	razers3	3.5.12	20	3	2716	PASS	0	2917	2917	2917	0	0	0	0	0	0	0	razers
+k3_seed46	razers3	3.5.12	21	3	3138	PASS	0	3315	3315	3315	0	0	0	0	0	0	0	razers
+k3_seed46	razers3	3.5.12	22	3	3602	PASS	0	3765	3765	3765	0	0	0	0	0	0	0	razers
+k3_seed46	razers3	3.5.12	23	3	4110	PASS	0	4256	4256	4256	0	0	0	0	0	0	0	razers
+k3_seed46	razers3	3.5.12	24	3	4664	PASS	0	4796	4796	4796	0	0	0	0	0	0	0	razers
+k3_seed46	razers3	3.5.12	25	3	5266	PASS	0	5377	5377	5377	0	0	0	0	0	0	0	razers
+k3_seed46	razers3	3.5.12	26	3	5918	PASS	0	6020	6020	6020	0	0	0	0	0	0	0	razers
+k3_seed46	razers3	3.5.12	27	3	6622	PASS	0	6711	6711	6711	0	0	0	0	0	0	0	razers
+k3_seed47	razers3	3.5.12	12	3	1282	PASS	0	3445	3445	3445	0	0	0	0	0	0	0	razers
+k3_seed47	razers3	3.5.12	13	3	1604	PASS	0	3132	3132	3132	0	0	0	0	0	0	0	razers
+k3_seed47	razers3	3.5.12	14	3	1978	PASS	0	3386	3386	3386	0	0	0	0	0	0	0	razers
+k3_seed47	razers3	3.5.12	15	3	2408	PASS	0	3878	3878	3878	0	0	0	0	0	0	0	razers
+k3_seed47	razers3	3.5.12	16	3	2898	PASS	0	4442	4442	4442	0	0	0	0	0	0	0	razers
+k3_seed47	razers3	3.5.12	17	3	3452	PASS	0	5116	5116	5116	0	0	0	0	0	0	0	razers
+k3_seed47	razers3	3.5.12	18	3	4074	PASS	0	5878	5878	5878	0	0	0	0	0	0	0	razers
+k3_seed47	razers3	3.5.12	19	3	4768	PASS	0	6713	6713	6713	0	0	0	0	0	0	0	razers
+k3_seed47	razers3	3.5.12	20	3	5538	PASS	0	7636	7636	7636	0	0	0	0	0	0	0	razers
+k3_seed47	razers3	3.5.12	21	3	6388	PASS	0	8646	8646	8646	0	0	0	0	0	0	0	razers
+k3_seed47	razers3	3.5.12	22	3	7322	PASS	0	9748	9748	9748	0	0	0	0	0	0	0	razers
+k3_seed47	razers3	3.5.12	23	3	8344	PASS	0	10945	10945	10945	0	0	0	0	0	0	0	razers
+k3_seed47	razers3	3.5.12	24	3	9458	PASS	0	12249	12249	12249	0	0	0	0	0	0	0	razers
+k3_seed47	razers3	3.5.12	25	3	10668	PASS	0	13654	13654	13654	0	0	0	0	0	0	0	razers
+k3_seed47	razers3	3.5.12	26	3	11978	PASS	0	15172	15172	15172	0	0	0	0	0	0	0	razers
+k3_seed47	razers3	3.5.12	27	3	13392	PASS	0	16799	16799	16799	0	0	0	0	0	0	0	razers

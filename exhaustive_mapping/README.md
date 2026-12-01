@@ -91,7 +91,7 @@ This tests the k=3 hit set (including hits with 0–2 mismatches) without repeat
 
 ## Native RazerS output validation
 
-The SAM writer can realign ungapped hits with indels. Keep strict SAM comparisons unchanged. To test the native coordinate output, repeat the k=3 fixtures using `--output-format razers` and a fresh output directory. The comparator checks both coordinate spans and recomputes mismatch count, then verifies the rounded identity. Native files have no CIGAR or NM tags.
+The SAM writer can realign ungapped hits with indels. Keep strict SAM comparisons unchanged. The native format passed all 32 k=3 checks (seeds 46 and 47). To reproduce this result, repeat the k=3 fixtures using `--output-format razers` and a fresh output directory. The comparator checks both coordinate spans and recomputes mismatch count, then verifies the rounded identity. Native files have no CIGAR or NM tags. Native output is preferred for further benchmarking; native output at k=0–2 has not yet been tested separately.
 
 ```bash
 ROOT=/mnt/scratch/rnachrom/ryabykh2018/mapping_study/results/validation
@@ -111,8 +111,8 @@ done
 
 - Input: reference.fa, reads_<length>.fastq, read_cases.tsv, manifest.json.
 - Oracle: hits.tsv and status.tsv, zero-based half-open coordinates; every input read represented at every threshold.
-- Mapper: manifest.json with SHA256, Git revision, version and parameters; command, execution logs, SAM, validation_summary.tsv and comparison tables per length/k.
+- Mapper: manifest.json with SHA256, Git revision, version and parameters; command, execution logs, SAM or .razers, validation_summary.tsv and comparison tables per length/k.
 - Comparator: exact oriented hit sets, missing/extra/invalid/duplicate records, per-read and aggregate statistics. A missing NM is accepted, an inconsistent NM is rejected. Duplicates are counted separately; unmapped IDs remain in the denominator.
 - PASS: no missing/extra/invalid records; FAIL: disagreement; ERROR: execution/comparison failure; UNSUPPORTED: not run. Expected mrsFAST N–N disagreement is retained as FAIL, not silently normalized.
 
-Standalone comparison: `python3 validation/compare_alignments.py --reference REF --reads FASTQ --oracle-dir ORACLE --sam SAM --max-mismatches K --out-dir NEW_DIR`. Keep raw outputs outside Git. The committed summary contains selected scientific columns from the four completed experiments; timing and paths are omitted. Historical exclusion-of-N experiment is not part of the final model.
+Standalone comparison: `python3 validation/compare_alignments.py --reference REF --reads FASTQ --oracle-dir ORACLE --sam SAM --max-mismatches K --out-dir NEW_DIR`. Keep raw outputs outside Git. The committed summary contains selected scientific columns from the six fixtures, including both SAM and native output for k=3; the output_format column distinguishes them. Timing and paths are omitted. Historical exclusion-of-N experiment is not part of the final model.
