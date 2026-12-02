@@ -22,10 +22,11 @@ def classify(hits, read_ids, k):
             groups[rid].add((chrom, start, end, strand, mm))
     result = {}
     for rid, loci in groups.items():
-        best = {h for h in loci if h[-1] == min(x[-1] for x in loci)} if loci else set()
+        minimum = min((h[-1] for h in loci), default=None)
+        best = {h for h in loci if h[-1] == minimum}
         def summarize(values):
             return ("Unmapped", None) if not values else ("Unique", next(iter(values))) if len(values) == 1 else ("Multi", None)
-        result[rid] = (summarize(loci), summarize(best), min((h[-1] for h in loci), default=None))
+        result[rid] = (summarize(loci), summarize(best), minimum)
     return result
 
 

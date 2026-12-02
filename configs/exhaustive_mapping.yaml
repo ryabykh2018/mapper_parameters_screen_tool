@@ -22,6 +22,7 @@ mapping:
   no_gaps: true
   # Classification-only cap; verify against uncapped synthetic oracle and pilot.
   max_hits: 100
+  pilot_control_max_hits: 1000  # Independent k=3 sensitivity check.
   repeat_length: null  # Set to longest contig + 1 at runtime.
   threads: 8
   memory_limit_gib: null  # No hard limit enforced yet.
