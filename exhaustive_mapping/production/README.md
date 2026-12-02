@@ -48,3 +48,22 @@ LC_ALL=C python3 exhaustive_mapping/production/run_pilot.py \
 ```
 
 The runner uses independent k=0,1,2,3 runs at max-hits=100 and a k=3 control at max-hits=1000. It independently recomputes mismatches, deduplicates oriented loci and compares both uniqueness classifications, unique coordinates and minimum mismatch counts. The control is a sensitivity check, not a full-genome oracle. A PASS does not guarantee exhaustive classification on every dataset. The 64 GiB budget is advisory; the runner stops subsequent runs if measured peak RSS exceeds it. GNU time measures each mapper process, not the later Python analysis. No hard memory limit is enforced. The output directory must be new; failures retain completed outputs. Classification counts are per distinct sequence, not per contact.
+
+
+## Adaptive classification (pilot, then full input)
+
+Run k=0,1,2,3 in ascending order. Only unmapped and all-hits-unique reads proceed to the next threshold. For all-hits-multi reads, both classifications and minimum error count are already final. Reads with more N than k are known unmapped at that threshold. Each mapping is independently normalized using the existing strict native parser. Per-threshold classifications, oriented unique coordinates, commands, raw alignments and execution measurements are retained. Counts are for unique sequences; pair_links.tsv from prepare_reads.py restores original IDs.
+
+Use the existing independent RNA L18 pilot as the control, without rerunning the expensive k=3 full pilot. Example from repository root:
+
+```bash
+ROOT=/mnt/scratch/rnachrom/ryabykh2018/mapping_study/results/ATA/GRID-seq_Sus_scrofa/exhaustive_mapping
+LC_ALL=C python3 exhaustive_mapping/production/run_adaptive.py \
+    --datasets configs/datasets.yaml --config configs/exhaustive_mapping.yaml \
+    --dataset GRID-seq_Sus_scrofa --input "$ROOT/pilot_10000/input" \
+    --arm rna --length 18 --threads 24 \
+    --baseline "$ROOT/pilot_10000/mapping/rna/L18" \
+    --out "$ROOT/pilot_10000/adaptive_t24"
+```
+
+A PASS requires identical all-hits and best-hit classifications, minimum mismatch counts, and unique oriented coordinates at all thresholds versus the independent pilot. It also verifies reference/executable/read hashes. The production runner requires a PASS with matching mapper settings, including threads. Full input must be prepared with --size 1000000. Pass --require-pilot instead of --baseline, omit --arm and --length to process all groups, and choose a new --out. Batches are at most 25,000 unique sequences, processed sequentially; batches and raw outputs are retained. No automatic resume yet: incomplete runs do not produce run_summary.json. GNU time measures mapper RSS; stop subsequent runs if mapper RSS exceeds the advisory budget (64 GiB). An optional Linux RLIMIT_AS of 80 GiB limits virtual address space of each mapper/time process, not total system memory. A pilot on one group does not prove invariance for every input or hit-cap completeness. Production is classification-only and must not be described as retaining all loci.

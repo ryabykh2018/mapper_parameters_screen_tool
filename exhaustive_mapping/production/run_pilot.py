@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import json
+import resource
 import subprocess
 import sys
 import time
@@ -45,13 +46,18 @@ def run_mapping(cfg, ref, reads, length, k, cap, repeat_length, directory):
            "--position-format", "0", "--read-naming", "0", "--genome-naming", "0",
            "-o", str(directory / "alignments.razers"), str(ref), str(reads)]
     dump(directory / "command.json", cmd)
+    limit = cfg.get("hard_address_space_limit_gib")
+    def restrict_address_space():
+        size = int(limit * 1024**3)
+        resource.setrlimit(resource.RLIMIT_AS, (size, size))
     start = time.monotonic()
     print(f"{directory.name}: L={length}, k={k}, max_hits={cap}", flush=True)
     with (directory / "stdout.log").open("w") as so, (directory / "stderr.log").open("w") as se:
         proc = subprocess.run(
             ["/usr/bin/time", "-v", "-o", str(directory / "time.txt"), *cmd],
             stdout=so, stderr=se, cwd=directory, check=False,
-            timeout=cfg.get("timeout_seconds"))
+            timeout=cfg.get("timeout_seconds"),
+            preexec_fn=restrict_address_space if limit is not None else None)
     seconds = time.monotonic() - start
     rss = None
     for line in (directory / "time.txt").read_text().splitlines():

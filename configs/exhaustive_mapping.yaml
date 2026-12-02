@@ -24,7 +24,9 @@ mapping:
   max_hits: 100
   pilot_control_max_hits: 1000  # Independent k=3 sensitivity check.
   repeat_length: null  # Set to longest contig + 1 at runtime.
-  threads: 8
+  threads: 8  # Baseline; override for the adaptive pilot.
+  production_batch_size: 25000
+  hard_address_space_limit_gib: 80  # Linux RLIMIT_AS, not an RSS limit.
   memory_limit_gib: null  # No hard limit enforced yet.
   memory_budget_gib: 64  # Advisory budget, measure peak RSS.
   timeout_seconds: null
