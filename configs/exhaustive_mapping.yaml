@@ -1,0 +1,28 @@
+# Whole-genome exhaustive mapping (not the synthetic validation runner).
+results_root: /mnt/scratch/rnachrom/ryabykh2018/mapping_study/results
+sampling:
+  seed: 42
+  sizes: [10000, 100000, 1000000]
+  oversize_policy: use_all  # Record actual size; GRID-seq input has 999931 pairs.
+  nested: true
+mapping:
+  min_length: 12
+  max_length: 27
+  mismatch_thresholds: [0, 1, 2, 3]
+  distance: hamming
+  n_policy: mismatch_including_N_N
+  strands: both
+  collapse_identical_sequences: true
+  mapper: razers3
+  executable: /home/ryabykh2018/tools/razers3/bin/razers3
+  version: "3.5.12"
+  output_format: razers
+  filter: pigeonhole
+  recognition_rate: 100
+  no_gaps: true
+  # Set only after verifying full-genome limits and available resources.
+  max_hits: null
+  repeat_length: null
+  threads: null
+  memory_limit_gib: null
+  timeout_seconds: null
