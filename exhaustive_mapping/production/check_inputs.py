@@ -18,11 +18,28 @@ def open_text(path):
     return gzip.open(path, "rt") if path.suffix == ".gz" else path.open()
 
 
-def fastq_stats(path, min_length, max_length):
-    ids, sequences = set(), set()
+def pair_id(rid, policy, arm):
+    """Preserve exact IDs by default; normalize only explicitly configured runs."""
+    mode = policy.get("mode", "exact")
+    if mode == "exact":
+        return rid
+    if mode != "sra_spot_suffix":
+        raise ValueError(f"Unsupported pairing mode: {mode}")
+    run = policy.get(f"{arm}_run")
+    if not isinstance(run, str) or not re.fullmatch(r"(?:SRR|ERR|DRR)[0-9]+", run):
+        raise ValueError(f"Invalid configured {arm} run accession")
+    match = re.fullmatch(re.escape(run) + r"\.([1-9][0-9]*)", rid)
+    if not match:
+        raise ValueError(f"Expected {run}.<positive spot number>, found {rid}")
+    return match.group(1)
+
+
+def fastq_stats(path, min_length, max_length, policy, arm):
+    ids, pair_ids, sequences = set(), set(), set()
     lengths, n_counts, other = Counter(), Counter(), Counter()
-    order = hashlib.sha256()
-    records = duplicates = outside = 0
+    order, pair_order = hashlib.sha256(), hashlib.sha256()
+    records = duplicates = pair_duplicates = outside = invalid_pair_ids = 0
+    invalid_pair_examples = []
     example_ids = []
     with open_text(path) as f:
         while True:
@@ -42,6 +59,16 @@ def fastq_stats(path, min_length, max_length):
             order.update((rid + "\n").encode())
             duplicates += rid in ids
             ids.add(rid)
+            try:
+                pid = pair_id(rid, policy, arm)
+            except ValueError as exc:
+                invalid_pair_ids += 1
+                if len(invalid_pair_examples) < 5:
+                    invalid_pair_examples.append(str(exc))
+            else:
+                pair_duplicates += pid in pair_ids
+                pair_ids.add(pid)
+                pair_order.update((pid + "\n").encode())
             sequences.add(seq)
             lengths[len(seq)] += 1
             n_counts[seq.count("N")] += 1
@@ -52,6 +79,11 @@ def fastq_stats(path, min_length, max_length):
         "path": str(path), "records": records, "distinct_ids": len(ids),
         "duplicate_id_records": duplicates, "example_ids": example_ids,
         "ordered_ids_sha256": order.hexdigest(),
+        "distinct_pair_ids": len(pair_ids),
+        "duplicate_pair_id_records": pair_duplicates,
+        "invalid_pair_id_records": invalid_pair_ids,
+        "invalid_pair_id_examples": invalid_pair_examples,
+        "ordered_pair_ids_sha256": pair_order.hexdigest(),
         "distinct_sequences": len(sequences),
         "length_counts": dict(sorted(lengths.items())),
         "distinct_sequences_by_length": dict(sorted(Counter(map(len, sequences)).items())),
@@ -59,7 +91,7 @@ def fastq_stats(path, min_length, max_length):
         "reads_with_n": records - n_counts[0],
         "reads_outside_validated_lengths": outside,
         "other_bases": dict(other),
-    }, ids
+    }, pair_ids
 
 
 def reference_stats(path):
@@ -105,10 +137,20 @@ def audit(dataset, settings):
     for key in ("genome", "rna_fastq", "dna_fastq"):
         if not paths[key].is_file():
             raise FileNotFoundError(paths[key])
-    rna, rna_ids = fastq_stats(paths["rna_fastq"], low, high)
-    dna, dna_ids = fastq_stats(paths["dna_fastq"], low, high)
+    policy = dataset.get("pairing", {"mode": "exact"})
+    # Reject unknown modes or invalid run accessions before scanning input.
+    if policy.get("mode", "exact") not in ("exact", "sra_spot_suffix"):
+        raise ValueError("Unsupported pairing mode")
+    if policy.get("mode") == "sra_spot_suffix":
+        for arm in ("rna", "dna"):
+            run = policy.get(f"{arm}_run")
+            if not isinstance(run, str) or not re.fullmatch(r"(?:SRR|ERR|DRR)[0-9]+", run):
+                raise ValueError(f"Invalid configured {arm} run accession")
+    rna, rna_ids = fastq_stats(paths["rna_fastq"], low, high, policy, "rna")
+    dna, dna_ids = fastq_stats(paths["dna_fastq"], low, high, policy, "dna")
     rna_only, dna_only = rna_ids - dna_ids, dna_ids - rna_ids
-    same_order = rna["ordered_ids_sha256"] == dna["ordered_ids_sha256"]
+    same_order = (rna["ordered_pair_ids_sha256"] == dna["ordered_pair_ids_sha256"]
+                  and not rna["invalid_pair_id_records"] and not dna["invalid_pair_id_records"])
     ref = reference_stats(paths["genome"])
     blockers, warnings = [], []
     for arm, stats in (("rna", rna), ("dna", dna)):
@@ -116,14 +158,18 @@ def audit(dataset, settings):
             blockers.append(f"{arm}: expected {expected}, found {stats['records']} records")
         if stats["duplicate_id_records"]:
             blockers.append(f"{arm}: duplicate read IDs")
+        if stats["invalid_pair_id_records"]:
+            blockers.append(f"{arm}: read IDs do not match configured pairing rule")
+        if stats["duplicate_pair_id_records"]:
+            blockers.append(f"{arm}: duplicate normalized pair IDs")
         if stats["other_bases"]:
             blockers.append(f"{arm}: bases outside ACGTN")
         if stats["reads_outside_validated_lengths"]:
             warnings.append(f"{arm}: reads outside validated length range; explicit policy required before sampling")
     if rna_only or dna_only:
-        blockers.append("RNA/DNA ID sets differ; establish a verified pairing rule before sampling")
+        blockers.append("RNA/DNA normalized pair ID sets differ; establish a verified pairing rule before sampling")
     elif not same_order:
-        warnings.append("RNA/DNA ID order differs; pair by exact ID, not record number")
+        warnings.append("RNA/DNA normalized ID order differs; pair by normalized ID, not record number")
     if ref["other_bases"]:
         blockers.append("Reference contains bases outside ACGTN")
     if not paths["gtf"].is_file():
@@ -139,7 +185,8 @@ def audit(dataset, settings):
             "same_id_order": same_order,
             "rna_only_examples": sorted(rna_only)[:5],
             "dna_only_examples": sorted(dna_only)[:5],
-            "id_policy": "exact first whitespace-delimited FASTQ header token",
+            "id_policy": policy,
+            "raw_id_order_matches": rna["ordered_ids_sha256"] == dna["ordered_ids_sha256"],
         },
         "reference": ref,
         "gtf": {"path": str(paths["gtf"]), "exists": paths["gtf"].is_file()},

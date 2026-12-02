@@ -11,6 +11,10 @@ ATA:
     rna_fastq: /mnt/scratch/rnachrom/ryabykh2018/grid_pig/subsample_1M/SRR18961957_GSM6071449_LW_grid_rep1_RNA_Sus_scrofa_OTHER_999931.rna.fastq
     dna_fastq: /mnt/scratch/rnachrom/ryabykh2018/grid_pig/subsample_1M/SRR18961956_GSM6071448_LW_grid_rep1_DNA_Sus_scrofa_OTHER_999931.dna.fastq
     n_reads_input: 999931  # Expected records in each arm.
+    pairing:
+      mode: sra_spot_suffix
+      rna_run: SRR18961957
+      dna_run: SRR18961956
     indices: {}  # Populate for mapper screening later.
 
 OTA: {}
