@@ -2,7 +2,7 @@
 results_root: /mnt/scratch/rnachrom/ryabykh2018/mapping_study/results
 sampling:
   seed: 42
-  sizes: [10000, 100000, 1000000]
+  sizes: [10000, 1000000]  # Pilot and full input only.
   oversize_policy: use_all  # Record actual size; GRID-seq input has 999931 pairs.
   nested: true
 mapping:
@@ -20,9 +20,10 @@ mapping:
   filter: pigeonhole
   recognition_rate: 100
   no_gaps: true
-  # Set only after verifying full-genome limits and available resources.
-  max_hits: null
-  repeat_length: null
-  threads: null
-  memory_limit_gib: null
+  # Classification-only cap; verify against uncapped synthetic oracle and pilot.
+  max_hits: 100
+  repeat_length: null  # Set to longest contig + 1 at runtime.
+  threads: 8
+  memory_limit_gib: null  # No hard limit enforced yet.
+  memory_budget_gib: 64  # Advisory budget, measure peak RSS.
   timeout_seconds: null
