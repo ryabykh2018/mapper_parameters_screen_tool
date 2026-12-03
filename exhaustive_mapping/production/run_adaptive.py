@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import tempfile
 import subprocess
 import sys
 import time
@@ -67,6 +68,100 @@ FIELDS = ("seq_id", "k", "all_status", "all_chr", "all_start", "all_end",
           "best_end", "best_strand", "best_mm", "min_mm")
 
 
+def prepare_mapper_query(out, k, eligible, length):
+    """Keep FASTQ provenance; avoid the observed singleton FASTQ parser failure."""
+    fq = out / f"reads_k{k}.fastq"
+    with fq.open("x") as stream:
+        for rid, seq in eligible.items():
+            if len(seq) != length:
+                raise ValueError(f"Unexpected sequence length for {rid}")
+            stream.write(f"@{rid}\n{seq}\n+\n{'I'*length}\n")
+    if len(eligible) != 1:
+        return fq
+    fa = out / f"reads_k{k}.fa"
+    with fa.open("x") as stream:
+        for rid, seq in eligible.items():
+            stream.write(f">{rid}\n{seq}\n")
+    return fa
+
+
+def read_completed_batch(out, reads):
+    """Reuse a PASS only after checking saved inputs, signatures and execution metadata.
+
+    Historical batches have no content checksums for raw alignments; they are not
+    re-normalized here. A damaged or inconsistent completion record blocks resume.
+    """
+    result = json.loads((out / "batch_summary.json").read_text())
+    if result["status"] != "PASS" or result["n_sequences"] != len(reads) or any(result["disagreements"].values()):
+        raise ValueError(f"Invalid completed batch: {out}")
+    stages = result["stages"]
+    if set(stages) != set(map(str, KS)):
+        raise ValueError(f"Incomplete stage summaries: {out}")
+    saved = {k: {} for k in KS}
+    def parse_hit(row, prefix):
+        state = row[prefix + "_status"]
+        values = [row[prefix + "_" + field] for field in ("chr", "start", "end", "strand", "mm")]
+        if state not in RANK:
+            raise ValueError(f"Invalid status in {out}")
+        if state == "Unique":
+            chrom, start, end, strand, mm = values
+            if not chrom or strand not in ("+", "-") or int(start) < 0 or int(end) - int(start) != len(reads[row["seq_id"]]):
+                raise ValueError(f"Invalid unique interval in {out}")
+            return (state, (chrom, int(start), int(end), strand, int(mm)))
+        if any(values):
+            raise ValueError(f"Unexpected coordinates in {out}")
+        return state, None
+    with (out / "classifications.tsv").open(newline="") as f:
+        reader = csv.DictReader(f, delimiter="\t")
+        if tuple(reader.fieldnames or ()) != FIELDS:
+            raise ValueError(f"Unexpected classifications columns: {out}")
+        for row in reader:
+            rid, k = row["seq_id"], int(row["k"])
+            if rid not in reads or k not in saved or rid in saved[k] or None in row or any(v is None for v in row.values()):
+                raise ValueError(f"Unexpected classification record: {out}")
+            a, b = parse_hit(row, "all"), parse_hit(row, "best")
+            mm = int(row["min_mm"]) if row["min_mm"] else None
+            if ((a[0] == "Unmapped") != (b[0] == "Unmapped")
+                    or (mm is None) != (a[0] == "Unmapped")
+                    or (mm is not None and not 0 <= mm <= k)
+                    or (a[0] == "Unique" and a != b)
+                    or (b[0] == "Unique" and b[1][-1] != mm)):
+                raise ValueError(f"Inconsistent classification signature: {out}")
+            saved[k][rid] = (a, b, mm)
+    previous = dict.fromkeys(reads, UNMAPPED)
+    for k in KS:
+        stat = stages[str(k)]
+        current = saved[k]
+        if set(current) != set(reads) or counts(current) != stat["classification_counts"]:
+            raise ValueError(f"Classification coverage/count mismatch: {out}, k={k}")
+        active = {rid: reads[rid] for rid, s in previous.items() if s[0][0] != "Multi"}
+        eligible = {rid: seq for rid, seq in active.items() if seq.count("N") <= k}
+        if stat["active_sequences"] != len(active) or stat["mapped_input_sequences"] != len(eligible):
+            raise ValueError(f"Stage input count mismatch: {out}, k={k}")
+        if advance(previous, {rid: current[rid] for rid in active}) != current:
+            raise ValueError(f"Stopped classifications changed: {out}, k={k}")
+        if any(current[rid] != UNMAPPED for rid in active if rid not in eligible):
+            raise ValueError(f"Ineligible N-containing read classified as mapped: {out}, k={k}")
+        if eligible:
+            fq = out / f"reads_k{k}.fastq"
+            if list(fastq_records(fq)) != list(eligible.items()):
+                raise ValueError(f"Saved FASTQ differs from prepared input: {fq}")
+            if stat.get("query_format") == "fasta":
+                fa = out / f"reads_k{k}.fa"
+                if list(fasta_records(fa)) != list(eligible.items()):
+                    raise ValueError(f"Saved FASTA differs from prepared input: {fa}")
+            directory = out / f"k{k}"
+            execution = json.loads((directory / "execution.json").read_text())
+            if execution != stat["execution"] or execution["returncode"] != 0 or execution["k"] != k or (directory / "alignments.razers").stat().st_size != execution["output_bytes"]:
+                raise ValueError(f"Invalid completed mapper execution: {directory}")
+        elif "execution" in stat:
+            raise ValueError(f"Unexpected mapper execution for empty query: {out}, k={k}")
+        previous = current
+    result["stages"] = {int(k): s for k, s in stages.items()}
+    result["disagreements"] = {int(k): n for k, n in result["disagreements"].items()}
+    return result
+
+
 def run_batch(cfg, ref_path, reference, reads, length, repeat_length, out, baseline=None):
     out.mkdir(parents=True)
     previous = dict.fromkeys(reads, UNMAPPED)
@@ -85,12 +180,10 @@ def run_batch(cfg, ref_path, reference, reads, length, repeat_length, out, basel
             current = dict.fromkeys(active, UNMAPPED)
             stat = {"active_sequences": len(active), "mapped_input_sequences": len(eligible)}
             if eligible:
-                fq = out / f"reads_k{k}.fastq"
-                with fq.open("x") as stream:
-                    for rid, seq in eligible.items():
-                        stream.write(f"@{rid}\n{seq}\n+\n{'I'*length}\n")
+                query = prepare_mapper_query(out, k, eligible, length)
+                stat["query_format"] = "fasta" if query.suffix == ".fa" else "fastq"
                 directory = out / f"k{k}"
-                stat["execution"] = run_mapping(cfg, ref_path, fq, length, k,
+                stat["execution"] = run_mapping(cfg, ref_path, query, length, k,
                                                 cfg["max_hits"], repeat_length, directory)
                 observed, details = parse(directory / "alignments.razers", eligible,
                                           reference, k, directory / "invalid.tsv")
@@ -134,7 +227,10 @@ def main():
     p.add_argument("--length", type=int)
     p.add_argument("--baseline", type=Path, help="Existing independent pilot group")
     p.add_argument("--require-pilot", type=Path, help="Successful adaptive pilot run_summary.json")
+    p.add_argument("--resume", action="store_true", help="Reuse verified completed batches in an existing full run")
     a = p.parse_args()
+    if a.resume and (a.baseline or a.arm or a.length is not None or not a.require_pilot):
+        p.error("--resume is only supported for a complete production run")
     dataset = yaml.safe_load(a.datasets.read_text())["ATA"][a.dataset]
     cfg = yaml.safe_load(a.config.read_text())["mapping"]
     if a.threads is not None:
@@ -194,9 +290,17 @@ def main():
     # Load once; mapper process has its own measured RSS and address-space limit.
     reference = unique_records(fasta_records(ref_path), "reference")
     out = a.out.resolve()
-    out.mkdir(parents=True, exist_ok=False)
-    dump(out / "manifest.json", metadata)
+    if a.resume:
+        if json.loads((out / "manifest.json").read_text()) != metadata:
+            p.error("Resume manifest differs from current input, mapper or settings")
+        if (out / "run_summary.json").exists():
+            p.error("Run already has a final summary; do not resume a completed run")
+    else:
+        out.mkdir(parents=True, exist_ok=False)
+        dump(out / "manifest.json", metadata)
     groups = []
+    resumed_batches = 0
+    batch_wall_seconds = 0.0
     run_start = time.monotonic()
     for arm in ("rna", "dna"):
         if a.arm and arm != a.arm:
@@ -212,13 +316,25 @@ def main():
             if baseline and len(group) > batch_size:
                 raise ValueError("Pilot comparison must fit one batch")
             group_out = out / arm / f"L{length}"
-            group_out.mkdir(parents=True)
+            group_out.mkdir(parents=True, exist_ok=a.resume)
             ids = list(group)
             group_stats = []
             for index, begin in enumerate(range(0, len(ids), batch_size), 1):
                 batch = {rid: group[rid] for rid in ids[begin:begin+batch_size]}
-                result = run_batch(cfg, ref_path, reference, batch, length, repeat,
-                                   group_out / f"batch_{index:04d}", baseline)
+                batch_out = group_out / f"batch_{index:04d}"
+                if a.resume and (batch_out / "batch_summary.json").is_file():
+                    result = read_completed_batch(batch_out, batch)
+                    resumed_batches += 1
+                    print(f"RESUME: verified {arm}/L{length}/{batch_out.name}; skipped mapping", flush=True)
+                else:
+                    if a.resume and batch_out.exists():
+                        archive_root = out / "_incomplete"
+                        archive_root.mkdir(exist_ok=True)
+                        archive = Path(tempfile.mkdtemp(prefix=f"{arm}_L{length}_{batch_out.name}_", dir=archive_root))
+                        batch_out.rename(archive / batch_out.name)
+                        print(f"RESUME: archived incomplete batch in {archive}", flush=True)
+                    result = run_batch(cfg, ref_path, reference, batch, length, repeat, batch_out, baseline)
+                batch_wall_seconds += result["wall_seconds"]
                 group_stats.append(result)
             totals = {}
             for k in KS:
@@ -232,12 +348,19 @@ def main():
                     "disagreements": sum(b["disagreements"].get(k, 0) for b in group_stats) if baseline else None}
             group_result = {"arm": arm, "length": length, "n_sequences": len(group),
                             "n_batches": len(group_stats), "stages": totals}
-            dump(group_out / "group_summary.json", group_result)
+            group_summary = group_out / "group_summary.json"
+            if a.resume and group_summary.exists():
+                if json.loads(group_summary.read_text()) != json.loads(json.dumps(group_result)):
+                    raise ValueError(f"Completed group summary mismatch: {group_summary}")
+            else:
+                dump(group_summary, group_result)
             groups.append(group_result)
     if not groups:
         raise ValueError("No requested groups")
     result = {**metadata, "status": "PASS", "pilot_compared": bool(baseline),
-              "groups": groups, "wall_seconds": round(time.monotonic()-run_start,3)}
+              "groups": groups, "wall_seconds": round(time.monotonic()-run_start,3),
+              "resumed_batches": resumed_batches,
+              "total_batch_wall_seconds": round(batch_wall_seconds, 3)}
     dump(out / "run_summary.json", result)
     print(f"PASS: {out / 'run_summary.json'}", flush=True)
 
