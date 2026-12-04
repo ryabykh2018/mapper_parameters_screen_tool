@@ -74,3 +74,18 @@ A PASS requires identical all-hits and best-hit classifications, minimum mismatc
 Use the same command, settings, input and output directory with `--resume`. Do not run two processes against the same output directory. The runner checks the original manifest, completed batch summaries, classification coverage and counts, saved stage sequences, and successful mapper execution records/output sizes. Previously validated raw alignments are not parsed again. Completed groups and batches are retained. An incomplete batch is moved into `_incomplete/` and rerun from k=0; no previous results are deleted. A damaged or inconsistent completed batch blocks resume. The final summary includes the number of reused batches and summed batch wall time; wall_seconds measures the current invocation only.
 
 A singleton query is sent to RazerS as FASTA rather than FASTQ, after an observed SeqAn FASTQ parsing failure on an apparently valid one-record input (GRID-seq RNA L18 batch 8, k=3). This is a targeted workaround, not proof of the underlying parser defect. All stage FASTQs are retained for provenance; the mapper command and query_format record the actual format. Mapping settings and the independent mismatch/coordinate checks are unchanged. FASTA contains exactly the same ID and sequence; no artificial second read is added.
+
+
+## Restore original reads and contacts (full-input runs)
+
+After a PASS full mapping, run restore_contacts.py with --datasets, --dataset, --input (prepared full input), --mapping (completed adaptive directory), and --out (new directory). No new mapping is performed. It checks all completed batch classifications and saved stage inputs/execution metadata, reconciles group totals, and verifies every link against the original paired FASTQs (IDs, sequences, order and pair digest). Raw alignments are not independently re-normalized. Only full-input runs are supported.
+
+Outputs:
+- sequences.tsv.gz: one row per distinct sequence, multiplicity, eight statuses, final minimum mismatch count and best-unique oriented locus (0-based half-open coordinates, only present if unique at k=3; applicable at thresholds marked Unique).
+- contacts.tsv.gz: one row per original pair, original read IDs, sequence IDs, lengths, final minimum mismatch counts and eight statuses per arm; coordinates accessible via sequence IDs.
+- arm_stats.tsv: all three statuses by arm, length (including ALL), threshold and definition, separately for distinct sequences and original reads.
+- contact_status_stats.tsv: all nine joint status combinations for each of 16 RNA/DNA threshold pairs and four definition pairs.
+- contact_unique_matrix.tsv: both-arms-unique counts and percentages, denominator all original contacts.
+- summary.json: PASS only on completion; weighted read totals and all four 4x4 both-unique count matrices (rows RNA k, columns DNA k).
+
+An interrupted/failed output has no PASS summary and should not be used; rerun into a new directory. The classifications are ungapped Hamming-model results, not verified biological origins. The 100-hit cap and pilot validation limitations still apply.

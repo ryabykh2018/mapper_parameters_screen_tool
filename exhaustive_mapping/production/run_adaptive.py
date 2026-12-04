@@ -85,7 +85,7 @@ def prepare_mapper_query(out, k, eligible, length):
     return fa
 
 
-def read_completed_batch(out, reads):
+def read_completed_batch(out, reads, return_signatures=False):
     """Reuse a PASS only after checking saved inputs, signatures and execution metadata.
 
     Historical batches have no content checksums for raw alignments; they are not
@@ -159,7 +159,7 @@ def read_completed_batch(out, reads):
         previous = current
     result["stages"] = {int(k): s for k, s in stages.items()}
     result["disagreements"] = {int(k): n for k, n in result["disagreements"].items()}
-    return result
+    return (result, saved) if return_signatures else result
 
 
 def run_batch(cfg, ref_path, reference, reads, length, repeat_length, out, baseline=None):
