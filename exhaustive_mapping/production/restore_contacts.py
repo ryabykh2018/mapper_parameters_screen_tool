@@ -18,7 +18,8 @@ ARMS = ("rna", "dna")
 KINDS = ("all_hits", "best_hit")
 STATES = ("Unmapped", "Unique", "Multi")
 LINK_FIELDS = ("pair_id", "rna_read_id", "dna_read_id", "rna_seq_id", "dna_seq_id")
-STATUS_FIELDS = tuple(f"{kind}_k{k}" for kind in KINDS for k in KS)
+STATUS_KEYS = tuple(product(KINDS, KS))
+STATUS_FIELDS = tuple(f"{kind}_k{k}" for kind, k in STATUS_KEYS)
 
 
 def load_json(path):
@@ -150,7 +151,8 @@ def write_sequence_stats(catalog, multiplicity, out, n_pairs):
                 for unit, weight in (("distinct_sequence", 1), ("original_read", m)):
                     denominators[arm, group, unit] += weight
                     for index, state in enumerate(states):
-                        stats[arm, group, unit, KINDS[index//4], KS[index%4], state] += weight
+                        kind, k = STATUS_KEYS[index]
+                        stats[arm, group, unit, kind, k, state] += weight
     if any(denominators[arm, "ALL", "original_read"] != n_pairs for arm in ARMS):
         raise ValueError("Weighted read totals do not equal original pair count")
     overall = []
@@ -168,7 +170,8 @@ def write_sequence_stats(catalog, multiplicity, out, n_pairs):
 
 
 def pair_counts(patterns, rkind, dkind, kr, kd):
-    i, j = KINDS.index(rkind)*4 + kr, KINDS.index(dkind)*4 + kd
+    i = STATUS_KEYS.index((rkind, kr))
+    j = STATUS_KEYS.index((dkind, kd))
     counts = Counter()
     for (r, d), n in patterns.items():
         counts[r[i], d[j]] += n

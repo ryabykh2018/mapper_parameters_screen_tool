@@ -5,7 +5,7 @@ import csv
 import hashlib
 import json
 import random
-from collections import Counter, defaultdict
+from collections import defaultdict
 from itertools import zip_longest
 from pathlib import Path
 

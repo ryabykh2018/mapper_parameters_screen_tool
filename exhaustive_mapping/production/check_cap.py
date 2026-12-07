@@ -15,6 +15,14 @@ from compare_alignments import normalize_razers
 from validation_runner import command_for
 
 
+def summarize(values):
+    if not values:
+        return "Unmapped", None
+    if len(values) == 1:
+        return "Unique", next(iter(values))
+    return "Multi", None
+
+
 def classify(hits, read_ids, k):
     groups = {rid: set() for rid in read_ids}
     for rid, chrom, start, end, strand, mm in hits:
@@ -24,8 +32,6 @@ def classify(hits, read_ids, k):
     for rid, loci in groups.items():
         minimum = min((h[-1] for h in loci), default=None)
         best = {h for h in loci if h[-1] == minimum}
-        def summarize(values):
-            return ("Unmapped", None) if not values else ("Unique", next(iter(values))) if len(values) == 1 else ("Multi", None)
         result[rid] = (summarize(loci), summarize(best), minimum)
     return result
 

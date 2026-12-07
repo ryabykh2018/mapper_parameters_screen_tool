@@ -5,9 +5,7 @@ import csv
 import json
 import tempfile
 import subprocess
-import sys
 import time
-from collections import Counter
 from pathlib import Path
 
 import yaml
@@ -20,6 +18,13 @@ from compare_alignments import normalize_razers
 KS = (0, 1, 2, 3)
 UNMAPPED = (("Unmapped", None), ("Unmapped", None), None)
 RANK = {"Unmapped": 0, "Unique": 1, "Multi": 2}
+
+
+def select_active_reads(reads, previous, k):
+    """Continue only non-multi reads; each N consumes one mismatch."""
+    active = {rid: reads[rid] for rid, s in previous.items() if s[0][0] != "Multi"}
+    eligible = {rid: seq for rid, seq in active.items() if seq.count("N") <= k}
+    return active, eligible
 
 
 def advance(previous, current):
@@ -134,8 +139,7 @@ def read_completed_batch(out, reads, return_signatures=False):
         current = saved[k]
         if set(current) != set(reads) or counts(current) != stat["classification_counts"]:
             raise ValueError(f"Classification coverage/count mismatch: {out}, k={k}")
-        active = {rid: reads[rid] for rid, s in previous.items() if s[0][0] != "Multi"}
-        eligible = {rid: seq for rid, seq in active.items() if seq.count("N") <= k}
+        active, eligible = select_active_reads(reads, previous, k)
         if stat["active_sequences"] != len(active) or stat["mapped_input_sequences"] != len(eligible):
             raise ValueError(f"Stage input count mismatch: {out}, k={k}")
         if advance(previous, {rid: current[rid] for rid in active}) != current:
@@ -174,9 +178,7 @@ def run_batch(cfg, ref_path, reference, reads, length, repeat_length, out, basel
         w.writerow(FIELDS)
         dw.writerow(("k", "seq_id", "adaptive", "independent"))
         for k in KS:
-            active = {rid: reads[rid] for rid, s in previous.items() if s[0][0] != "Multi"}
-            # Each N consumes one mismatch, including N-N.
-            eligible = {rid: seq for rid, seq in active.items() if seq.count("N") <= k}
+            active, eligible = select_active_reads(reads, previous, k)
             current = dict.fromkeys(active, UNMAPPED)
             stat = {"active_sequences": len(active), "mapped_input_sequences": len(eligible)}
             if eligible:
