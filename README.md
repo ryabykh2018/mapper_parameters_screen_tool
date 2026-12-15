@@ -16,3 +16,23 @@ Scripts for parameter screening of RNA–chromatin contact aligners and validati
 - [Earlier splice-aware experiment proposal](docs/research/04_splice_aware_plan.md) (historical proposal; current plan in ROADMAP.md)
 
 The Hamming-model GRID-seq Sus scrofa exhaustive mapping and contact restoration are complete. A filtered-RC pilot benchmark was completed on the server; its code, notebook and reproducibility checks are being integrated in sprint 1. The full main-mapper benchmark and Levenshtein/splice-aware investigations are planned, not completed. Legacy grid-search scripts are preserved pending a dependency and reproducibility audit.
+
+## Python environment and Jupyter kernel
+
+Use a dedicated Conda environment for the unified notebook and Python scripts. Python 3.10 supports `int.bit_count()` and avoids relying on the historical Python 3.7 kernel or an unrelated `python3` on PATH. The version constraints in [environment.yml](environment.yml) define a consistent starting environment, not a byte-for-byte lock of the historical environment.
+
+From the repository root:
+
+```bash
+conda env create -f environment.yml
+conda activate nf-rnachrom-mapping
+python -m ipykernel install --user --name nf-rnachrom-mapping \\
+    --display-name "Python (nf-rnachrom-mapping)"
+python -c 'import sys, yaml, numpy, pandas, matplotlib, ipykernel; print(sys.executable); print(sys.version); print(yaml.__version__, numpy.__version__, pandas.__version__, matplotlib.__version__, ipykernel.__version__)'
+python -m unittest discover -s exhaustive_mapping/tests -v
+python -m unittest discover -s exhaustive_mapping/production/tests -v
+```
+
+In the existing JupyterLab server, open `nf_rnachrom_mapping_study.ipynb` from the repository root and select **Python (nf-rnachrom-mapping)**. Restart the kernel and run all cells. The notebook uses `sys.executable` for its Python subprocesses. A separate JupyterLab installation is not needed. To update the environment after a change to the YAML, run `conda env update -n nf-rnachrom-mapping -f environment.yml --prune`. To record the exact solved packages, save `conda list --explicit -n nf-rnachrom-mapping` alongside the run outputs, outside Git.
+
+External aligners (RazerS 3, mrsFAST-Ultra, STAR, HISAT2, BWA and Bowtie2), reference genomes and historical results are not installed by this environment. Keep their existing validated binaries and paths. See the exhaustive mapping READMEs and dataset configurations. GNU `/usr/bin/time` is needed for mapping runs. The new Python environment still requires server-side installation and regression verification.
