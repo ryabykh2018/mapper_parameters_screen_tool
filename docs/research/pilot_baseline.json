@@ -1,0 +1,65 @@
+{
+  "description": "Historical Hamming/filtered-RC pilot baseline; hashes of available project attachments, not newly computed from server files. Historical primary metric F0.25; new benchmark primary metric F1.",
+  "source_revision_exhaustive_mapping": "38551c052e87849a07d812e2d74c5e3342c59fe0",
+  "result_root": "/mnt/scratch/rnachrom/ryabykh2018/mapping_study/results/ATA/GRID-seq_Sus_scrofa/exhaustive_mapping",
+  "legacy_work": "/mnt/scratch/rnachrom/ryabykh2018/grid_pig/bwa_full_params_a_2",
+  "benchmark_summary": {
+    "status": "PASS",
+    "pilot": false,
+    "expected_configurations": 1262,
+    "analyzed": 1262,
+    "errors": 0,
+    "ref_pairs_k1": 327447,
+    "coordinate_policy": "RC 1-based inclusive to oracle 0-based half-open; strip chr",
+    "ranking": "F0.25 on Hamming-compatible predictions; recall denominator all oracle unique reads",
+    "fixed_filter": "existing RC NM + softclip <= 1, not re-filtered for different oracle k",
+    "zero_prediction_precision": 0
+  },
+  "sources": {
+    "quick_rc_benchmark.py": "12b195e3f263d92b1e5a4f5fc7cc21016439d99b7f7d8f67f5cb2d4b66c21b7c",
+    "GRIDseq_mapper_benchmark_v2.ipynb": "69a7fb28ffe6c6ac1eda8882aca1a9c6f1dc8a34755ca8213a1eecc4e7baca1c"
+  },
+  "result_files": {
+    "benchmark_full/summary.json": {
+      "attachment": "summary (1).json",
+      "sha256": "a56f86b7f7ec721153b5b29e7fe4f0a734fdf5ffaf060a14908c861285a80b2d",
+      "bytes": 449
+    },
+    "benchmark_full/ranking_k1.tsv": {
+      "attachment": "ranking_k1.tsv",
+      "sha256": "93106026a59bde01b0a99a9db228f3eeda003049490a957f9575b4cdc2dfe391",
+      "bytes": 295322
+    },
+    "benchmark_full/top_pairs_k1.tsv": {
+      "attachment": "top_pairs_k1.tsv",
+      "sha256": "1e46d5a078f0e4cbbf45107353985f04374eb746b760700d21f62a9f888c0342",
+      "bytes": 3732
+    },
+    "benchmark_full/top_per_mapper.tsv": {
+      "attachment": "top_per_mapper(1).tsv",
+      "sha256": "fd1b05fb05bb7755d73d8b34d2154e0073f0c2234aba4817c6464640ba1b7986",
+      "bytes": 2157
+    },
+    "full/adaptive_t24/run_summary.json": {
+      "attachment": "run_summary.json",
+      "sha256": "fe2e959352c2e3bc4046e122f0ccd502fd35c4b3092361cebe1e00de5b026932",
+      "bytes": 35711
+    },
+    "full/postprocessing/summary.json": {
+      "attachment": "summary.json",
+      "sha256": "4fdb9a5c32e3834f7842ffa98abb49223afb55fdd3b762d642bf8ffa85515330",
+      "bytes": 15365
+    },
+    "full/postprocessing/arm_stats.tsv": {
+      "attachment": "arm_stats.tsv",
+      "sha256": "438bab31a512b180929c17114f7d306b57053e0cbeab550910a5ac363cd91b12",
+      "bytes": 56330
+    },
+    "full/postprocessing/contact_unique_matrix.tsv": {
+      "attachment": "contact_unique_matrix.tsv",
+      "sha256": "8ea2691cf7b7eaaeb23792eff2e9ff6ff49f403b0563c3b6480bab6e46e3756d",
+      "bytes": 3508
+    }
+  },
+  "notebook_full_pair_outputs": "Not available as attachments; collect from benchmark_all_pairs_k1 on the server before declaring regression complete."
+}
