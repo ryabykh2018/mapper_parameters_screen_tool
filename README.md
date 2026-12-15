@@ -6,6 +6,7 @@ Scripts for parameter screening of RNA–chromatin contact aligners and validati
 - [Roadmap and current state](ROADMAP.md)
 - [Current scientific methodology](METHODS.md)
 - [Completed validation and pilot results](VALIDATION.md)
+- [Unified research notebook](nf_rnachrom_mapping_study.ipynb) (sprint 1 reproduction; server verification pending)
 - [Exhaustive mapping: reproducible synthetic validation](exhaustive_mapping/README.md)
 - [Production mapping and contact restoration](exhaustive_mapping/production/README.md)
 - [Scientific report: validation](docs/research/01_all_mapper_validation.md)
