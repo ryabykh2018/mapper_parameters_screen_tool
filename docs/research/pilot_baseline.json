@@ -1,5 +1,5 @@
 {
-  "description": "Historical Hamming/filtered-RC pilot baseline; hashes of available project attachments, not newly computed from server files. Historical primary metric F0.25; new benchmark primary metric F1.",
+  "description": "Historical Hamming/filtered-RC pilot baseline; initial hashes from available project attachments; full-pair TSV hashes and line counts reported directly by the user from the server. Historical primary metric F0.25; new benchmark primary metric F1.",
   "source_revision_exhaustive_mapping": "38551c052e87849a07d812e2d74c5e3342c59fe0",
   "result_root": "/mnt/scratch/rnachrom/ryabykh2018/mapping_study/results/ATA/GRID-seq_Sus_scrofa/exhaustive_mapping",
   "legacy_work": "/mnt/scratch/rnachrom/ryabykh2018/grid_pig/bwa_full_params_a_2",
@@ -59,7 +59,43 @@
       "attachment": "contact_unique_matrix.tsv",
       "sha256": "8ea2691cf7b7eaaeb23792eff2e9ff6ff49f403b0563c3b6480bab6e46e3756d",
       "bytes": 3508
+    },
+    "benchmark_all_pairs_k1/all_pairs_k1.tsv": {
+      "sha256": "3d98533ca5a0c3c9206f0eb401ce3eb031a848a6eece8fd6eb03601934f40dbf",
+      "lines": 385618,
+      "data_rows": 385617,
+      "source": "user-reported server sha256sum and wc -l"
+    },
+    "benchmark_all_pairs_k1/best_contacts_by_metric.tsv": {
+      "sha256": "61f7d5b8ecd53b58214ca21221ff60bf259df18161969004fc9d6fc85b63262a",
+      "lines": 81,
+      "data_rows": 80,
+      "source": "user-reported server sha256sum and wc -l"
+    },
+    "benchmark_all_pairs_k1/global_best_individual_vs_joint.tsv": {
+      "sha256": "a70fbe8774c73955ff31ded315aedd6bce47b25ad727e5174d255f5dc1b9c73c",
+      "lines": 11,
+      "data_rows": 10,
+      "source": "user-reported server sha256sum and wc -l"
+    },
+    "benchmark_all_pairs_k1/individual_vs_joint.tsv": {
+      "sha256": "c626e175eda99fef1ee8d91e2a16785f3ee119ff2346d7292f5311b3e5b1931a",
+      "lines": 81,
+      "data_rows": 80,
+      "source": "user-reported server sha256sum and wc -l"
+    },
+    "benchmark_all_pairs_k1/previous_pairs_k1.tsv": {
+      "sha256": "aeaed6535d68ff9ee5e03d7c279a581c2fa7bbdf491b0e735ed79df2c06a23a0",
+      "lines": 5,
+      "data_rows": 4,
+      "source": "user-reported server sha256sum and wc -l"
     }
   },
-  "notebook_full_pair_outputs": "Not available as attachments; collect from benchmark_all_pairs_k1 on the server before declaring regression complete."
+  "notebook_full_pair_outputs": {
+    "status": "baseline recorded; regression pending",
+    "rna_configs": 743,
+    "dna_configs": 519,
+    "combinations": 385617,
+    "figures": "present on server; figure hashes and contents not independently inspected"
+  }
 }
