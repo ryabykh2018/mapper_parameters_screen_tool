@@ -1,0 +1,12 @@
+# Research notebook and Python CLI dependencies; external aligners are managed separately.
+name: nf-rnachrom-mapping
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10
+  - numpy=1.24
+  - pandas=1.5.3
+  - matplotlib-base=3.7
+  - pyyaml=6.0
+  - ipykernel=6.29

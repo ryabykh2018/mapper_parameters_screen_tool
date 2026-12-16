@@ -32,3 +32,6 @@ logs/
 # Credentials
 .env
 .env.*
+
+# Local agent instructions (not public)
+AGENTS_INTERNAL.md
