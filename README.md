@@ -15,7 +15,7 @@ Scripts for parameter screening of RNA–chromatin contact aligners and validati
 - [GRID-seq Sus scrofa: completed exhaustive mapping experiment](docs/research/03_gridseq_all_mapper_results.md)
 - [Earlier splice-aware experiment proposal](docs/research/04_splice_aware_plan.md) (historical proposal; current plan in ROADMAP.md)
 
-The Hamming-model GRID-seq Sus scrofa exhaustive mapping and contact restoration are complete. A filtered-RC pilot benchmark was completed on the server; its code and executed notebook are recorded in sprint 1; cached historical results were checked and derived summary tables reproduced. A remaining restored-contact file comparison is tracked in ROADMAP.md. The full main-mapper benchmark and Levenshtein/splice-aware investigations are planned, not completed. Legacy grid-search scripts are preserved pending a dependency and reproducibility audit.
+The Hamming-model GRID-seq Sus scrofa exhaustive mapping and contact restoration are complete. A filtered-RC pilot benchmark was completed on the server; its code and executed notebook are recorded in sprint 1; cached historical results were checked and derived summary tables reproduced. The restored-contact tables and decompressed sequence/contact files passed regression on 16 December 2026 (see VALIDATION.md). The full main-mapper benchmark and Levenshtein/splice-aware investigations are planned, not completed. Legacy grid-search scripts are preserved pending a dependency and reproducibility audit.
 
 ## Python environment and Jupyter kernel
 
