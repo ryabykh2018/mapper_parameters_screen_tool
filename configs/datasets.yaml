@@ -15,7 +15,8 @@ ATA:
       mode: sra_spot_suffix
       rna_run: SRR18961957
       dna_run: SRR18961956
-    indices: {}  # Populate for mapper screening later.
+    indices:
+      bwa_mem: /mnt/scratch/rnachrom/ryabykh2018/for_calculator/data_for_organisms/sus_scrofa/susScr11__canonical_chrs/genome_indexes/bwa_mem/sus_scrofa_susScr11__canonical_chrs
 
 OTA: {}
 RNAseq: {}
