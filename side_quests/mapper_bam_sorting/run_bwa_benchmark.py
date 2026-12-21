@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Сравнение четырех схем BWA-MEM -> BAM, отсортированный по имени рида."""
+import argparse
+import hashlib
+import json
+import os
+import shlex
+import shutil
+import subprocess
+import time
+from pathlib import Path
+
+
+def sample_fastq(source, target, n):
+    names = set()
+    digest = hashlib.sha256()
+    with source.open("rb") as src, target.open("xb") as dst:
+        for _ in range(n):
+            lines = [src.readline() for _ in range(4)]
+            if not lines[0].startswith(b"@") or not lines[2].startswith(b"+") or not lines[1].strip() or len(lines[1].strip()) != len(lines[3].strip()):
+                raise ValueError("Неполная или некорректная запись FASTQ")
+            name = lines[0][1:].split()[0]
+            if name in names:
+                raise ValueError("Повторяющееся имя рида")
+            names.add(name)
+            block = b"".join(lines)
+            dst.write(block)
+            digest.update(block)
+    return names, digest.hexdigest()
+
+
+def timed(label, command):
+    return shlex.join(["/usr/bin/time", "-v", "-o", label + ".time.txt", *command]) + " 2>" + label + ".stderr.log"
+
+
+def measure(command, directory, env):
+    (directory / "command.sh").write_text(command + "\n")
+    # Отдельная группа процессов позволяет измерить их совместный RSS.
+    peak_rss = peak_disk = 0
+    with (directory / "stdout.log").open("wb") as stdout, (directory / "stderr.log").open("wb") as stderr:
+        with subprocess.Popen(
+            ["/usr/bin/time", "-v", "-o", "total.time.txt", "bash", "-e", "-o", "pipefail", "-c", command],
+            cwd=directory, env=env, stdout=stdout, stderr=stderr, start_new_session=True
+        ) as proc:
+            try:
+                while True:
+                    rows = subprocess.check_output(["ps", "-eo", "pgid=,rss="], text=True)
+                    rss = sum(int(rss) for pgid, rss in (row.split() for row in rows.splitlines()) if int(pgid) == proc.pid)
+                    peak_rss = max(peak_rss, rss)
+                    sizes = 0
+                    for path in directory.iterdir():
+                        if path.is_file():
+                            try:
+                                sizes += path.stat().st_size
+                            except FileNotFoundError:
+                                pass
+                    peak_disk = max(peak_disk, sizes)
+                    if proc.poll() is not None:
+                        break
+                    time.sleep(0.5)
+            except BaseException:
+                import signal
+                try:
+                    os.killpg(proc.pid, signal.SIGTERM)
+                except ProcessLookupError:
+                    pass
+                raise
+    result = {"returncode": proc.returncode, "sampled_peak_sum_rss_kib": peak_rss,
+              "sampled_peak_directory_bytes": peak_disk}
+    (directory / "resources.json").write_text(json.dumps(result, indent=2) + "\n")
+    if proc.returncode:
+        raise RuntimeError(f"Сбой схемы: {directory}; см. *.time.txt и *.log")
+    return result
+
+
+def validate_bam(directory, samtools, names, env):
+    bam = directory / "sorted.bam"
+    subprocess.run([samtools, "quickcheck", "-v", str(bam)], check=True, env=env)
+    header = subprocess.check_output([samtools, "view", "-H", str(bam)], env=env)
+    if not any(b"SO:queryname" in line.split(b"\t") for line in header.splitlines() if line.startswith(b"@HD\t")):
+        raise ValueError("В заголовке BAM отсутствует SO:queryname")
+    # Проверяем группировку по имени и покрытие исходных ID, включая unmapped.
+    seen = set()
+    previous = None
+    count = 0
+    with (directory / "records.sam").open("wb") as records:
+        with subprocess.Popen([samtools, "view", str(bam)], stdout=subprocess.PIPE, env=env) as proc:
+            for line in proc.stdout:
+                name = line.split(b"\t", 1)[0]
+                if name != previous:
+                    if name in seen:
+                        raise ValueError("Записи одного рида расположены в разных группах")
+                    seen.add(name)
+                    previous = name
+                records.write(line)
+                count += 1
+            if proc.wait():
+                raise RuntimeError("samtools view завершился с ошибкой")
+    if seen != names:
+        raise ValueError("Набор имен ридов BAM отличается от FASTQ")
+    # Сравниваем все SAM-записи с учетом кратности, независимо от порядка.
+    # Заголовки BAM не входят в хеш; сортировка сравнения не входит в замер.
+    with (directory / "records.sorted.sam").open("wb") as output:
+        subprocess.run(["sort", "-T", str(directory), str(directory / "records.sam")],
+                       stdout=output, check=True, env=env)
+    digest = hashlib.sha256()
+    with (directory / "records.sorted.sam").open("rb") as file:
+        for chunk in iter(lambda: file.read(1024 * 1024), b""):
+            digest.update(chunk)
+    for name in ("records.sam", "records.sorted.sam"):
+        (directory / name).unlink()
+    return {"records": count, "read_ids": len(seen), "records_sha256": digest.hexdigest(),
+            "bam_bytes": bam.stat().st_size}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--bwa", type=Path, required=True)
+    parser.add_argument("--index", type=Path, required=True)
+    parser.add_argument("--fastq", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--reads", type=int, default=100000)
+    parser.add_argument("--threads", type=int, default=4)
+    args = parser.parse_args()
+    if args.reads < 1 or args.threads < 1:
+        parser.error("Число ридов и потоков должно быть положительным")
+    bwa = str(args.bwa.resolve())
+    index = str(args.index.resolve())
+    samtools = shutil.which("samtools")
+    if not samtools or not os.access(bwa, os.X_OK):
+        parser.error("Не найден исполняемый BWA или samtools")
+    index_files = [Path(index + ext) for ext in (".amb", ".ann", ".bwt", ".pac", ".sa")]
+    if not all(path.is_file() for path in index_files):
+        parser.error("Отсутствуют файлы индекса BWA")
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    env = dict(os.environ, LC_ALL="C")
+    reads = out / "reads.fastq"
+    names, digest = sample_fastq(args.fastq, reads, args.reads)
+    bwa_command = [bwa, "mem", "-t", str(args.threads), "-Y", "-a", "-k", "17", "-T", "1", index, str(reads)]
+    bwa_version = subprocess.run([bwa], capture_output=True, text=True, env=env)
+    manifest = {"fastq": str(args.fastq.resolve()), "sample_policy": "first N records",
+                "n_reads": args.reads, "sample_sha256": digest, "bwa_command": bwa_command,
+                "bwa_version_output": bwa_version.stdout + bwa_version.stderr,
+                "samtools_version": subprocess.check_output([samtools, "--version"], text=True, env=env),
+                "index_files": {str(p): {"bytes": p.stat().st_size, "mtime_ns": p.stat().st_mtime_ns} for p in index_files},
+                "disk_free_bytes": shutil.disk_usage(out).free}
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    bwa_run = timed("bwa", bwa_command)
+    view = timed("view", [samtools, "view", "-hb", "-"])
+    def sort(source):
+        return timed("sort", [samtools, "sort", "-n", "-@", "0", "-m", "768M", "-T", "sort_tmp", "-o", "sorted.bam", source])
+    schemes = {
+        "0_legacy": bwa_run + " | " + view + " | " + sort("-"),
+        "1_direct": bwa_run + " | " + sort("-"),
+        "2_sam": bwa_run + " > intermediate.sam\n" + sort("intermediate.sam"),
+        "3_bam": bwa_run + " | " + view + " > intermediate.bam\n" + sort("intermediate.bam"),
+    }
+    results = []
+    for name, command in schemes.items():
+        directory = out / name
+        directory.mkdir()
+        print(name, flush=True)
+        resources = measure(command, directory, env)
+        validation = validate_bam(directory, samtools, names, env)
+        result = {"scheme": name, **resources, **validation}
+        (directory / "result.json").write_text(json.dumps(result, indent=2) + "\n")
+        results.append(result)
+        print(json.dumps(result), flush=True)
+    equal = len({row["records_sha256"] for row in results}) == 1
+    summary = {"status": "PASS" if equal else "FAIL", "record_multisets_equal": equal, "runs": results}
+    (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    if not equal:
+        raise RuntimeError("Содержимое BAM различается")
+
+
+if __name__ == "__main__":
+    main()
