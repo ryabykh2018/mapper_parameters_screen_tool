@@ -13,7 +13,7 @@ import time
 from pathlib import Path
 
 
-def sample_fastq(source, target, n):
+def sample_fastq(source, target, n, require_full_input=False):
     names = set()
     digest = hashlib.sha256()
     with source.open("rb") as src, target.open("xb") as dst:
@@ -28,6 +28,8 @@ def sample_fastq(source, target, n):
             block = b"".join(lines)
             dst.write(block)
             digest.update(block)
+        if require_full_input and src.read(1):
+            raise ValueError("FASTQ содержит больше записей, чем ожидается для полного набора")
     return names, digest.hexdigest()
 
 
@@ -199,6 +201,8 @@ def main():
     parser.add_argument("--fastq", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--reads", type=int, default=100000)
+    parser.add_argument("--require-full-input", action="store_true")
+    parser.add_argument("--bwa-config", choices=("default", "k17", "k11"), default="k17")
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--sort-threads", type=int, default=0)
     parser.add_argument("--sort-memory", default="768M")
@@ -220,10 +224,16 @@ def main():
     env = dict(os.environ, LC_ALL="C")
     (out / "host_resources.json").write_text(json.dumps(resource_snapshot(out), indent=2) + "\n")
     reads = out / "reads.fastq"
-    names, digest = sample_fastq(args.fastq, reads, args.reads)
-    bwa_command = [bwa, "mem", "-t", str(args.threads), "-Y", "-a", "-k", "17", "-T", "1", index, str(reads)]
+    names, digest = sample_fastq(args.fastq, reads, args.reads, args.require_full_input)
+    bwa_params = {
+        "default": [],
+        "k17": ["-Y", "-a", "-k", "17", "-T", "1"],
+        "k11": ["-Y", "-a", "-k", "11", "-T", "1"],
+    }
+    bwa_command = [bwa, "mem", "-t", str(args.threads), *bwa_params[args.bwa_config], index, str(reads)]
     bwa_version = subprocess.run([bwa], capture_output=True, text=True, env=env)
-    manifest = {"fastq": str(args.fastq.resolve()), "sample_policy": "first N records",
+    manifest = {"fastq": str(args.fastq.resolve()), "sample_policy": "full FASTQ" if args.require_full_input else "first N records",
+                "bwa_config": args.bwa_config,
                 "n_reads": args.reads, "sample_sha256": digest, "bwa_command": bwa_command,
                 "bwa_version_output": bwa_version.stdout + bwa_version.stderr,
                 "samtools_version": subprocess.check_output([samtools, "--version"], text=True, env=env),
