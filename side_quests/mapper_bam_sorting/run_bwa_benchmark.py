@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Сравнение четырех схем BWA-MEM -> BAM, отсортированный по имени рида."""
+"""Сравнение схем BWA-MEM и параметров samtools sort для BAM по имени рида."""
 import argparse
 import csv
 import hashlib
@@ -206,7 +206,12 @@ def main():
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--sort-threads", type=int, default=0)
     parser.add_argument("--sort-memory", default="768M")
+    parser.add_argument("--sort-compression", choices=("default", *map(str, range(10))), default="default")
+    parser.add_argument("--scheme", choices=("all", "1_direct"), default="all")
+    parser.add_argument("--reference", type=Path, help="Каталог проверенного четырехсхемного сравнения для 1_direct")
     args = parser.parse_args()
+    if (args.scheme == "1_direct") != (args.reference is not None):
+        parser.error("Для одной схемы 1_direct необходимо указать --reference; для all не нужно")
     if args.reads < 1 or args.threads < 1 or args.sort_threads < 0:
         parser.error("Число ридов и потоков должно быть допустимым")
     bwa = str(args.bwa.resolve())
@@ -238,21 +243,45 @@ def main():
                 "bwa_version_output": bwa_version.stdout + bwa_version.stderr,
                 "samtools_version": subprocess.check_output([samtools, "--version"], text=True, env=env),
                 "sort_threads": args.sort_threads, "sort_memory": args.sort_memory,
+                "sort_compression": args.sort_compression, "scheme": args.scheme,
                 "index_files": {str(p): {"bytes": p.stat().st_size, "mtime_ns": p.stat().st_mtime_ns,
                                          "sha256": sha256_file(p)} for p in index_files},
                 "disk_free_bytes": shutil.disk_usage(out).free}
+    reference_run = None
+    if args.reference is not None:
+        reference = args.reference.resolve()
+        reference_manifest = json.loads((reference / "manifest.json").read_text())
+        reference_summary = json.loads((reference / "summary.json").read_text())
+        if reference_summary["status"] != "PASS" or not reference_summary["record_multisets_equal"]:
+            raise ValueError("Контрольное сравнение не прошло проверку")
+        reference_run = next(row for row in reference_summary["runs"] if row["scheme"] == "1_direct")
+        # Меняем только sort: проверяем неизменность входа, картирования и версий.
+        for key in ("sample_sha256", "n_reads", "bwa_config", "bwa_version_output", "samtools_version"):
+            if manifest[key] != reference_manifest[key]:
+                raise ValueError(f"Контроль отличается: {key}")
+        if manifest["bwa_command"][:-1] != reference_manifest["bwa_command"][:-1]:
+            raise ValueError("Команда картирования отличается от контроля")
+        index_hashes = {path: item["sha256"] for path, item in manifest["index_files"].items()}
+        reference_index_hashes = {path: item["sha256"] for path, item in reference_manifest["index_files"].items()}
+        if index_hashes != reference_index_hashes:
+            raise ValueError("Индекс отличается от контроля")
+        manifest["reference"] = str(reference)
+        manifest["reference_records_sha256"] = reference_run["records_sha256"]
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     bwa_run = timed("bwa", bwa_command)
     view = timed("view", [samtools, "view", "-hb", "-"])
     def sort(source):
+        compression = [] if args.sort_compression == "default" else ["-l", args.sort_compression]
         return timed("sort", [samtools, "sort", "-n", "-@", str(args.sort_threads), "-m", args.sort_memory,
-                              "-T", "./sort_tmp", "-o", "sorted.bam", source])
+                              *compression, "-T", "./sort_tmp", "-o", "sorted.bam", source])
     schemes = {
         "0_legacy": bwa_run + " | " + view + " | " + sort("-"),
         "1_direct": bwa_run + " | " + sort("-"),
         "2_sam": bwa_run + " > intermediate.sam\n" + sort("intermediate.sam"),
         "3_bam": bwa_run + " | " + view + " > intermediate.bam\n" + sort("intermediate.bam"),
     }
+    if args.scheme == "1_direct":
+        schemes = {"1_direct": schemes["1_direct"]}
     results = []
     for name, command in schemes.items():
         directory = out / name
@@ -265,7 +294,12 @@ def main():
         results.append(result)
         print(json.dumps(result), flush=True)
     equal = len({row["records_sha256"] for row in results}) == 1
+    if reference_run is not None:
+        equal = all(results[0][key] == reference_run[key] for key in ("records_sha256", "records", "read_ids"))
     summary = {"status": "PASS" if equal else "FAIL", "record_multisets_equal": equal, "runs": results}
+    if reference_run is not None:
+        summary["reference"] = str(reference)
+        summary["reference_records_sha256"] = reference_run["records_sha256"]
     (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     if not equal:
         raise RuntimeError("Содержимое BAM различается")
