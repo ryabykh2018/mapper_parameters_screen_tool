@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Сравнение четырех схем BWA-MEM -> BAM, отсортированный по имени рида."""
 import argparse
+import csv
 import hashlib
 import json
 import os
+import re
 import shlex
 import shutil
 import subprocess
@@ -29,23 +31,95 @@ def sample_fastq(source, target, n):
     return names, digest.hexdigest()
 
 
+def sha256_file(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as file:
+        for chunk in iter(lambda: file.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def resource_snapshot(out):
+    # Сохраняем доступные сведения без дополнительных зависимостей.
+    snapshot = {
+        "cpu_count": os.cpu_count(),
+        "cpu_affinity": sorted(os.sched_getaffinity(0)),
+        "disk_free_bytes": shutil.disk_usage(out).free,
+        "disk_total_bytes": shutil.disk_usage(out).total,
+    }
+    for name in ("meminfo", "self/cgroup", "self/mountinfo", "self/limits"):
+        path = Path("/proc") / name
+        if path.is_file():
+            snapshot[str(path)] = path.read_text()
+    cgroup_root = Path("/sys/fs/cgroup")
+    cgroup_files = {}
+    # cgroup v2: сохраняем ограничения текущей группы и ее предков.
+    for line in snapshot.get("/proc/self/cgroup", "").splitlines():
+        _, controllers, relative = line.split(":", 2)
+        if not controllers:
+            directory = cgroup_root / relative.lstrip("/")
+            for group in (directory, *directory.parents):
+                if not group.is_relative_to(cgroup_root):
+                    break
+                for name in ("memory.max", "memory.high", "cpu.max", "cpuset.cpus.effective"):
+                    path = group / name
+                    if path.is_file():
+                        cgroup_files[str(path)] = path.read_text().strip()
+    snapshot["cgroup_v2_limits"] = cgroup_files
+    return snapshot
+
+
+def name_compare(left, right):
+    # Natural query-name order (-n): числовые участки сравниваем как числа.
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if 48 <= left[i] <= 57 and 48 <= right[j] <= 57:
+            a = re.match(rb"[0-9]+", left[i:]).group()
+            b = re.match(rb"[0-9]+", right[j:]).group()
+            if int(a) != int(b):
+                return -1 if int(a) < int(b) else 1
+            i += len(a)
+            j += len(b)
+        else:
+            if left[i] != right[j]:
+                return -1 if left[i] < right[j] else 1
+            i += 1
+            j += 1
+    return (i < len(left)) - (j < len(right))
+
+
 def timed(label, command):
     return shlex.join(["/usr/bin/time", "-v", "-o", label + ".time.txt", *command]) + " 2>" + label + ".stderr.log"
 
 
-def measure(command, directory, env):
+def measure(command, directory, env, bwa, samtools):
     (directory / "command.sh").write_text(command + "\n")
     # Отдельная группа процессов позволяет измерить их совместный RSS.
     peak_rss = peak_disk = 0
-    with (directory / "stdout.log").open("wb") as stdout, (directory / "stderr.log").open("wb") as stderr:
+    with (directory / "stdout.log").open("wb") as stdout, (directory / "stderr.log").open("wb") as stderr, (directory / "resources.tsv").open("w", newline="") as samples:
+        writer = csv.writer(samples, delimiter="\t")
+        writer.writerow(["elapsed_s", "bwa_rss_kib", "view_rss_kib", "sort_rss_kib", "total_rss_kib", "directory_bytes"])
+        start = time.monotonic()
         with subprocess.Popen(
             ["/usr/bin/time", "-v", "-o", "total.time.txt", "bash", "-e", "-o", "pipefail", "-c", command],
             cwd=directory, env=env, stdout=stdout, stderr=stderr, start_new_session=True
         ) as proc:
             try:
                 while True:
-                    rows = subprocess.check_output(["ps", "-eo", "pgid=,rss="], text=True)
-                    rss = sum(int(rss) for pgid, rss in (row.split() for row in rows.splitlines()) if int(pgid) == proc.pid)
+                    rows = subprocess.check_output(["ps", "-ww", "-eo", "pgid=,rss=,args="], text=True)
+                    stage_rss = {"bwa": 0, "view": 0, "sort": 0}
+                    rss = 0
+                    for row in rows.splitlines():
+                        fields = row.split(None, 2)
+                        if len(fields) < 2 or int(fields[0]) != proc.pid:
+                            continue
+                        memory = int(fields[1])
+                        rss += memory
+                        args = fields[2].split() if len(fields) == 3 else []
+                        if args and args[0] == bwa:
+                            stage_rss["bwa"] += memory
+                        elif len(args) >= 2 and args[0] == samtools and args[1] in ("view", "sort"):
+                            stage_rss[args[1]] += memory
                     peak_rss = max(peak_rss, rss)
                     sizes = 0
                     for path in directory.iterdir():
@@ -55,6 +129,9 @@ def measure(command, directory, env):
                             except FileNotFoundError:
                                 pass
                     peak_disk = max(peak_disk, sizes)
+                    writer.writerow([round(time.monotonic() - start, 3), stage_rss["bwa"], stage_rss["view"],
+                                     stage_rss["sort"], rss, sizes])
+                    samples.flush()
                     if proc.poll() is not None:
                         break
                     time.sleep(0.5)
@@ -66,7 +143,10 @@ def measure(command, directory, env):
                     pass
                 raise
     result = {"returncode": proc.returncode, "sampled_peak_sum_rss_kib": peak_rss,
-              "sampled_peak_directory_bytes": peak_disk}
+              "sampled_peak_directory_bytes": peak_disk,
+              "file_sizes_bytes": {name: (directory / name).stat().st_size
+                                   for name in ("intermediate.sam", "intermediate.bam", "sorted.bam")
+                                   if (directory / name).is_file()}}
     (directory / "resources.json").write_text(json.dumps(result, indent=2) + "\n")
     if proc.returncode:
         raise RuntimeError(f"Сбой схемы: {directory}; см. *.time.txt и *.log")
@@ -90,6 +170,8 @@ def validate_bam(directory, samtools, names, env):
                 if name != previous:
                     if name in seen:
                         raise ValueError("Записи одного рида расположены в разных группах")
+                    if previous is not None and name_compare(previous, name) > 0:
+                        raise ValueError("Нарушен natural-порядок имен ридов")
                     seen.add(name)
                     previous = name
                 records.write(line)
@@ -103,13 +185,10 @@ def validate_bam(directory, samtools, names, env):
     with (directory / "records.sorted.sam").open("wb") as output:
         subprocess.run(["sort", "-T", str(directory), str(directory / "records.sam")],
                        stdout=output, check=True, env=env)
-    digest = hashlib.sha256()
-    with (directory / "records.sorted.sam").open("rb") as file:
-        for chunk in iter(lambda: file.read(1024 * 1024), b""):
-            digest.update(chunk)
+    digest = sha256_file(directory / "records.sorted.sam")
     for name in ("records.sam", "records.sorted.sam"):
         (directory / name).unlink()
-    return {"records": count, "read_ids": len(seen), "records_sha256": digest.hexdigest(),
+    return {"records": count, "read_ids": len(seen), "records_sha256": digest,
             "bam_bytes": bam.stat().st_size}
 
 
@@ -121,12 +200,16 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--reads", type=int, default=100000)
     parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--sort-threads", type=int, default=0)
+    parser.add_argument("--sort-memory", default="768M")
     args = parser.parse_args()
-    if args.reads < 1 or args.threads < 1:
-        parser.error("Число ридов и потоков должно быть положительным")
+    if args.reads < 1 or args.threads < 1 or args.sort_threads < 0:
+        parser.error("Число ридов и потоков должно быть допустимым")
     bwa = str(args.bwa.resolve())
     index = str(args.index.resolve())
     samtools = shutil.which("samtools")
+    if samtools:
+        samtools = str(Path(samtools).absolute())
     if not samtools or not os.access(bwa, os.X_OK):
         parser.error("Не найден исполняемый BWA или samtools")
     index_files = [Path(index + ext) for ext in (".amb", ".ann", ".bwt", ".pac", ".sa")]
@@ -135,6 +218,7 @@ def main():
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     env = dict(os.environ, LC_ALL="C")
+    (out / "host_resources.json").write_text(json.dumps(resource_snapshot(out), indent=2) + "\n")
     reads = out / "reads.fastq"
     names, digest = sample_fastq(args.fastq, reads, args.reads)
     bwa_command = [bwa, "mem", "-t", str(args.threads), "-Y", "-a", "-k", "17", "-T", "1", index, str(reads)]
@@ -143,13 +227,16 @@ def main():
                 "n_reads": args.reads, "sample_sha256": digest, "bwa_command": bwa_command,
                 "bwa_version_output": bwa_version.stdout + bwa_version.stderr,
                 "samtools_version": subprocess.check_output([samtools, "--version"], text=True, env=env),
-                "index_files": {str(p): {"bytes": p.stat().st_size, "mtime_ns": p.stat().st_mtime_ns} for p in index_files},
+                "sort_threads": args.sort_threads, "sort_memory": args.sort_memory,
+                "index_files": {str(p): {"bytes": p.stat().st_size, "mtime_ns": p.stat().st_mtime_ns,
+                                         "sha256": sha256_file(p)} for p in index_files},
                 "disk_free_bytes": shutil.disk_usage(out).free}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     bwa_run = timed("bwa", bwa_command)
     view = timed("view", [samtools, "view", "-hb", "-"])
     def sort(source):
-        return timed("sort", [samtools, "sort", "-n", "-@", "0", "-m", "768M", "-T", "sort_tmp", "-o", "sorted.bam", source])
+        return timed("sort", [samtools, "sort", "-n", "-@", str(args.sort_threads), "-m", args.sort_memory,
+                              "-T", "./sort_tmp", "-o", "sorted.bam", source])
     schemes = {
         "0_legacy": bwa_run + " | " + view + " | " + sort("-"),
         "1_direct": bwa_run + " | " + sort("-"),
@@ -161,7 +248,7 @@ def main():
         directory = out / name
         directory.mkdir()
         print(name, flush=True)
-        resources = measure(command, directory, env)
+        resources = measure(command, directory, env, bwa, samtools)
         validation = validate_bam(directory, samtools, names, env)
         result = {"scheme": name, **resources, **validation}
         (directory / "result.json").write_text(json.dumps(result, indent=2) + "\n")
