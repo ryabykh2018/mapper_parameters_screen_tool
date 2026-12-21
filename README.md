@@ -35,7 +35,7 @@ python -m unittest discover -s exhaustive_mapping/tests -v
 python -m unittest discover -s exhaustive_mapping/production/tests -v
 ```
 
-Select **Python (nf-rnachrom-mapping)** in the existing JupyterLab server. For sprint 2, after the technical checks are recorded in the [report](side_quests/mapper_bam_sorting/REPORT.md), open [benchmark.ipynb](side_quests/mapper_bam_sorting/benchmark.ipynb) in the Git checkout and run its code cells in order. They check paths, run the four-way timed BWA-MEM pilot on 100,000 DNA reads, and display the results. The planned follow-up covers STAR, HISAT2 and Bowtie2. The archived notebook can be viewed without running it.
+Select **Python (nf-rnachrom-mapping)** in the existing JupyterLab server. For sprint 2, after the technical checks are recorded in the [report](side_quests/mapper_bam_sorting/REPORT.md), open [benchmark.ipynb](side_quests/mapper_bam_sorting/benchmark.ipynb) in the Git checkout and run its code cells in order. They check paths, run the four-way timed BWA-MEM comparison, and display the results. Start with 100 DNA reads (the current notebook default); after PASS and resource checks, change n_reads to 100000 and run the pilot in a new directory. The planned follow-up covers STAR, HISAT2 and Bowtie2. The archived notebook can be viewed without running it.
 
 To update the environment after a YAML change, run `conda env update -n nf-rnachrom-mapping -f environment.yml --prune`. To record the exact solved packages, save `conda list --explicit -n nf-rnachrom-mapping` alongside the run outputs, outside Git.
 
