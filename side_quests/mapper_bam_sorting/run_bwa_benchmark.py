@@ -90,8 +90,11 @@ def name_compare(left, right):
     return (i < len(left)) - (j < len(right))
 
 
+GNU_TIME = "/usr/bin/time" if Path("/usr/bin/time").is_file() else shutil.which("time") or "/usr/bin/time"
+
+
 def timed(label, command):
-    return shlex.join(["/usr/bin/time", "-v", "-o", label + ".time.txt", *command]) + " 2>" + label + ".stderr.log"
+    return shlex.join([GNU_TIME, "-v", "-o", label + ".time.txt", *command]) + " 2>" + label + ".stderr.log"
 
 
 def process_rss(group_id, mapper_label):
@@ -109,7 +112,7 @@ def process_rss(group_id, mapper_label):
         pid, parent, memory = map(int, fields[1:4])
         processes[pid] = (parent, memory)
         args = fields[4].split(None, 4) if len(fields) == 5 else []
-        if args[:3] == ["/usr/bin/time", "-v", "-o"] and len(args) >= 4:
+        if len(args) >= 4 and args[0] in (GNU_TIME, "/usr/bin/time") and args[1:3] == ["-v", "-o"]:
             label = args[3].removesuffix(".time.txt")
             if label in rss:
                 stages[pid] = label
@@ -124,35 +127,57 @@ def process_rss(group_id, mapper_label):
     return rss, total
 
 
-def measure(command, directory, env, mapper_label="bwa"):
+def measure(command, directory, env, mapper_label="bwa", track_sort=False):
     (directory / "command.sh").write_text(command + "\n")
     # Отдельная группа процессов позволяет измерить их совместный RSS.
     peak_rss = peak_disk = 0
+    peak_tmp = observed = 0
+    last_files = set()
+    merge_start = None
+    sort_log = directory / "sort.stderr.log"
     with (directory / "stdout.log").open("wb") as stdout, (directory / "stderr.log").open("wb") as stderr, (directory / "resources.tsv").open("w", newline="") as samples:
         writer = csv.writer(samples, delimiter="\t")
-        writer.writerow(["elapsed_s", mapper_label + "_rss_kib", "view_rss_kib", "sort_rss_kib", "total_rss_kib", "directory_bytes"])
+        header = ["elapsed_s", mapper_label + "_rss_kib", "view_rss_kib", "sort_rss_kib", "total_rss_kib", "directory_bytes"]
+        if track_sort:
+            header += ["sort_tmp_bytes", "sort_tmp_files"]
+        writer.writerow(header)
         start = time.monotonic()
         with subprocess.Popen(
-            ["/usr/bin/time", "-v", "-o", "total.time.txt", "bash", "-e", "-o", "pipefail", "-c", command],
+            [GNU_TIME, "-v", "-o", "total.time.txt", "bash", "-e", "-o", "pipefail", "-c", command],
             cwd=directory, env=env, stdout=stdout, stderr=stderr, start_new_session=True
         ) as proc:
             try:
                 while True:
                     stage_rss, rss = process_rss(proc.pid, mapper_label)
                     peak_rss = max(peak_rss, rss)
-                    sizes = 0
+                    sizes = tmp_bytes = 0
+                    tmp_names = set()
                     # STAR создает и удаляет вложенные временные каталоги во время замера.
                     for root, _, files in os.walk(directory):
                         for filename in files:
                             try:
-                                sizes += os.stat(os.path.join(root, filename)).st_size
+                                size = os.stat(os.path.join(root, filename)).st_size
+                                sizes += size
+                                if track_sort and filename.startswith("sort_tmp."):
+                                    tmp_bytes += size
+                                    tmp_names.add(filename)
                             except FileNotFoundError:
                                 pass
                     peak_disk = max(peak_disk, sizes)
-                    writer.writerow([round(time.monotonic() - start, 3), stage_rss[mapper_label], stage_rss["view"],
-                                     stage_rss["sort"], rss, sizes])
+                    elapsed = time.monotonic() - start
+                    done = proc.poll() is not None
+                    row = [round(elapsed, 3), stage_rss[mapper_label], stage_rss["view"], stage_rss["sort"], rss, sizes]
+                    if track_sort:
+                        row += [tmp_bytes, len(tmp_names)]
+                        observed += len(tmp_names - last_files)
+                        last_files = tmp_names
+                        peak_tmp = max(peak_tmp, tmp_bytes)
+                        if not done and merge_start is None and sort_log.exists():
+                            if b"[bam_sort_core] merging from" in sort_log.read_bytes():
+                                merge_start = elapsed
+                    writer.writerow(row)
                     samples.flush()
-                    if proc.poll() is not None:
+                    if done:
                         break
                     time.sleep(0.5)
             except BaseException:
@@ -167,6 +192,10 @@ def measure(command, directory, env, mapper_label="bwa"):
               "file_sizes_bytes": {name: (directory / name).stat().st_size
                                    for name in ("intermediate.sam", "intermediate.bam", "Aligned.out.bam", "sorted.bam")
                                    if (directory / name).is_file()}}
+    if track_sort:
+        # При отсутствии маркера или слишком коротком слиянии длительность неизвестна.
+        result.update(peak_tmp_bytes=peak_tmp, tmp_files_observed=observed,
+                      merge_s_approx=None if merge_start is None else round(elapsed - merge_start, 3))
     (directory / "resources.json").write_text(json.dumps(result, indent=2) + "\n")
     if proc.returncode:
         raise RuntimeError(f"Сбой схемы: {directory}; см. *.time.txt и *.log")

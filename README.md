@@ -36,11 +36,25 @@ python -m unittest discover -s exhaustive_mapping/production/tests -v
 python -m unittest discover -s side_quests/mapper_bam_sorting -v
 ```
 
-Sprint 2 is complete. For 999,931 reads per arm, streaming directly to `samtools sort -n -@ 4 -m 256M -T ./sort_tmp -o sorted.bam -` with standard compression gave the shortest elapsed time in all ten final three-way comparisons. Alignment records and their multiplicities matched within each group. BWA-MEM, HISAT2 and Bowtie2 stream SAM. STAR streams unsorted BAM. See the [technical report](side_quests/mapper_bam_sorting/REPORT.md) for resource trade-offs and the limits of the Nextflow recommendation.
+## Sprint 2. DNA input size and name sorting
 
-Select **Python (nf-rnachrom-mapping)** on the server and open [benchmark.ipynb](side_quests/mapper_bam_sorting/benchmark.ipynb). Keep `run_mapping`, `run_sort_benchmark`, `run_confirmation` and `run_other_mappers` set to `False` to read saved results. Sections 1–9 cover BWA-MEM. Sections 8 and 9 use the full `batch_dir` selected in sections 1–2. A new full batch stores follow-up results inside its own directory. For a technical pilot set `n_reads = 100000`, enable only `run_mapping` and stop after section 7.
+The current [notebook](side_quests/mapper_bam_sorting/benchmark.ipynb) compares BWA-MEM `-k 17` with three ways of sending DNA alignments to `samtools sort -n`. The [experiment plan](side_quests/mapper_bam_sorting/REPORT.md#масштабирование-dna-k17) covers six nested inputs from 999,931 to 53,136,063 reads. Check [scaling.yaml](side_quests/mapper_bam_sorting/scaling.yaml) and [datasets.yaml](configs/datasets.yaml) before running on the server. The script uses Linux, GNU sort, GNU time, BWA and samtools.
 
-For the HISAT2, Bowtie2 and STAR comparison, run section 1 and then section 10. Check [mappers.yaml](side_quests/mapper_bam_sorting/mappers.yaml) for the server paths. Set `run_other_mappers = True` to run the 18 measurements. The script checks the HISAT2 index version and its chromosome sequences against the canonical FASTA before mapping. The default `False` only reads saved results. Section 10 requires no prior BWA-MEM results.
+1. Select the `Python (nf-rnachrom-mapping)` kernel. In section 2 set `prepare_samples = True` once to build and verify the samples. The original two FASTQs remain in place.
+2. In section 4 set `run_stage_1 = True` and `only_size = "1M"` for the first three runs. Check the results and free disk space. Set `only_size = None` to complete stage I. Intermediate files are retained.
+3. Choose the route and sorting parameters in sections 5–7 as the results become available. Leave run switches off when reading saved results.
+
+The following commands run preparation and stage I from the repository root. Omit `--run` to print the plan. Completed runs are verified before reuse.
+
+```bash
+python side_quests/mapper_bam_sorting/run_dna_scaling.py prepare --run
+python side_quests/mapper_bam_sorting/run_dna_scaling.py 1 --size 1M --run
+python side_quests/mapper_bam_sorting/run_dna_scaling.py 1 --run
+```
+
+The [first series](https://github.com/ryabykh2018/mapper_parameters_screen_tool/blob/773828fc9b1766f50e5cfe05a3d62d9758c541d5/side_quests/mapper_bam_sorting/benchmark.ipynb) used 999,931 reads per arm. Direct streaming with `-@ 4 -m 256M` and standard compression had the shortest elapsed time in all ten final comparisons. The [55 measurements](side_quests/mapper_bam_sorting/measurements.tsv) and [limitations for Nextflow](side_quests/mapper_bam_sorting/REPORT.md#cpu-и-nextflow) remain available. The new series uses its own output directory.
+
+## Environment maintenance
 
 To update the environment after a YAML change, run `conda env update -n nf-rnachrom-mapping -f environment.yml --prune`. To record the exact solved packages, save `conda list --explicit -n nf-rnachrom-mapping` alongside the run outputs, outside Git.
 
