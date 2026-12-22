@@ -94,13 +94,43 @@ def timed(label, command):
     return shlex.join(["/usr/bin/time", "-v", "-o", label + ".time.txt", *command]) + " 2>" + label + ".stderr.log"
 
 
-def measure(command, directory, env, bwa, samtools):
+def process_rss(group_id, mapper_label):
+    # Потомки каждого GNU time относятся к его стадии, включая дочерние
+    # процессы Perl/Python-оберток HISAT2 и Bowtie2. В сумму входит вся группа.
+    rows = subprocess.check_output(["ps", "-ww", "-eo", "pgid=,pid=,ppid=,rss=,args="],
+                                   text=True, errors="replace")
+    processes = {}
+    stages = {}
+    rss = {mapper_label: 0, "view": 0, "sort": 0}
+    for row in rows.splitlines():
+        fields = row.split(None, 4)
+        if len(fields) < 4 or int(fields[0]) != group_id:
+            continue
+        pid, parent, memory = map(int, fields[1:4])
+        processes[pid] = (parent, memory)
+        args = fields[4].split(None, 4) if len(fields) == 5 else []
+        if args[:3] == ["/usr/bin/time", "-v", "-o"] and len(args) >= 4:
+            label = args[3].removesuffix(".time.txt")
+            if label in rss:
+                stages[pid] = label
+    total = 0
+    for parent, memory in processes.values():
+        total += memory
+        while parent in processes:
+            if parent in stages:
+                rss[stages[parent]] += memory
+                break
+            parent = processes[parent][0]
+    return rss, total
+
+
+def measure(command, directory, env, mapper_label="bwa"):
     (directory / "command.sh").write_text(command + "\n")
     # Отдельная группа процессов позволяет измерить их совместный RSS.
     peak_rss = peak_disk = 0
     with (directory / "stdout.log").open("wb") as stdout, (directory / "stderr.log").open("wb") as stderr, (directory / "resources.tsv").open("w", newline="") as samples:
         writer = csv.writer(samples, delimiter="\t")
-        writer.writerow(["elapsed_s", "bwa_rss_kib", "view_rss_kib", "sort_rss_kib", "total_rss_kib", "directory_bytes"])
+        writer.writerow(["elapsed_s", mapper_label + "_rss_kib", "view_rss_kib", "sort_rss_kib", "total_rss_kib", "directory_bytes"])
         start = time.monotonic()
         with subprocess.Popen(
             ["/usr/bin/time", "-v", "-o", "total.time.txt", "bash", "-e", "-o", "pipefail", "-c", command],
@@ -108,30 +138,18 @@ def measure(command, directory, env, bwa, samtools):
         ) as proc:
             try:
                 while True:
-                    rows = subprocess.check_output(["ps", "-ww", "-eo", "pgid=,rss=,args="], text=True)
-                    stage_rss = {"bwa": 0, "view": 0, "sort": 0}
-                    rss = 0
-                    for row in rows.splitlines():
-                        fields = row.split(None, 2)
-                        if len(fields) < 2 or int(fields[0]) != proc.pid:
-                            continue
-                        memory = int(fields[1])
-                        rss += memory
-                        args = fields[2].split() if len(fields) == 3 else []
-                        if args and args[0] == bwa:
-                            stage_rss["bwa"] += memory
-                        elif len(args) >= 2 and args[0] == samtools and args[1] in ("view", "sort"):
-                            stage_rss[args[1]] += memory
+                    stage_rss, rss = process_rss(proc.pid, mapper_label)
                     peak_rss = max(peak_rss, rss)
                     sizes = 0
-                    for path in directory.iterdir():
-                        if path.is_file():
+                    # STAR создает и удаляет вложенные временные каталоги во время замера.
+                    for root, _, files in os.walk(directory):
+                        for filename in files:
                             try:
-                                sizes += path.stat().st_size
+                                sizes += os.stat(os.path.join(root, filename)).st_size
                             except FileNotFoundError:
                                 pass
                     peak_disk = max(peak_disk, sizes)
-                    writer.writerow([round(time.monotonic() - start, 3), stage_rss["bwa"], stage_rss["view"],
+                    writer.writerow([round(time.monotonic() - start, 3), stage_rss[mapper_label], stage_rss["view"],
                                      stage_rss["sort"], rss, sizes])
                     samples.flush()
                     if proc.poll() is not None:
@@ -147,7 +165,7 @@ def measure(command, directory, env, bwa, samtools):
     result = {"returncode": proc.returncode, "sampled_peak_sum_rss_kib": peak_rss,
               "sampled_peak_directory_bytes": peak_disk,
               "file_sizes_bytes": {name: (directory / name).stat().st_size
-                                   for name in ("intermediate.sam", "intermediate.bam", "sorted.bam")
+                                   for name in ("intermediate.sam", "intermediate.bam", "Aligned.out.bam", "sorted.bam")
                                    if (directory / name).is_file()}}
     (directory / "resources.json").write_text(json.dumps(result, indent=2) + "\n")
     if proc.returncode:
@@ -287,7 +305,7 @@ def main():
         directory = out / name
         directory.mkdir()
         print(name, flush=True)
-        resources = measure(command, directory, env, bwa, samtools)
+        resources = measure(command, directory, env)
         validation = validate_bam(directory, samtools, names, env)
         result = {"scheme": name, **resources, **validation}
         (directory / "result.json").write_text(json.dumps(result, indent=2) + "\n")
