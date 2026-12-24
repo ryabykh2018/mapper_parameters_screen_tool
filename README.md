@@ -60,6 +60,17 @@ The [first series](https://github.com/ryabykh2018/mapper_parameters_screen_tool/
 
 ## Environment maintenance
 
-To update the environment after a YAML change, run `conda env update -n nf-rnachrom-mapping -f environment.yml --prune`. To record the exact solved packages, save `conda list --explicit -n nf-rnachrom-mapping` alongside the run outputs, outside Git.
+For the new DNA k17 grid use samtools 1.25 and HTSlib 1.25. Finish any active mapping or validation before updating. For an existing environment, review the transaction before confirming.
+
+```bash
+conda install -n nf-rnachrom-mapping --override-channels -c conda-forge -c bioconda --strict-channel-priority 'samtools==1.25' 'htslib==1.25'
+conda activate nf-rnachrom-mapping
+command -v samtools
+samtools --version | head -n 2
+```
+
+Check the same executable and both versions in the notebook kernel. Keep the 1.11 series in its original directory. Use `run_full_256 = False` for read-only access to the old notebook. The 1.25 grid needs a separate results directory.
+
+To record the exact solved packages, save `conda list --explicit -n nf-rnachrom-mapping` alongside the run outputs, outside Git.
 
 External aligners (RazerS 3, mrsFAST-Ultra, STAR, HISAT2, BWA and Bowtie2), reference genomes and historical results are not installed by this environment. Keep their existing validated binaries and paths. See the exhaustive mapping READMEs and dataset configurations. GNU `/usr/bin/time` is needed for mapping runs. The dedicated kernel was successfully used on the server (Python 3.10.22). The [pilot report](side_quests/historical_gridseq_pilot/REPORT.md) lists the versions and checks performed.
