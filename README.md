@@ -40,7 +40,11 @@ python -m unittest discover -s side_quests/mapper_bam_sorting -v
 
 The current [notebook](side_quests/mapper_bam_sorting/benchmark.ipynb) compares BWA-MEM `-k 17` with three ways of sending DNA alignments to `samtools sort -n`. The [experiment plan](side_quests/mapper_bam_sorting/REPORT.md#масштабирование-dna-k17) covers six nested inputs from 999,931 to 53,136,063 reads. Check [scaling.yaml](side_quests/mapper_bam_sorting/scaling.yaml) and [datasets.yaml](configs/datasets.yaml) before running on the server. The script uses Linux, GNU sort, GNU time, BWA and samtools.
 
-1. Select the `Python (nf-rnachrom-mapping)` kernel. In section 2 set `prepare_samples = True` once to build and verify the samples. The original two FASTQs remain in place.
+**Existing DNA k17 series.** Select the `Python (nf-rnachrom-mapping)` kernel and use **Run All**. Section 7.1 has `run_full_256 = True` by default. If the full input already has a verified `pipe / 768M / default` result and no `pipe / 256M / default` result, this starts one full-input run and checks its BAM. Set `run_full_256 = False` in the first cell for read-only use. The other launch switches are off. After completion, Run All reads the saved results.
+
+**Starting from scratch**
+
+1. In section 2 set `prepare_samples = True` once to build and verify the samples. The original two FASTQs remain in place.
 2. In section 4 set `run_stage_1 = True` and `only_size = "1M"` for the first three runs. Check the results and free disk space. Set `only_size = None` to complete stage I. Intermediate files are retained.
 3. Choose the route and sorting parameters in sections 5–7 as the results become available. Leave run switches off when reading saved results.
 
