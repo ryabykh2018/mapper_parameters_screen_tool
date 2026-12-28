@@ -1,0 +1,28 @@
+# Только DNA GRID-seq Sus scrofa. Индекс и готовый 1M берем из configs/datasets.yaml.
+dataset: GRID-seq_Sus_scrofa
+full_fastq: /mnt/scratch/rnachrom/ryabykh2018/grid_pig/results_full_vanya/1.1_Preprocessing/Restriction_Sites_processing/SRR18961956_GSM6071448_LW_grid_rep1_DNA_Sus_scrofa_OTHER.dna.rsites.fastq
+full_reads: 53136063
+additional_sizes:
+  2M: 2000000
+  5M: 5000000
+  10M: 10000000
+  25M: 25000000
+seed: 666
+
+# Прежняя серия доступна только для чтения. Можно задать null и выполнить prepare.
+archive: /mnt/scratch/rnachrom/ryabykh2018/grid_pig/mapper_bam_sorting/dna_k17_scaling_v1
+results_root: /mnt/scratch/rnachrom/ryabykh2018/grid_pig/mapper_bam_sorting/dna_k17_samtools_1.25_v1
+
+bwa:
+  executable: /home/ryabykh2018/tools/bwa/bwa/bwa
+  threads: 4
+  parameters: [-Y, -a, -k, 17, -T, 1]
+samtools:
+  version: "1.25"
+  threads: [0, 2, 4]
+  memory: [256M, 768M]
+monitoring:
+  processes_interval: 0.5
+  disk_interval: 2
+  baseline_s: 10
+  devices: [sdb, sdc, sdd]

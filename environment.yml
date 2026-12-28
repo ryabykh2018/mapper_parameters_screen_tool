@@ -2,6 +2,7 @@
 name: nf-rnachrom-mapping
 channels:
   - conda-forge
+  - bioconda
   - nodefaults
 dependencies:
   - python=3.10
@@ -10,3 +11,5 @@ dependencies:
   - matplotlib-base=3.7
   - pyyaml=6.0
   - ipykernel=6.29
+  - samtools==1.25
+  - htslib==1.25
