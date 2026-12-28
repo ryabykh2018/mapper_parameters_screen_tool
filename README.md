@@ -7,7 +7,7 @@ Scripts for parameter screening of RNA–chromatin contact aligners and validati
 - [Current scientific methodology](METHODS.md)
 - [Completed validation and pilot results](VALIDATION.md)
 - [Main study](nf_rnachrom_mapping_study.ipynb) (empty notebook for the new analysis)
-- [Mapping and BAM name sorting](side_quests/mapper_bam_sorting/benchmark.ipynb) · [Technical report](side_quests/mapper_bam_sorting/REPORT.md) · [Measurements for 55 runs](side_quests/mapper_bam_sorting/measurements.tsv)
+- [Mapping and BAM name sorting](side_quests/mapper_bam_sorting/benchmark_report.ipynb) · [Technical report](side_quests/mapper_bam_sorting/REPORT.md) · [Measurements for 72 runs](side_quests/mapper_bam_sorting/measurements.tsv)
 - [Historical GRID-seq pilot with saved outputs](side_quests/historical_gridseq_pilot/sprint01_reproduction.ipynb) · [Pilot report](side_quests/historical_gridseq_pilot/REPORT.md)
 - [Exhaustive mapping: reproducible synthetic validation](exhaustive_mapping/README.md)
 - [Production mapping and contact restoration](exhaustive_mapping/production/README.md)
@@ -38,9 +38,9 @@ python -m unittest discover -s side_quests/mapper_bam_sorting -v
 
 ## Sprint 2. DNA input size and name sorting
 
-The [notebook](side_quests/mapper_bam_sorting/benchmark.ipynb) and [CLI](side_quests/mapper_bam_sorting/benchmark.py) share one [configuration](side_quests/mapper_bam_sorting/config.yaml) and [experiment plan](side_quests/mapper_bam_sorting/REPORT.md). For GRID-seq DNA we compare BWA-MEM streaming directly to sort with writing an intermediate BAM before sorting. Six input sizes, two routes, three thread settings and two buffers give 72 sequential runs. Each run includes a separate BAM check. Both samtools and HTSlib must be 1.25.
+The [notebook](side_quests/mapper_bam_sorting/benchmark_report.ipynb) and [CLI](side_quests/mapper_bam_sorting/benchmark.py) share one [configuration](side_quests/mapper_bam_sorting/config.yaml) and [experiment plan](side_quests/mapper_bam_sorting/REPORT.md). For GRID-seq DNA we compare BWA-MEM streaming directly to sort with writing an intermediate BAM before sorting. Six input sizes, two routes, three thread settings and two buffers give 72 sequential runs. Each run includes a separate BAM check. Both samtools and HTSlib must be 1.25.
 
-**Start with the 12-run pilot.** Select the `Python (nf-rnachrom-mapping)` kernel and use **Run All**. Section 3 defaults to `mode = "pilot"`. Review the 1M runs before choosing `"all"` to continue. Use `"view"` to inspect saved results without starting jobs or re-reading BAM files. Keep the 1.11 archive in place. Its six FASTQs are reused after verification. The new results go to `dna_k17_samtools_1.25_v1`. Intermediate and final BAMs are retained.
+**Inspect the completed series.** Select the `Python (nf-rnachrom-mapping)` kernel, keep section 3 at `mode = "view"`, and use **Run All** on the server with the saved results. To reproduce from scratch, execute sections 1–4 with `mode = "pilot"`, review the 12 runs on 1M, then set `"all"` and run the full notebook. Section 13 requires all 72 successful runs. The `"view"` mode inspects saved results without launching mapping or re-reading BAM files. Keep the 1.11 archive in place. Its six FASTQs are reused after verification. The new results go to `dna_k17_samtools_1.25_v1`. Intermediate and final BAMs are retained.
 
 The equivalent terminal commands use Linux, GNU sort, GNU time and the BWA executable specified in the configuration. Paths for 1M and the reference come from [datasets.yaml](configs/datasets.yaml).
 
@@ -53,7 +53,7 @@ python benchmark.py status
 
 Run `status` from a second terminal if the notebook is busy. Check `progress.log` under `results_root`. A restart verifies completed files and saves unfinished attempts under `interrupted/`. After the pilot review, `python benchmark.py run` completes the remaining runs. Use `--repeat 1` for a separate replicate. To rebuild samples from scratch, configure a fresh output directory and `archive: null`, then run `python benchmark.py prepare` before the pilot. The [archived workflow](https://github.com/ryabykh2018/mapper_parameters_screen_tool/blob/4c2c59032e2c9a3946c1cc78453ba4618446c7e9/side_quests/mapper_bam_sorting/benchmark.ipynb) remains available in Git.
 
-The [first series](https://github.com/ryabykh2018/mapper_parameters_screen_tool/blob/773828fc9b1766f50e5cfe05a3d62d9758c541d5/side_quests/mapper_bam_sorting/benchmark.ipynb) used 999,931 reads per arm. Direct streaming with `-@ 4 -m 256M` and standard compression had the shortest elapsed time in all ten final comparisons. The [55 measurements](side_quests/mapper_bam_sorting/measurements.tsv) and [limitations for Nextflow](side_quests/mapper_bam_sorting/REPORT.md#cpu-и-nextflow) remain available. The new series uses its own output directory.
+The [first series](https://github.com/ryabykh2018/mapper_parameters_screen_tool/blob/773828fc9b1766f50e5cfe05a3d62d9758c541d5/side_quests/mapper_bam_sorting/benchmark.ipynb) used 999,931 reads per arm. Direct streaming with `-@ 4 -m 256M` and standard compression had the shortest elapsed time in all ten final comparisons. The [55 historical measurements](https://github.com/ryabykh2018/mapper_parameters_screen_tool/blob/f368b059024276dbf5cdc9703ebc727d90c74c53/side_quests/mapper_bam_sorting/measurements.tsv) and [limitations for Nextflow](https://github.com/ryabykh2018/mapper_parameters_screen_tool/blob/f368b059024276dbf5cdc9703ebc727d90c74c53/side_quests/mapper_bam_sorting/REPORT.md#cpu-и-nextflow) remain available in Git history. The [final series](side_quests/mapper_bam_sorting/REPORT.md) uses its own output directory and recommends Pipe with `-@ 2 -m 256M` for the studied DNA k17 configuration.
 
 ## Environment maintenance
 
