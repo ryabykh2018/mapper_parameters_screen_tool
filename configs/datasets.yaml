@@ -6,6 +6,7 @@ ATA:
     replicate: 1
     assembly: Sscrofa11.1
     reference_scope: canonical chromosomes
+    expected_contigs: [chr1, chr2, chr3, chr4, chr5, chr6, chr7, chr8, chr9, chr10, chr11, chr12, chr13, chr14, chr15, chr16, chr17, chr18, chrX, chrY]
     genome: /mnt/scratch/rnachrom/ryabykh2018/for_calculator/data_for_organisms/sus_scrofa/susScr11__canonical_chrs/genome/Sscrofa11_1_canonical_chrs_ucsc_names.fna
     gtf: /mnt/scratch/rnachrom/ryabykh2018/for_calculator/data_for_organisms/sus_scrofa/susScr11__canonical_chrs/genes/latest_release/Sscrofa11.1_canonical_chrs_ucsc_names__latest_release.gtf
     rna_fastq: /mnt/scratch/rnachrom/ryabykh2018/grid_pig/subsample_1M/SRR18961957_GSM6071449_LW_grid_rep1_RNA_Sus_scrofa_OTHER_999931.rna.fastq

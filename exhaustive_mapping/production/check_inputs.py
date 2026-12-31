@@ -194,6 +194,21 @@ def audit(dataset, settings):
     }
 
 
+def preparation_issues(report, expected_contigs):
+    """Check assumptions of prepare_reads.py without changing the general audit."""
+    issues = list(report["blockers"])
+    if not report["pairing"]["same_id_order"]:
+        issues.append("Порядок номеров пар не совпадает. Проверьте соответствие до отбора.")
+    if any(report[arm]["reads_outside_validated_lengths"] for arm in ("rna", "dna")):
+        issues.append("Есть риды вне проверенного диапазона длин.")
+    actual = set(report["reference"]["contig_lengths"])
+    expected = set(expected_contigs)
+    if actual != expected:
+        issues.append(f"Отсутствуют хромосомы {sorted(expected - actual)}, "
+                      f"лишние хромосомы {sorted(actual - expected)}.")
+    return issues
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--datasets", type=Path, required=True)

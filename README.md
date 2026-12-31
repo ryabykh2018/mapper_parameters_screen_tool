@@ -6,7 +6,7 @@ Scripts for parameter screening of RNA–chromatin contact aligners and validati
 - [Roadmap and current state](ROADMAP.md)
 - [Current scientific methodology](METHODS.md)
 - [Completed validation and pilot results](VALIDATION.md)
-- [Main study](nf_rnachrom_mapping_study.ipynb) (empty notebook for the new analysis)
+- [Main study](nf_rnachrom_mapping_study.ipynb) (section 1, input and environment audit)
 - [Mapping and BAM name sorting](side_quests/mapper_bam_sorting/benchmark_report.ipynb) · [Technical report](side_quests/mapper_bam_sorting/REPORT.md) · [Measurements for 72 runs](side_quests/mapper_bam_sorting/measurements.tsv)
 - [Historical GRID-seq pilot with saved outputs](side_quests/historical_gridseq_pilot/sprint01_reproduction.ipynb) · [Pilot report](side_quests/historical_gridseq_pilot/REPORT.md)
 - [Exhaustive mapping: reproducible synthetic validation](exhaustive_mapping/README.md)
@@ -35,6 +35,12 @@ python -m unittest discover -s exhaustive_mapping/tests -v
 python -m unittest discover -s exhaustive_mapping/production/tests -v
 python -m unittest discover -s side_quests/mapper_bam_sorting -v
 ```
+
+## Main study — input audit
+
+Open [nf_rnachrom_mapping_study.ipynb](nf_rnachrom_mapping_study.ipynb) in the repository root with the `Python (nf-rnachrom-mapping)` kernel. Run section 1 on the server with the configured FASTQs, FASTA and RazerS 3 binary. The notebook runs the two exhaustive-mapping test suites, reads the input files and writes `input_audit.json` and `SHA256SUMS` to a new directory under `<results_root>/ATA/GRID-seq_Sus_scrofa/mapping_study/audit/`. It does not sample or map reads.
+
+Check `study.preparation_status` in the report. The current reader pairs records in order, so reordered SRA spot numbers block preparation even when the ID sets agree. The GTF is optional for this section.
 
 ## Sprint 2. DNA input size and name sorting
 
